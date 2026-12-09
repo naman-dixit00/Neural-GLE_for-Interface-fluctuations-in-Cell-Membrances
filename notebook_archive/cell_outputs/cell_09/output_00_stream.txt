@@ -1,0 +1,111 @@
+========================================================================
+CELL 6 — INDEPENDENT-SEED REPLICATION
+========================================================================
+Existing realization: 20261330
+Additional seeds: [20271330, 20272339, 20273348, 20274357, 20275366, 20276375, 20277384, 20278393, 20279402]
+Target total realizations: 10
+
+-----------------------------------------------------------------
+REALIZATION 2/10
+Seed: 20271330
+Fine reference runtime: 27.439 s
+Coarse EM runtime: 1.131 s
+Coarse Milstein runtime: 1.147 s
+Reference / EM / Milstein sample counts: 90001 90001 90001
+
+-----------------------------------------------------------------
+REALIZATION 3/10
+Seed: 20272339
+Fine reference runtime: 27.590 s
+Coarse EM runtime: 1.119 s
+Coarse Milstein runtime: 1.152 s
+Reference / EM / Milstein sample counts: 90001 90001 90001
+
+-----------------------------------------------------------------
+REALIZATION 4/10
+Seed: 20273348
+Fine reference runtime: 26.707 s
+Coarse EM runtime: 1.103 s
+Coarse Milstein runtime: 1.156 s
+Reference / EM / Milstein sample counts: 90001 90001 90001
+
+-----------------------------------------------------------------
+REALIZATION 5/10
+Seed: 20274357
+Fine reference runtime: 26.699 s
+Coarse EM runtime: 1.111 s
+Coarse Milstein runtime: 1.675 s
+Reference / EM / Milstein sample counts: 90001 90001 90001
+
+-----------------------------------------------------------------
+REALIZATION 6/10
+Seed: 20275366
+Fine reference runtime: 26.143 s
+Coarse EM runtime: 2.000 s
+Coarse Milstein runtime: 1.893 s
+Reference / EM / Milstein sample counts: 90001 90001 90001
+
+-----------------------------------------------------------------
+REALIZATION 7/10
+Seed: 20276375
+Fine reference runtime: 26.859 s
+Coarse EM runtime: 1.114 s
+Coarse Milstein runtime: 1.150 s
+Reference / EM / Milstein sample counts: 90001 90001 90001
+
+-----------------------------------------------------------------
+REALIZATION 8/10
+Seed: 20277384
+Fine reference runtime: 26.532 s
+Coarse EM runtime: 1.092 s
+Coarse Milstein runtime: 1.141 s
+Reference / EM / Milstein sample counts: 90001 90001 90001
+
+-----------------------------------------------------------------
+REALIZATION 9/10
+Seed: 20278393
+Fine reference runtime: 26.099 s
+Coarse EM runtime: 1.104 s
+Coarse Milstein runtime: 1.194 s
+Reference / EM / Milstein sample counts: 90001 90001 90001
+
+-----------------------------------------------------------------
+REALIZATION 10/10
+Seed: 20279402
+Fine reference runtime: 26.550 s
+Coarse EM runtime: 1.113 s
+Coarse Milstein runtime: 1.158 s
+Reference / EM / Milstein sample counts: 90001 90001 90001
+
+Total replication runtime:
+263.588 seconds
+
+Common histogram support:
+Minimum: -24.65189484
+Maximum: 21.92738250
+Number of bins: 160
+
+========================================================================
+SEED-LEVEL RESULTS
+========================================================================
+Seed=20261330 | EM KL=0.361977 | Milstein KL=0.189127 | Difference=0.172850 | Reduction=47.75%
+Seed=20271330 | EM KL=0.358277 | Milstein KL=0.181255 | Difference=0.177022 | Reduction=49.41%
+Seed=20272339 | EM KL=0.357124 | Milstein KL=0.180891 | Difference=0.176233 | Reduction=49.35%
+Seed=20273348 | EM KL=0.364916 | Milstein KL=0.185106 | Difference=0.179810 | Reduction=49.27%
+Seed=20274357 | EM KL=0.367679 | Milstein KL=0.185582 | Difference=0.182097 | Reduction=49.53%
+Seed=20275366 | EM KL=0.377939 | Milstein KL=0.201403 | Difference=0.176536 | Reduction=46.71%
+Seed=20276375 | EM KL=0.353634 | Milstein KL=0.179395 | Difference=0.174240 | Reduction=49.27%
+Seed=20277384 | EM KL=0.363613 | Milstein KL=0.184728 | Difference=0.178885 | Reduction=49.20%
+Seed=20278393 | EM KL=0.377762 | Milstein KL=0.195996 | Difference=0.181766 | Reduction=48.12%
+Seed=20279402 | EM KL=0.360072 | Milstein KL=0.181621 | Difference=0.178452 | Reduction=49.56%
+
+========================================================================
+INDEPENDENT-REALIZATION SUMMARY
+========================================================================
+EM KL mean: 0.364299 | SD: 0.008194 | 95% CI: (0.358438, 0.370161)
+Milstein KL mean: 0.186510 | SD: 0.007136 | 95% CI: (0.181405, 0.191615)
+Paired difference mean: 0.177789 | SD: 0.003012 | 95% CI: (0.175634, 0.179944)
+Relative KL reduction mean: 48.816% | 95% CI: (48.129%, 49.504%)
+
+Realizations with lower Milstein KL: 10/10
+Across-seed 95% t-interval for the paired difference is positive.

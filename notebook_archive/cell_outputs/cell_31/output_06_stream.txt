@@ -1,0 +1,31 @@
+
+===========================================================================
+CELL 12 COMPLETED
+===========================================================================
+Experiment: 1
+Model: Direct Neural GLE
+Integrator: Diagonal Milstein
+Modes: [4, 1, 2]
+Direct memory lags: 2
+Train transitions: 30
+Validation transitions: 7
+Test transitions: 7
+
+One-step RMSE
+Train: 0.24938541650772095
+Validation: 0.43636074662208557
+Test: 0.7675492167472839
+
+Milstein rollout RMSE: 1.8797219073193072
+
+Artifacts saved in: neural_gle_nsc_results
+Training curve
+One-step predictions
+Milstein rollout
+Diffusion audit
+Rollout uncertainty
+
+EXPERIMENT 1 ONLY
+No Prony expansion.
+No colored noise eta(t).
+No Experiment 2.

@@ -1,0 +1,8 @@
+Bins= 60 | Tamed EM KL=0.328879 | Tamed Milstein KL=0.189128 | Reduction=42.49%
+Bins= 80 | Tamed EM KL=0.350473 | Tamed Milstein KL=0.188124 | Reduction=46.32%
+Bins=120 | Tamed EM KL=0.363147 | Tamed Milstein KL=0.189052 | Reduction=47.94%
+Bins=160 | Tamed EM KL=0.365842 | Tamed Milstein KL=0.188230 | Reduction=48.55%
+Bins=240 | Tamed EM KL=0.368906 | Tamed Milstein KL=0.185274 | Reduction=49.78%
+Bins=320 | Tamed EM KL=0.367283 | Tamed Milstein KL=0.183817 | Reduction=49.95%
+
+CELL 5 COMPLETED SUCCESSFULLY.

@@ -1,0 +1,20 @@
+========================================================================
+CELL 8 — FULL TEMPORAL ICB LOCALIZATION
+========================================================================
+Z candidates: [5, 7, 9]
+Time points: 114
+Frame interval: 20.0
+Candidate ROI: (95, 250, 145, 300)
+
+Reading all 114 timepoints on candidate Z planes...
+
+Processing Z=5
+Completed Z=5: 114 frames
+
+Processing Z=7
+Completed Z=7: 114 frames
+
+Processing Z=9
+Completed Z=9: 114 frames
+
+Full temporal audit completed.

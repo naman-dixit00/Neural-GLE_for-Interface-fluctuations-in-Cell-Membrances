@@ -1,0 +1,25 @@
+====================================================================
+TIFF SERIES INFORMATION
+====================================================================
+
+Series 0
+Shape: (114, 15, 2, 317, 317)
+Axes: TZCYX
+Dtype: uint16
+Pages: 3420
+
+Total TIFF pages: 3420
+
+No OME XML metadata detected. Channel mapping will need page-level inspection.
+
+FIRST TIFF PAGES
+Page 0: shape=(317, 317), dtype=uint16, samples_per_pixel=1
+Page 1: shape=(317, 317), dtype=uint16, samples_per_pixel=1
+Page 2: shape=(317, 317), dtype=uint16, samples_per_pixel=1
+Page 3: shape=(317, 317), dtype=uint16, samples_per_pixel=1
+Page 4: shape=(317, 317), dtype=uint16, samples_per_pixel=1
+Page 5: shape=(317, 317), dtype=uint16, samples_per_pixel=1
+Page 6: shape=(317, 317), dtype=uint16, samples_per_pixel=1
+Page 7: shape=(317, 317), dtype=uint16, samples_per_pixel=1
+
+TIFF metadata inspection completed.

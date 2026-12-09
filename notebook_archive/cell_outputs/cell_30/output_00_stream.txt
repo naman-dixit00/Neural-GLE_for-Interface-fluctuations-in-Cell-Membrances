@@ -1,0 +1,24 @@
+======================================================================
+CELL 11 ARCHIVE — KEY AUDIT
+======================================================================
+
+Available keys:
+['q_raw', 'q_standardized', 'q_train', 'q_validation', 'q_test', 'dct_coefficients', 'reconstruction', 'original_H', 'arc_length', 'time_seconds', 'active_mode_indices', 'normalization_mean', 'normalization_std', 'training_indices', 'validation_indices', 'test_indices']
+
+Array details:
+q_raw                          | shape=(46, 8) | dtype=float64
+q_standardized                 | shape=(46, 8) | dtype=float64
+q_train                        | shape=(32, 8) | dtype=float64
+q_validation                   | shape=(7, 8) | dtype=float64
+q_test                         | shape=(7, 8) | dtype=float64
+dct_coefficients               | shape=(46, 94) | dtype=float64
+reconstruction                 | shape=(46, 94) | dtype=float64
+original_H                     | shape=(46, 94) | dtype=float64
+arc_length                     | shape=(94,) | dtype=float64
+time_seconds                   | shape=(46,) | dtype=float64
+active_mode_indices            | shape=(8,) | dtype=int64
+normalization_mean             | shape=(8,) | dtype=float64
+normalization_std              | shape=(8,) | dtype=float64
+training_indices               | shape=(32,) | dtype=int64
+validation_indices             | shape=(7,) | dtype=int64
+test_indices                   | shape=(7,) | dtype=int64

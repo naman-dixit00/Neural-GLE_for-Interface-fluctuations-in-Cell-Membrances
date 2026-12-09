@@ -1,0 +1,9 @@
+   z_index  early_membrane_contrast  middle_membrane_contrast  \
+0        5                     55.0                      31.0   
+1        7                     56.0                      32.0   
+2        9                     60.0                      32.5   
+
+   late_membrane_contrast  late_to_early_ratio  
+0                    23.0              0.41818  
+1                    23.0              0.41071  
+2                    22.0              0.36667  

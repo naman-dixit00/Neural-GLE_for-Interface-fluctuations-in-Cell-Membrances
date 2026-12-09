@@ -1,0 +1,22 @@
+
+CROSS-MODAL CORRELATION
+-------------------------------------------------------
+Maximum |off-diagonal correlation|: 0.8933744021408624
+Note: empirical correlation is not proof of causal or mechanical coupling.
+
+CONDITIONAL-HISTORY PREDICTION AUDIT
+-------------------------------------------------------
+AR1_train_mse            : 0.102884
+AR2_train_mse            : 0.070177
+AR1_validation_mse       : 0.669596
+AR2_validation_mse       : 0.895277
+AR1_test_mse             : 0.324216
+AR2_test_mse             : 0.508801
+
+Validation improvement from an additional lag: -0.2256812051010717
+Test improvement from an additional lag: -0.1845852402616226
+
+Interpretation: positive values favour AR(2), but the short test set does not establish non-Markovianity.
+
+SPATIAL COSINE MODE ENERGY
+-------------------------------------------------------

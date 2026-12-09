@@ -1,0 +1,29 @@
+  configuration  lambda_temporal  lambda_anchor  mean_primary_ridge_response  \
+0      baseline             0.08          0.002                      0.12047   
+1      moderate             0.04          0.001                      0.13161   
+2       relaxed             0.02          0.001                      0.14144   
+
+   maximum_abs_H_pixels  maximum_interframe_movement_pixels  \
+0               3.47006                                 2.0   
+1               7.00000                                 3.0   
+2              10.00000                                 4.0   
+
+   rms_interframe_movement_pixels  zero_motion_fraction  \
+0                         0.24137               0.64732   
+1                         0.45570               0.52107   
+2                         0.68272               0.38143   
+
+   valid_subpixel_fraction  integer_valued_fraction  \
+0                  0.19243                  0.80757   
+1                  0.23239                  0.76761   
+2                  0.27187                  0.72813   
+
+   subpixel_correction_RMS_pixels  maximum_subpixel_correction_pixels  \
+0                         0.09763                             0.49498   
+1                         0.10226                             0.49957   
+2                         0.11398                             0.49946   
+
+   boundary_state_fraction  minimum_inside_ROI_fraction  
+0                      0.0                          1.0  
+1                      0.0                          1.0  
+2                      0.0                          1.0  

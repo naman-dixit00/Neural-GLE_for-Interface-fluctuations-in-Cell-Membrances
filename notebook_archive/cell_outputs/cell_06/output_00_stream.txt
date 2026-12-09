@@ -1,0 +1,83 @@
+========================================================================
+EXPERIMENT 1 — NUMERICAL CONFIGURATION
+========================================================================
+L                   : 70.0
+Fine time step      : 1.00e-05
+Coarse time step    : 2.00e-04
+Aggregation ratio   : 20
+Total simulation    : 20.0
+Burn-in duration    : 2.0
+Raw audit horizon   : 2.0
+Audit replicates    : 5
+
+Initial condition
+-----------------
+a(0) = 0.942501590850
+b(a(0)) = 2.1316e-14
+
+========================================================================
+PART 1 — RAW UNMODIFIED EM / MILSTEIN STABILITY AUDIT
+========================================================================
+
+Time step: 2.00e-04
+-----------------------------------------------------------------
+Replicate 01 | EM       | FAILURE at step       9 | time = 0.0018 | state = 4.1816e+25 | diagnostic threshold exceeded
+Replicate 01 | Milstein | FAILURE at step       7 | time = 0.0014 | state = 2.2611e+23 | diagnostic threshold exceeded
+Replicate 02 | EM       | FAILURE at step      10 | time = 0.002 | state = 1.4892e+31 | diagnostic threshold exceeded
+Replicate 02 | Milstein | FAILURE at step      12 | time = 0.0024 | state = 6.0052e+19 | diagnostic threshold exceeded
+Replicate 03 | EM       | FAILURE at step       5 | time = 0.001 | state = -1.7132e+12 | diagnostic threshold exceeded
+Replicate 03 | Milstein | FAILURE at step       4 | time = 0.0008 | state = 6.2432e+21 | diagnostic threshold exceeded
+Replicate 04 | EM       | FAILURE at step      12 | time = 0.0024 | state = 6.7917e+23 | diagnostic threshold exceeded
+Replicate 04 | Milstein | FAILURE at step      10 | time = 0.002 | state = 6.1603e+16 | diagnostic threshold exceeded
+Replicate 05 | EM       | FAILURE at step       7 | time = 0.0014 | state = 6.3495e+25 | diagnostic threshold exceeded
+Replicate 05 | Milstein | FAILURE at step       5 | time = 0.001 | state = 7.2426e+22 | diagnostic threshold exceeded
+
+Time step: 1.00e-05
+-----------------------------------------------------------------
+Replicate 01 | EM       | FAILURE at step     374 | time = 0.00374 | state = 6.8803e+14 | diagnostic threshold exceeded
+Replicate 01 | Milstein | FAILURE at step     317 | time = 0.00317 | state = 1.6780e+13 | diagnostic threshold exceeded
+Replicate 02 | EM       | FAILURE at step      12 | time = 0.00012 | state = -5.8645e+13 | diagnostic threshold exceeded
+Replicate 02 | Milstein | FAILURE at step      10 | time = 0.0001 | state = 5.9148e+18 | diagnostic threshold exceeded
+Replicate 03 | EM       | FAILURE at step     174 | time = 0.00174 | state = -2.3579e+16 | diagnostic threshold exceeded
+Replicate 03 | Milstein | FAILURE at step     849 | time = 0.00849 | state = 3.9146e+30 | diagnostic threshold exceeded
+Replicate 04 | EM       | FAILURE at step     188 | time = 0.00188 | state = -1.9800e+19 | diagnostic threshold exceeded
+Replicate 04 | Milstein | FAILURE at step     184 | time = 0.00184 | state = 1.0721e+14 | diagnostic threshold exceeded
+Replicate 05 | EM       | FAILURE at step      23 | time = 0.00023 | state = -2.8316e+16 | diagnostic threshold exceeded
+Replicate 05 | Milstein | FAILURE at step     852 | time = 0.00852 | state = -5.0349e+17 | diagnostic threshold exceeded
+
+========================================================================
+RAW AUDIT SUMMARY
+========================================================================
+dt=2.00e-04 | EM       | failures=5/5 | failure rate=100.00%
+    Median first-failure step: 9
+dt=2.00e-04 | Milstein | failures=5/5 | failure rate=100.00%
+    Median first-failure step: 7
+dt=1.00e-05 | EM       | failures=5/5 | failure rate=100.00%
+    Median first-failure step: 174
+dt=1.00e-05 | Milstein | failures=5/5 | failure rate=100.00%
+    Median first-failure step: 317
+
+========================================================================
+PART 2 — COEFFICIENT-TAMED EM vs. MILSTEIN
+========================================================================
+Fine Brownian increments: 2000000
+Coarse Brownian increments: 100000
+Shared Brownian path: VERIFIED
+
+Fine-step tamed Milstein reference generated.
+Reference steps: 2,000,000
+Reference runtime: 26.291 seconds
+
+Coarse simulations completed.
+Tamed EM runtime:       1.107 seconds
+Tamed Milstein runtime: 1.156 seconds
+Reference          | N=90,001 | mean= 0.906800 | std= 2.150774 | range=(-17.98007,  19.73196)
+Tamed EM           | N=90,001 | mean= 0.761160 | std= 1.857032 | range=(-10.24048,  10.31104)
+Tamed Milstein     | N=90,001 | mean= 0.808009 | std= 1.705853 | range=(-10.13525,  10.31836)
+
+========================================================================
+HISTOGRAM-BASED DISTRIBUTIONAL COMPARISON
+========================================================================
+D_KL(reference || Tamed EM)       = 0.36584170 nats
+D_KL(reference || Tamed Milstein) = 0.18822991 nats
+Milstein KL reduction relative to EM = 48.549%

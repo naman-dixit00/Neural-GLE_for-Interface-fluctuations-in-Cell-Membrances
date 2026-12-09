@@ -1,0 +1,34 @@
+===========================================================================
+NEURAL GLE — COMPLETE NOTEBOOK PRESERVATION AUDIT
+===========================================================================
+Notebook SHA256: c14579522671ca177134e591d344ee7244b2ed1be868d565dcf79af788bb13ea
+Notebook cells: 36
+Code cells: 34
+Markdown cells: 2
+Non-empty source cells: 32
+Output objects: 112
+Output MIME payloads: 128
+Output sidecar files: 179
+Python files: 32
+
+INDIVIDUAL CHECKS
+[PASS] Original notebook archived byte-identically
+[PASS] All 36 notebook cells retained
+[PASS] All non-empty cell sources accounted for
+[PASS] All expected Python files present
+[PASS] No unexpected Python files
+[PASS] All .py files match notebook extraction
+[PASS] All .py files pass AST and compilation
+[PASS] All notebook code cells pass syntax
+[PASS] All notebook output objects preserved
+[PASS] All output sidecar files present
+[PASS] No unexpected output sidecar files
+[PASS] All output sidecar hashes match
+[PASS] Cell manifest valid
+
+FINAL RESULT: COMPLETE PRESERVATION AUDIT PASSED
+
+Research execution: NOT PERFORMED
+Generated module imports: NOT PERFORMED
+Training / fitting / simulations: NOT PERFORMED
+Original notebook modified: NO

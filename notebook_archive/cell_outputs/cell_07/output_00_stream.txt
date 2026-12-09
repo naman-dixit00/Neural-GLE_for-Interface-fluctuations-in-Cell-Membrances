@@ -1,0 +1,34 @@
+Paired observations: 90001
+
+Integrated autocorrelation estimates
+-------------------------------------
+Reference          | tau_int=     4.650 samples | cutoff=35
+Tamed EM           | tau_int=    15.889 samples | cutoff=95
+Tamed Milstein     | tau_int=    16.385 samples | cutoff=99
+
+Bootstrap block configuration
+------------------------------
+Block size: 200
+Block duration: 0.04
+Approximate number of blocks: 450.005
+
+====================================================================
+PAIRED BLOCK-BOOTSTRAP RESULTS
+====================================================================
+Tamed EM KL:       0.365842 (95% CI: 0.355712, 0.386169)
+Tamed Milstein KL: 0.188230 (95% CI: 0.180072, 0.206636)
+KL difference (EM - Milstein): 0.177612
+95% CI for paired KL difference: (0.168042, 0.186914)
+
+The paired bootstrap interval is entirely positive.
+Milstein has lower KL in this single-path paired block-bootstrap analysis.
+
+====================================================================
+HISTOGRAM BIN SENSITIVITY
+====================================================================
+Bins= 60 | EM KL=0.328879 | Milstein KL=0.189128 | Difference=0.139751
+Bins= 80 | EM KL=0.350473 | Milstein KL=0.188124 | Difference=0.162349
+Bins=120 | EM KL=0.363147 | Milstein KL=0.189052 | Difference=0.174095
+Bins=160 | EM KL=0.365842 | Milstein KL=0.188230 | Difference=0.177612
+Bins=240 | EM KL=0.368906 | Milstein KL=0.185274 | Difference=0.183631
+Bins=320 | EM KL=0.367283 | Milstein KL=0.183817 | Difference=0.183465

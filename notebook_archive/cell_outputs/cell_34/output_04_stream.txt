@@ -1,0 +1,49 @@
+
+==============================================================================
+CELL 12B COMPLETED
+==============================================================================
+Baseline: Uncoupled Markovian SLR
+Integrator: Euler–Maruyama
+Modes: [4, 1, 2]
+
+Drift:
+f_i(q_i) = a0_i + a1_i*q_i + a3_i*q_i^3
+
+Memory: zero
+Cross-mode coupling: zero
+Diffusion: constant and diagonal
+
+Train / Validation / Test:
+30 / 7 / 7 transitions
+
+SLR one-step metrics:
+train        | RMSE=0.271444 | MAE=0.219872
+validation   | RMSE=0.352606 | MAE=0.282975
+test         | RMSE=0.266430 | MAE=0.224123
+
+Neural GLE + Milstein one-step metrics:
+train        | RMSE=0.249385 | MAE=0.197354
+validation   | RMSE=0.436361 | MAE=0.340472
+test         | RMSE=0.767549 | MAE=0.587228
+
+SLR + EM rollout:
+RMSE: 0.6730524265606707
+MAE: 0.6053896876912738
+Failed paths: 0
+
+Neural GLE + Milstein rollout:
+RMSE: 1.8797219073193072
+MAE: 1.478438343514521
+
+Saved outputs:
+1. cell12B_comparison_table.csv
+2. cell12B_slr_coefficients.csv
+3. cell12B_one_step_predictions.csv
+4. cell12B_slr_em_rollouts.npz
+5. cell12B_report.json
+6. cell12B_slr_vs_neural_gle_metrics.png
+7. cell12B_slr_vs_neural_gle_rollout.png
+8. cell12B_residual_autocorrelation.png
+
+EXPERIMENT 1 — MARKOVIAN BASELINE AUDIT FINISHED.
+==============================================================================

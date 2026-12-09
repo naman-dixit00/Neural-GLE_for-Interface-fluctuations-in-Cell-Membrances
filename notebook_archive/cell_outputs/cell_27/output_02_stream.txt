@@ -1,0 +1,11 @@
+
+Tracking bounded interface...
+Frame 10/57 | ridge=0.1377 | maximum movement=1.000px | RMS movement=0.316px | max |H|=2.0px
+Frame 20/57 | ridge=0.0990 | maximum movement=0.000px | RMS movement=0.000px | max |H|=3.0px
+Frame 30/57 | ridge=0.1141 | maximum movement=0.000px | RMS movement=0.000px | max |H|=3.0px
+Frame 40/57 | ridge=0.1145 | maximum movement=1.000px | RMS movement=0.100px | max |H|=3.0px
+Frame 50/57 | ridge=0.0939 | maximum movement=1.000px | RMS movement=0.173px | max |H|=3.0px
+
+H(s,t) generated.
+H shape: (46, 100)
+Maximum finite |H|: 3.0 pixels

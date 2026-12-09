@@ -1,0 +1,21 @@
+VERIFIED: neural_gle_nsc_results/cell8_full_temporal_roi_audit.csv
+VERIFIED: neural_gle_nsc_results/cell8_signal_retention.csv
+VERIFIED: neural_gle_nsc_results/cell8_temporal_icb_roi_contact_sheet.png
+VERIFIED: neural_gle_nsc_results/cell8_magnified_icb_candidate_roi.png
+VERIFIED: neural_gle_nsc_results/cell8_temporal_roi_quality.png
+VERIFIED: neural_gle_nsc_results/cell8_membrane_gradient_heatmap.png
+VERIFIED: neural_gle_nsc_results/cell8_membrane_contrast_heatmap.png
+VERIFIED: neural_gle_nsc_results/cell8_icb_roi_audit.json
+
+========================================================================
+CELL 8 COMPLETED
+========================================================================
+Audited frames: 114
+Audited Z planes: [5, 7, 9]
+Audited image planes: 342
+
+No segmentation mask has been generated.
+No membrane contour has been artificially closed.
+No photobleaching correction has been applied.
+
+Final ICB ROI selection remains pending.

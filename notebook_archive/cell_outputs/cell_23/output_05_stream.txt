@@ -1,0 +1,9 @@
+
+========================================================================
+LOCAL NORMAL DISPLACEMENT FIELD
+========================================================================
+H(s,t) shape: (46, 100)
+Arc-length points: 100
+Primary frames: 46
+Arc length: 179.74957885156172 pixels
+Endpoint exclusion: 3

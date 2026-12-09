@@ -1,0 +1,78 @@
+========================================================================
+CELL 10C — SUB-PIXEL INTERFACE REFINEMENT
+========================================================================
+Reference points: 100
+Primary frames: 46
+Audit frames: 11
+Normal search interval: -15.0 to 15.0
+Final movement limit: 5.0
+Parameter configurations: 3
+
+Starting parameter sensitivity analysis...
+
+--------------------------------------------------------------------
+Configuration: baseline
+lambda_t: 0.08
+lambda_a: 0.002
+baseline | Frame 10/57 | ridge=0.1361 | RMS movement=0.522px | max movement=2.000px | subpixel alpha=1.000
+baseline | Frame 20/57 | ridge=0.1002 | RMS movement=0.039px | max movement=0.140px | subpixel alpha=0.206
+baseline | Frame 30/57 | ridge=0.1146 | RMS movement=0.116px | max movement=0.460px | subpixel alpha=0.228
+baseline | Frame 40/57 | ridge=0.1139 | RMS movement=0.189px | max movement=1.000px | subpixel alpha=1.000
+baseline | Frame 50/57 | ridge=0.0952 | RMS movement=0.197px | max movement=1.000px | subpixel alpha=0.535
+
+Configuration summary: baseline
+Mean ridge response: 0.12047137093284856
+Maximum |H|: 3.4700646049944703
+Maximum inter-frame movement: 2.0000000000000053
+RMS inter-frame movement: 0.24137369672332395
+Zero-motion fraction: 0.6473214285714286
+Valid sub-pixel fraction: 0.19243498817966903
+Integer-valued fraction: 0.807565011820331
+Sub-pixel correction RMS: 0.09763046654656156
+Final interpolation alpha mean: 0.8286623455289948
+
+--------------------------------------------------------------------
+Configuration: moderate
+lambda_t: 0.04
+lambda_a: 0.001
+moderate | Frame 10/57 | ridge=0.1788 | RMS movement=0.717px | max movement=2.000px | subpixel alpha=1.000
+moderate | Frame 20/57 | ridge=0.1117 | RMS movement=0.284px | max movement=1.024px | subpixel alpha=0.206
+moderate | Frame 30/57 | ridge=0.1169 | RMS movement=0.401px | max movement=1.292px | subpixel alpha=0.228
+moderate | Frame 40/57 | ridge=0.1211 | RMS movement=0.467px | max movement=1.756px | subpixel alpha=1.000
+moderate | Frame 50/57 | ridge=0.0951 | RMS movement=0.523px | max movement=1.483px | subpixel alpha=1.000
+
+Configuration summary: moderate
+Mean ridge response: 0.1316123776461767
+Maximum |H|: 7.0
+Maximum inter-frame movement: 2.9999999999999933
+RMS inter-frame movement: 0.45569977263633427
+Zero-motion fraction: 0.5210714285714285
+Valid sub-pixel fraction: 0.23238770685579196
+Integer-valued fraction: 0.7676122931442081
+Sub-pixel correction RMS: 0.10226183586057752
+Final interpolation alpha mean: 0.806561284502478
+
+--------------------------------------------------------------------
+Configuration: relaxed
+lambda_t: 0.02
+lambda_a: 0.001
+relaxed | Frame 10/57 | ridge=0.1894 | RMS movement=0.862px | max movement=2.298px | subpixel alpha=0.866
+relaxed | Frame 20/57 | ridge=0.1222 | RMS movement=0.529px | max movement=2.000px | subpixel alpha=0.206
+relaxed | Frame 30/57 | ridge=0.1195 | RMS movement=0.730px | max movement=2.316px | subpixel alpha=0.228
+relaxed | Frame 40/57 | ridge=0.1232 | RMS movement=0.490px | max movement=1.254px | subpixel alpha=0.952
+relaxed | Frame 50/57 | ridge=0.1056 | RMS movement=0.689px | max movement=1.543px | subpixel alpha=1.000
+
+Configuration summary: relaxed
+Mean ridge response: 0.14143684263462605
+Maximum |H|: 10.0
+Maximum inter-frame movement: 4.000000000000023
+RMS inter-frame movement: 0.6827193691470689
+Zero-motion fraction: 0.38142857142857145
+Valid sub-pixel fraction: 0.2718676122931442
+Integer-valued fraction: 0.7281323877068558
+Sub-pixel correction RMS: 0.11398376815843056
+Final interpolation alpha mean: 0.8246848723573381
+
+========================================================================
+CELL 10C — PARAMETER SENSITIVITY SUMMARY
+========================================================================

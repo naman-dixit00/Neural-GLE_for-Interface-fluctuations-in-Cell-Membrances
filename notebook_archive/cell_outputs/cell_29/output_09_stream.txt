@@ -1,0 +1,49 @@
+
+MODEL INPUT PREPARATION
+-------------------------------------------------------
+Train state shape: (32, 8)
+Validation state shape: (7, 8)
+Test state shape: (7, 8)
+Training one-step transitions: 31
+Sampling interval: 20.0 seconds
+
+IDENTIFIABILITY AUDIT
+-------------------------------------------------------
+Training transitions: 31
+Active modal dimensions: 8
+Transitions per modal dimension: 3.875
+
+WARNING: Current trajectory is too short for a robust high-capacity neural drift, direct memory kernel, latent colored OU state and multiplicative diffusion to be reliably identified simultaneously.
+VERIFIED: neural_gle_nsc_results/cell11_cosine_mode_energy.png
+VERIFIED: neural_gle_nsc_results/cell11_modal_time_series.png
+VERIFIED: neural_gle_nsc_results/cell11_modal_acf.png
+VERIFIED: neural_gle_nsc_results/cell11_cross_modal_correlation.png
+VERIFIED: neural_gle_nsc_results/cell11_modal_reconstruction.png
+VERIFIED: neural_gle_nsc_results/cell11_modal_coefficients.csv
+VERIFIED: neural_gle_nsc_results/cell11_acf_summary.csv
+VERIFIED: neural_gle_nsc_results/cell11_cross_modal_correlation.csv
+VERIFIED: neural_gle_nsc_results/cell11_modal_training_data.npz
+VERIFIED: neural_gle_nsc_results/cell11_modal_audit_report.json
+
+========================================================================
+CELL 11 COMPLETED
+========================================================================
+Primary configuration: moderate
+Spatial transformation: DCT-II
+Open-interface boundary treatment: YES
+Selected cosine modes: 8
+Active modal dimensions: 8
+Modal state shape: (46, 8)
+Training observations: 32
+Validation observations: 7
+Test observations: 7
+Training increments: 31
+Maximum cross-mode correlation: 0.8933744021408624
+Modal reconstruction RMSE: 0.6091689073481276
+Variance retained: 0.9053753535456776
+
+Neural GLE fitting: NOT PERFORMED
+Prony expansion: NOT PERFORMED
+Milstein integration: NOT PERFORMED
+
+Cell 11 provides the modal state and pre-training identifiability audit.

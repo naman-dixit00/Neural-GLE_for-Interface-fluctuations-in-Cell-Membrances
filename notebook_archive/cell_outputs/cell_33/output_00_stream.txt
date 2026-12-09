@@ -1,0 +1,7 @@
+Cloning into 'Naman_Dixit_Neural-GLE'...
+remote: Enumerating objects: 156, done.[K
+remote: Counting objects: 100% (156/156), done.[K
+remote: Compressing objects: 100% (152/152), done.[K
+remote: Total 156 (delta 37), reused 13 (delta 1), pack-reused 0 (from 0)[K
+Receiving objects: 100% (156/156), 89.88 MiB | 21.32 MiB/s, done.
+Resolving deltas: 100% (37/37), done.

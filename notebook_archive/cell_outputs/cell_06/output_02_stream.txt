@@ -1,0 +1,18 @@
+
+========================================================================
+CELL 4 COMPLETED
+========================================================================
+Raw audit records: 20
+Fine reference steps: 2000000
+Coarse comparison steps: 100000
+Comparable post-burn-in samples: 90001
+
+Saved files:
+experiment_1_results/experiment1_tamed_pdf_comparison.png
+experiment_1_results/experiment1_tamed_pdf_comparison.pdf
+experiment_1_results/experiment1_tamed_comparison.npz
+
+IMPORTANT INTERPRETATION:
+The raw audit tests the unmodified explicit schemes. The PDF/KL comparison uses separately defined coefficient-tamed schemes.
+The fine-step reference is a tamed Milstein numerical reference, not DNS ground truth.
+The reported KL values are descriptive single-path estimates. They are not yet uncertainty-quantified evidence of general superiority.

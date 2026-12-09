@@ -1,0 +1,10 @@
+
+Starting open active-contour tracking...
+Frame 10/57 | length=435.74px | ridge contrast=7.943 | SNR=0.658 | step RMSE=135.96px
+Frame 20/57 | length=475.16px | ridge contrast=9.257 | SNR=5.545 | step RMSE=124.20px
+Frame 30/57 | length=208.38px | ridge contrast=3.665 | SNR=0.797 | step RMSE=12.99px
+Frame 40/57 | length=133.80px | ridge contrast=4.556 | SNR=25.070 | step RMSE=139.54px
+Frame 50/57 | length=1364.19px | ridge contrast=1.781 | SNR=2.160 | step RMSE=131.36px
+
+Contour tracking completed.
+Contour array: (57, 100, 2)

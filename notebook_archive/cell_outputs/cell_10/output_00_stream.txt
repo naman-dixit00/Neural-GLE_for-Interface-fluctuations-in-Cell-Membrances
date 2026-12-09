@@ -1,0 +1,111 @@
+========================================================================
+CELL 7 — TIME-STEP REFINEMENT
+========================================================================
+Independent realizations: 10
+Reference dt: 1e-05
+Coarse time steps: [0.0002, 0.0001, 5e-05, 2e-05]
+
+--------------------------------------------------------------------
+Independent realization 1/10 | seed=20261330
+dt=2.0e-04 | EM RMSE=1.791505 | Milstein RMSE=1.696120
+dt=1.0e-04 | EM RMSE=1.701835 | Milstein RMSE=1.537119
+dt=5.0e-05 | EM RMSE=1.544330 | Milstein RMSE=1.307430
+dt=2.0e-05 | EM RMSE=1.143220 | Milstein RMSE=0.825514
+
+--------------------------------------------------------------------
+Independent realization 2/10 | seed=20271330
+dt=2.0e-04 | EM RMSE=1.775876 | Milstein RMSE=1.660388
+dt=1.0e-04 | EM RMSE=1.687862 | Milstein RMSE=1.505151
+dt=5.0e-05 | EM RMSE=1.536929 | Milstein RMSE=1.287232
+dt=2.0e-05 | EM RMSE=1.201608 | Milstein RMSE=0.767241
+
+--------------------------------------------------------------------
+Independent realization 3/10 | seed=20272339
+dt=2.0e-04 | EM RMSE=1.771454 | Milstein RMSE=1.652859
+dt=1.0e-04 | EM RMSE=1.699148 | Milstein RMSE=1.508919
+dt=5.0e-05 | EM RMSE=1.552425 | Milstein RMSE=1.295782
+dt=2.0e-05 | EM RMSE=1.197536 | Milstein RMSE=0.793130
+
+--------------------------------------------------------------------
+Independent realization 4/10 | seed=20273348
+dt=2.0e-04 | EM RMSE=1.789988 | Milstein RMSE=1.673252
+dt=1.0e-04 | EM RMSE=1.713814 | Milstein RMSE=1.523293
+dt=5.0e-05 | EM RMSE=1.576451 | Milstein RMSE=1.323399
+dt=2.0e-05 | EM RMSE=1.196471 | Milstein RMSE=0.852845
+
+--------------------------------------------------------------------
+Independent realization 5/10 | seed=20274357
+dt=2.0e-04 | EM RMSE=1.794732 | Milstein RMSE=1.668690
+dt=1.0e-04 | EM RMSE=1.720478 | Milstein RMSE=1.510717
+dt=5.0e-05 | EM RMSE=1.566264 | Milstein RMSE=1.297716
+dt=2.0e-05 | EM RMSE=1.205678 | Milstein RMSE=0.828935
+
+--------------------------------------------------------------------
+Independent realization 6/10 | seed=20275366
+dt=2.0e-04 | EM RMSE=1.821275 | Milstein RMSE=1.702008
+dt=1.0e-04 | EM RMSE=1.739678 | Milstein RMSE=1.526724
+dt=5.0e-05 | EM RMSE=1.570189 | Milstein RMSE=1.311256
+dt=2.0e-05 | EM RMSE=1.213414 | Milstein RMSE=0.799851
+
+--------------------------------------------------------------------
+Independent realization 7/10 | seed=20276375
+dt=2.0e-04 | EM RMSE=1.730428 | Milstein RMSE=1.626543
+dt=1.0e-04 | EM RMSE=1.670807 | Milstein RMSE=1.506018
+dt=5.0e-05 | EM RMSE=1.543335 | Milstein RMSE=1.285860
+dt=2.0e-05 | EM RMSE=1.167375 | Milstein RMSE=0.791500
+
+--------------------------------------------------------------------
+Independent realization 8/10 | seed=20277384
+dt=2.0e-04 | EM RMSE=1.805976 | Milstein RMSE=1.703279
+dt=1.0e-04 | EM RMSE=1.748430 | Milstein RMSE=1.562399
+dt=5.0e-05 | EM RMSE=1.616113 | Milstein RMSE=1.357680
+dt=2.0e-05 | EM RMSE=1.256168 | Milstein RMSE=0.916747
+
+--------------------------------------------------------------------
+Independent realization 9/10 | seed=20278393
+dt=2.0e-04 | EM RMSE=1.798017 | Milstein RMSE=1.686592
+dt=1.0e-04 | EM RMSE=1.737865 | Milstein RMSE=1.568755
+dt=5.0e-05 | EM RMSE=1.577278 | Milstein RMSE=1.332102
+dt=2.0e-05 | EM RMSE=1.205160 | Milstein RMSE=0.841502
+
+--------------------------------------------------------------------
+Independent realization 10/10 | seed=20279402
+dt=2.0e-04 | EM RMSE=1.760519 | Milstein RMSE=1.653436
+dt=1.0e-04 | EM RMSE=1.685595 | Milstein RMSE=1.500810
+dt=5.0e-05 | EM RMSE=1.521556 | Milstein RMSE=1.276271
+dt=2.0e-05 | EM RMSE=1.171164 | Milstein RMSE=0.805098
+
+Total refinement runtime:
+711.956 seconds
+
+========================================================================
+TIME-STEP REFINEMENT SUMMARY
+========================================================================
+
+Time step = 2.00e-04
+------------------------------------------------------------
+EM:       KL=0.377708 | RMSE=1.783977 (95% CI 1.765629, 1.802325)
+Milstein: KL=0.200692 | RMSE=1.672317 (95% CI 1.654477, 1.690156)
+
+Time step = 1.00e-04
+------------------------------------------------------------
+EM:       KL=0.244519 | RMSE=1.710551 (95% CI 1.691986, 1.729116)
+Milstein: KL=0.123471 | RMSE=1.524991 (95% CI 1.507683, 1.542298)
+
+Time step = 5.00e-05
+------------------------------------------------------------
+EM:       KL=0.125110 | RMSE=1.560487 (95% CI 1.541337, 1.579637)
+Milstein: KL=0.059959 | RMSE=1.307473 (95% CI 1.289825, 1.325121)
+
+Time step = 2.00e-05
+------------------------------------------------------------
+EM:       KL=0.027132 | RMSE=1.195779 (95% CI 1.173982, 1.217577)
+Milstein: KL=0.010588 | RMSE=0.822236 (95% CI 0.792162, 0.852311)
+
+========================================================================
+EMPIRICAL LOG-LOG RMSE REFINEMENT SLOPES
+========================================================================
+Tamed EM slope:       0.1739
+Tamed Milstein slope: 0.3070
+
+These slopes describe this particular step-dependent coefficient-taming construction. They are not formal convergence-order estimates.

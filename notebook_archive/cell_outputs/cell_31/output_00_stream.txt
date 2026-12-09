@@ -1,0 +1,58 @@
+===========================================================================
+CELL 12 — DIRECT NEURAL GLE + MILSTEIN
+===========================================================================
+Archive keys: ['q_raw', 'q_standardized', 'q_train', 'q_validation', 'q_test', 'dct_coefficients', 'reconstruction', 'original_H', 'arc_length', 'time_seconds', 'active_mode_indices', 'normalization_mean', 'normalization_std', 'training_indices', 'validation_indices', 'test_indices']
+
+Archive loaded successfully.
+Full modal state: (46, 8)
+Train: (32, 8)
+Validation: (7, 8)
+Test: (7, 8)
+Sampling interval: 20.0 seconds
+
+Selected DCT modes: [4, 1, 2]
+Reduced state shape: (46, 3)
+
+Transition shapes
+Train: (30, 3) (30, 2, 3) (30, 3)
+Validation: (7, 3) (7, 2, 3) (7, 3)
+Test: (7, 3) (7, 2, 3) (7, 3)
+
+Training...
+Device: cpu
+Epoch   1 | Train=39.272602 | Val=18.050404 | Best=18.050404
+Epoch  20 | Train=20.203392 | Val=13.049387 | Best=13.049387
+Epoch  40 | Train=8.419282 | Val=6.919878 | Best=6.919878
+Epoch  60 | Train=2.956671 | Val=2.534757 | Best=2.534757
+Epoch  80 | Train=1.550144 | Val=4.008530 | Best=2.358950
+Epoch 100 | Train=1.039791 | Val=2.813690 | Best=2.358950
+Epoch 120 | Train=0.668699 | Val=2.038289 | Best=2.038289
+Epoch 140 | Train=0.433824 | Val=1.342248 | Best=1.342248
+Epoch 160 | Train=0.287339 | Val=0.878457 | Best=0.878457
+Epoch 180 | Train=0.189206 | Val=0.569409 | Best=0.569409
+Epoch 200 | Train=0.124801 | Val=0.357223 | Best=0.357223
+Epoch 220 | Train=0.091378 | Val=0.250003 | Best=0.250003
+Epoch 240 | Train=0.074512 | Val=0.205327 | Best=0.205327
+Epoch 260 | Train=0.065041 | Val=0.191341 | Best=0.191341
+Epoch 280 | Train=0.059136 | Val=0.192787 | Best=0.190590
+Epoch 300 | Train=0.055141 | Val=0.202009 | Best=0.190590
+Early stopping at epoch 317; best epoch = 267
+
+Training completed.
+Best epoch: 267
+Best validation loss: 0.19059030711650848
+
+Training residual-based diffusion initialization
+Residual SD: [0.22870792 0.3186228  0.19794902]
+Diffusion initialization: [0.05       0.05       0.04426275]
+
+ONE-STEP CONDITIONAL-MEAN PREDICTION
+-----------------------------------------------------------------
+train        | RMSE=0.249385 | MAE=0.197354
+validation   | RMSE=0.436361 | MAE=0.340472
+test         | RMSE=0.767549 | MAE=0.587228
+
+MILSTEIN ROLLOUT
+-----------------------------------------------------------------
+Number of independent trajectories: 30
+Test rollout RMSE: 1.8797219073193072

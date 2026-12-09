@@ -1,0 +1,27 @@
+VERIFIED: neural_gle_nsc_results/cell10B_reference_contour.png
+VERIFIED: neural_gle_nsc_results/cell10C_H_st_sensitivity.png
+VERIFIED: neural_gle_nsc_results/cell10C_tracking_sensitivity.png
+VERIFIED: neural_gle_nsc_results/cell10C_subpixel_diagnostics.png
+VERIFIED: neural_gle_nsc_results/cell10C_temporal_movement.png
+VERIFIED: neural_gle_nsc_results/cell10C_subpixel_interface_data.npz
+VERIFIED: neural_gle_nsc_results/cell10C_parameter_sensitivity.csv
+VERIFIED: neural_gle_nsc_results/cell10C_H_st_pointwise.csv
+VERIFIED: neural_gle_nsc_results/cell10C_refinement_report.json
+
+========================================================================
+CELL 10C COMPLETED
+========================================================================
+Three parameter configurations completed.
+C0-only ridge evidence: YES
+Sub-pixel parabolic interpolation: YES
+Invalid peak interpolation: REJECTED
+Artificial spline waves: NO
+Maximum |normal offset|: 15.0 pixels
+Maximum final frame displacement: 5.0 pixels
+Contour closure: NO
+ROI escape: NO
+JSON serialization: PASSED
+JSON reopening: PASSED
+Neural GLE training: NOT YET PERFORMED
+
+No parameter configuration has been automatically declared scientifically optimal.

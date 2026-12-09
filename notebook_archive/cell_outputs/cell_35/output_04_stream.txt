@@ -1,0 +1,30 @@
+
+==================================================================================
+CELL 13 FINISHED — REAL DATA, STRICT Q-ONLY FIT
+==================================================================================
+Architecture: coupled drift + full 2x2 L1-Prony matrices + OU eta filter
+Integrator: diagonal Milstein for q; exact linear OU transition
+Latent labels used: NONE
+Modes: [4, 1] | dt: 20.0
+Train/validation/test transitions: 30/7/7
+Best epoch: 47
+Test RMSEs:
+  Markovian SLR + EM: one-step=0.297728; 7-step rollout=0.699648
+  Direct Neural GLE + Milstein (3-mode fit, [4,1] projection): one-step=0.332543; 7-step rollout=1.946935
+  Q-only L1-Prony Neural GLE + Milstein: one-step=0.309970; 7-step rollout=0.660552
+
+Saved outputs:
+ - neural_gle_nsc_results/cell13_qonly_training_history.csv
+ - neural_gle_nsc_results/cell13_qonly_structured_prony_gle.pt
+ - neural_gle_nsc_results/cell13_real_qonly_comparison.csv
+ - neural_gle_nsc_results/cell13_real_qonly_predictions.csv
+ - neural_gle_nsc_results/cell13_real_qonly_prony_parameters.csv
+ - neural_gle_nsc_results/cell13_real_qonly_rollouts.npz
+ - neural_gle_nsc_results/cell13_real_qonly_report.json
+ - neural_gle_nsc_results/cell13_real_qonly_metrics.png
+ - neural_gle_nsc_results/cell13_real_qonly_rollouts.png
+ - neural_gle_nsc_results/cell13_real_qonly_residual_acf.png
+
+SCIENTIFIC LIMIT: short single-trajectory q-only inference is underdetermined;
+do not interpret fitted kernel/noise parameters as validated biological estimates.
+==================================================================================

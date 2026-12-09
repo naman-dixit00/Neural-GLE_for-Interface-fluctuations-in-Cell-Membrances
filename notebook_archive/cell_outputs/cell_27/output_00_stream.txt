@@ -1,0 +1,21 @@
+========================================================================
+CELL 10B — BOUNDED MEMBRANE RIDGE TRACKING
+========================================================================
+Input channel: C0
+Z planes: [6, 7, 8]
+Primary frames: 46
+Additional audit frames: 11
+Normal displacement bound: 15
+Maximum inter-frame movement: 5.0
+
+Loading C0 planes from Z=6,7,8...
+Three-plane stack shape: (57, 3, 115, 140)
+Background correction completed.
+C0 three-slice average generated.
+
+Computing C0 membrane ridge response...
+Fixed ridge scale: 16.72447395324707
+
+Refining reference interface at T=0...
+Initial adjustment maximum: 4.0000000000000036 pixels
+Initial ridge score: 0.17460964620113373

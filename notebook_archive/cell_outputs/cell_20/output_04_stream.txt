@@ -1,0 +1,24 @@
+
+TEMPORAL RESOLUTION
+-------------------------------------------------------
+Frame interval: 20.00 s
+Number of frames: 114
+Total recording duration: 2260.00 s
+Total duration: 37.67 minutes
+Sampling frequency: 0.05000 Hz
+Nyquist frequency: 0.02500 Hz
+Nyquist limiting period: 40.00 s
+VERIFIED: neural_gle_nsc_results/cell7_dual_channel_overlay_montage.png
+VERIFIED: neural_gle_nsc_results/cell7_dual_channel_3d_projection.png
+VERIFIED: neural_gle_nsc_results/cell7_membrane_candidate_planes.png
+VERIFIED: neural_gle_nsc_results/cell7_dual_channel_audit.json
+
+========================================================================
+CELL 7 COMPLETED
+========================================================================
+Dual-channel overlay generated.
+Z-projection generated for visual localization.
+Membrane candidate-plane montage generated.
+Temporal sampling audit completed.
+
+No ROI or medial Z-plane has been automatically selected. Biological geometry must be checked first.

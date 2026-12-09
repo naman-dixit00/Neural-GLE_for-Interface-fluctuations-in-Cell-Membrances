@@ -1,0 +1,49 @@
+========================================================================
+CELL 11 — MODAL DECOMPOSITION AND MEMORY AUDIT
+========================================================================
+Input: neural_gle_nsc_results/cell10C_subpixel_interface_data.npz
+Selected configuration: moderate
+
+Configuration selection verified.
+Available: ['baseline', 'moderate', 'relaxed']
+Selected: moderate
+Original H shape: (46, 100)
+
+Endpoint exclusion completed.
+Retained spatial samples: 94
+H(s,t) shape: (46, 94)
+Spatial units: pixels
+Temporal interval: 20.0 seconds
+
+QUANTIZATION AUDIT
+-------------------------------------------------------
+Integer-valued offset fraction: 0.7726641998149861
+Zero-increment fraction: 0.508983451536643
+Valid subpixel interpolation fraction: 0.23238770685579196
+
+TEMPORAL DATA SPLIT
+-------------------------------------------------------
+Training: 0 to 31 | N = 32
+Validation: 32 to 38 | N = 7
+Test: 39 to 45 | N = 7
+
+SPATIAL MODE SELECTION
+-------------------------------------------------------
+Selected cosine modes: 8
+Training energy represented: 0.9135443556466857
+
+ACTIVE MODAL STATE
+-------------------------------------------------------
+Selected modes: 8
+Active modes: 8
+Active DCT indices: [0, 1, 2, 3, 4, 5, 6, 7]
+Standardized q shape: (46, 8)
+
+MODAL RECONSTRUCTION
+-------------------------------------------------------
+Number of modes: 8
+Reconstruction RMSE: 0.6091689073481276
+Variance retained: 0.9053753535456776
+
+AUTOCORRELATION RESULTS
+-------------------------------------------------------

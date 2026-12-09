@@ -1,0 +1,11 @@
+========================================================================
+CELL 9 — ISOLATED MEMBRANE CHANNEL INSPECTION
+========================================================================
+Provisional Z: 7
+Context ROI: (95, 250, 145, 300)
+Membrane channel: 0
+Arp66b channel: 1
+
+Extracted images:
+Membrane: 9
+Arp66b: 9

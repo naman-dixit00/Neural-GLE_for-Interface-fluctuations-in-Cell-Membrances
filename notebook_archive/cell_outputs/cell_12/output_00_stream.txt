@@ -1,0 +1,87 @@
+========================================================================
+CELL 8 — SEED-WISE DISTRIBUTIONAL VALIDATION
+========================================================================
+
+------------------------------------------------------------------------
+TIME STEP: 2.00e-04
+------------------------------------------------------------------------
+Seed 20261330 | KL EM=0.36261 | KL Milstein=0.19022 | Difference=0.17239 | Reduction=47.54%
+Seed 20271330 | KL EM=0.35743 | KL Milstein=0.18243 | Difference=0.17501 | Reduction=48.96%
+Seed 20272339 | KL EM=0.35823 | KL Milstein=0.18100 | Difference=0.17723 | Reduction=49.47%
+Seed 20273348 | KL EM=0.36498 | KL Milstein=0.18393 | Difference=0.18105 | Reduction=49.60%
+Seed 20274357 | KL EM=0.36621 | KL Milstein=0.18580 | Difference=0.18041 | Reduction=49.26%
+Seed 20275366 | KL EM=0.37986 | KL Milstein=0.20171 | Difference=0.17815 | Reduction=46.90%
+Seed 20276375 | KL EM=0.35269 | KL Milstein=0.17992 | Difference=0.17277 | Reduction=48.99%
+Seed 20277384 | KL EM=0.36386 | KL Milstein=0.18450 | Difference=0.17936 | Reduction=49.29%
+Seed 20278393 | KL EM=0.37602 | KL Milstein=0.19570 | Difference=0.18032 | Reduction=47.95%
+Seed 20279402 | KL EM=0.35840 | KL Milstein=0.18093 | Difference=0.17747 | Reduction=49.52%
+
+Summary:
+EM KL: 0.364030 (95% CI 0.357999, 0.370061)
+Milstein KL: 0.186614 (95% CI 0.181488, 0.191740)
+Paired KL difference: 0.177416 (95% CI 0.175185, 0.179647)
+Relative reduction: 48.750% (95% CI 48.074%, 49.425%)
+Seeds with lower Milstein KL: 10/10
+
+------------------------------------------------------------------------
+TIME STEP: 1.00e-04
+------------------------------------------------------------------------
+Seed 20261330 | KL EM=0.23918 | KL Milstein=0.11945 | Difference=0.11973 | Reduction=50.06%
+Seed 20271330 | KL EM=0.23979 | KL Milstein=0.11494 | Difference=0.12484 | Reduction=52.06%
+Seed 20272339 | KL EM=0.23810 | KL Milstein=0.12131 | Difference=0.11679 | Reduction=49.05%
+Seed 20273348 | KL EM=0.23937 | KL Milstein=0.11596 | Difference=0.12341 | Reduction=51.56%
+Seed 20274357 | KL EM=0.24106 | KL Milstein=0.11755 | Difference=0.12351 | Reduction=51.24%
+Seed 20275366 | KL EM=0.24984 | KL Milstein=0.12210 | Difference=0.12774 | Reduction=51.13%
+Seed 20276375 | KL EM=0.22930 | KL Milstein=0.11430 | Difference=0.11500 | Reduction=50.15%
+Seed 20277384 | KL EM=0.23620 | KL Milstein=0.11629 | Difference=0.11992 | Reduction=50.77%
+Seed 20278393 | KL EM=0.25178 | KL Milstein=0.12971 | Difference=0.12207 | Reduction=48.48%
+Seed 20279402 | KL EM=0.24316 | KL Milstein=0.11844 | Difference=0.12472 | Reduction=51.29%
+
+Summary:
+EM KL: 0.240777 (95% CI 0.236164, 0.245390)
+Milstein KL: 0.119004 (95% CI 0.115740, 0.122269)
+Paired KL difference: 0.121772 (95% CI 0.118973, 0.124572)
+Relative reduction: 50.579% (95% CI 49.766%, 51.392%)
+Seeds with lower Milstein KL: 10/10
+
+------------------------------------------------------------------------
+TIME STEP: 5.00e-05
+------------------------------------------------------------------------
+Seed 20261330 | KL EM=0.12599 | KL Milstein=0.05952 | Difference=0.06648 | Reduction=52.76%
+Seed 20271330 | KL EM=0.12434 | KL Milstein=0.05757 | Difference=0.06677 | Reduction=53.70%
+Seed 20272339 | KL EM=0.12630 | KL Milstein=0.05958 | Difference=0.06672 | Reduction=52.83%
+Seed 20273348 | KL EM=0.12469 | KL Milstein=0.05953 | Difference=0.06516 | Reduction=52.26%
+Seed 20274357 | KL EM=0.12307 | KL Milstein=0.05856 | Difference=0.06451 | Reduction=52.42%
+Seed 20275366 | KL EM=0.12815 | KL Milstein=0.06074 | Difference=0.06741 | Reduction=52.60%
+Seed 20276375 | KL EM=0.12141 | KL Milstein=0.05671 | Difference=0.06470 | Reduction=53.29%
+Seed 20277384 | KL EM=0.12206 | KL Milstein=0.05941 | Difference=0.06264 | Reduction=51.32%
+Seed 20278393 | KL EM=0.12858 | KL Milstein=0.06472 | Difference=0.06386 | Reduction=49.66%
+Seed 20279402 | KL EM=0.12295 | KL Milstein=0.05913 | Difference=0.06383 | Reduction=51.91%
+
+Summary:
+EM KL: 0.124755 (95% CI 0.122990, 0.126521)
+Milstein KL: 0.059547 (95% CI 0.058014, 0.061080)
+Paired KL difference: 0.065208 (95% CI 0.064083, 0.066333)
+Relative reduction: 52.276% (95% CI 51.464%, 53.087%)
+Seeds with lower Milstein KL: 10/10
+
+------------------------------------------------------------------------
+TIME STEP: 2.00e-05
+------------------------------------------------------------------------
+Seed 20261330 | KL EM=0.02633 | KL Milstein=0.01065 | Difference=0.01568 | Reduction=59.56%
+Seed 20271330 | KL EM=0.02765 | KL Milstein=0.01039 | Difference=0.01726 | Reduction=62.43%
+Seed 20272339 | KL EM=0.02773 | KL Milstein=0.01041 | Difference=0.01732 | Reduction=62.47%
+Seed 20273348 | KL EM=0.02716 | KL Milstein=0.01096 | Difference=0.01620 | Reduction=59.63%
+Seed 20274357 | KL EM=0.02831 | KL Milstein=0.01097 | Difference=0.01735 | Reduction=61.27%
+Seed 20275366 | KL EM=0.02784 | KL Milstein=0.01031 | Difference=0.01752 | Reduction=62.96%
+Seed 20276375 | KL EM=0.02732 | KL Milstein=0.01044 | Difference=0.01687 | Reduction=61.77%
+Seed 20277384 | KL EM=0.02755 | KL Milstein=0.01159 | Difference=0.01597 | Reduction=57.95%
+Seed 20278393 | KL EM=0.02844 | KL Milstein=0.01162 | Difference=0.01682 | Reduction=59.15%
+Seed 20279402 | KL EM=0.02510 | KL Milstein=0.01056 | Difference=0.01454 | Reduction=57.94%
+
+Summary:
+EM KL: 0.027342 (95% CI 0.026636, 0.028049)
+Milstein KL: 0.010788 (95% CI 0.010442, 0.011135)
+Paired KL difference: 0.016554 (95% CI 0.015874, 0.017233)
+Relative reduction: 60.513% (95% CI 59.157%, 61.869%)
+Seeds with lower Milstein KL: 10/10

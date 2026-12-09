@@ -1,0 +1,7 @@
+Cloning into 'InterInterface-Fluctuations-in-a-Turbulent-Binary-Fluid-using-Data-Driven-Methods'...
+remote: Enumerating objects: 32, done.[K
+remote: Counting objects: 100% (32/32), done.[K
+remote: Compressing objects: 100% (31/31), done.[K
+remote: Total 32 (delta 8), reused 0 (delta 0), pack-reused 0 (from 0)[K
+Receiving objects: 100% (32/32), 13.01 MiB | 7.21 MiB/s, done.
+Resolving deltas: 100% (8/8), done.

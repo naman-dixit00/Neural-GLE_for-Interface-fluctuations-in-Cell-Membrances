@@ -1,0 +1,20 @@
+========================================================================
+CELL 10 — C0 MEMBRANE INTERFACE EXTRACTION
+========================================================================
+Working Z: 7
+Channel: 0
+Primary frames: 46
+Audit frames: 11
+Primary observation duration: 900.0 seconds
+ROI: (105, 245, 175, 290)
+Initial contour points: 12
+
+Raw C0 stack loaded: (57, 115, 140)
+Background correction completed.
+Negative residual values clipped: YES — for ridge-detection preprocessing only.
+Original raw images preserved: YES
+
+Computing Sato ridge responses...
+Fixed ridge scaling factor: 16.34894561767578
+Frame-specific normalization: NOT USED
+Photobleaching correction: NOT USED

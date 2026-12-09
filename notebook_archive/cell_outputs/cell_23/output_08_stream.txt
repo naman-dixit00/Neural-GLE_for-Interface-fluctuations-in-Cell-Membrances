@@ -1,0 +1,40 @@
+
+PRIMARY WINDOW QUALITY
+----------------------
+Frames: 46
+Median ridge contrast: 5.458959579467773
+Median ridge SNR: 1.4965189439945619
+Frames with low SNR: 21
+Frames with large tracking step: 36
+
+ADDITIONAL AUDIT WINDOW
+-----------------------
+Frames: 11
+Median ridge contrast: 4.933095932006836
+Median ridge SNR: 2.1602240666324106
+VERIFIED: neural_gle_nsc_results/cell10_tracked_membrane_contours.png
+VERIFIED: neural_gle_nsc_results/cell10_tracking_quality.png
+VERIFIED: neural_gle_nsc_results/cell10_H_st_heatmap.png
+VERIFIED: neural_gle_nsc_results/cell10_H_profiles.png
+VERIFIED: neural_gle_nsc_results/cell10_H_st_pointwise.csv
+VERIFIED: neural_gle_nsc_results/cell10_contour_tracking_quality.csv
+VERIFIED: neural_gle_nsc_results/cell10_interface_extraction_report.json
+VERIFIED: neural_gle_nsc_results/cell10_H_st_interface_data.npz
+
+========================================================================
+CELL 10 COMPLETED
+========================================================================
+Raw input channel: C0 only
+Provisional plane: Z=7
+Tracked frames: 57
+Primary frames: 46
+Audit frames: 11
+Contour representation: OPEN
+Artificial closure: NO
+H(s,t) shape: (46, 100)
+Reference arc length: 179.74957885156172 pixels
+Coordinate units: pixels
+
+IMPORTANT:
+Cell 10 provides a candidate interface extraction. Inspect the tracked-contour montage and QC flags before accepting H(s,t) for Neural GLE fitting.
+No Neural GLE fitting has been performed in this cell.

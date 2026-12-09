@@ -1,0 +1,11 @@
+========================================================================
+CELL 7 — DUAL-CHANNEL ICB LOCALIZATION
+========================================================================
+Membrane channel: 0
+Arp66b channel: 1
+Selected timepoints: [0, 28, 56, 85, 113]
+
+Selected volume shape:
+(5, 15, 2, 317, 317)
+Expected:
+(5, 15, 2, 317, 317)

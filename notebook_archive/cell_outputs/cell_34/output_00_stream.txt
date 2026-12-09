@@ -1,0 +1,47 @@
+==============================================================================
+CELL 12B — MARKOVIAN SLR + EULER–MARUYAMA
+==============================================================================
+Dataset loaded and verified.
+Modes: [4, 1, 2]
+Sampling interval: 20.0 seconds
+Full state: (46, 3)
+
+Exact transition split verified:
+Train: 30 transitions
+Validation: 7 transitions
+Test: 7 transitions
+
+Fitted SLR coefficients
+------------------------------------------------------------------------------
+Mode 4: a0=-0.00406725, a1=-0.00645200, a3=-0.00000000, sigma=0.04517836
+Mode 1: a0=-0.00471887, a1=-0.01145189, a3=-0.00000000, sigma=0.07358005
+Mode 2: a0=0.00237444, a1=-0.00000000, a3=-0.00223697, sigma=0.06307366
+
+Coefficient constraints verified.
+
+Euler–Maruyama rollout audit
+------------------------------------------------------------------------------
+Requested trajectories: 30
+Failed trajectories: 0
+Completed trajectories: 30
+
+====================================================================================================
+MARKOVIAN SLR + EM  vs.  DIRECT NEURAL GLE + MILSTEIN
+====================================================================================================
+                   Window Metric  SLR + EM  Neural GLE + Milstein  SLR_minus_NGLE
+         Train (one-step)   RMSE  0.271444               0.249385        0.022059
+         Train (one-step)    MAE  0.219872               0.197354        0.022517
+    Validation (one-step)   RMSE  0.352606               0.436361       -0.083754
+    Validation (one-step)    MAE  0.282975               0.340472       -0.057496
+          Test (one-step)   RMSE  0.266430               0.767549       -0.501119
+          Test (one-step)    MAE  0.224123               0.587228       -0.363104
+Test (stochastic rollout)   RMSE  0.673052               1.879722       -1.206669
+Test (stochastic rollout)    MAE  0.605390               1.478438       -0.873049
+
+Constant diffusion estimates for SLR:
+Mode 4: sigma = 0.04517836
+Mode 1: sigma = 0.07358005
+Mode 2: sigma = 0.06307366
+
+Rollout stability:
+Failed SLR EM trajectories: 0

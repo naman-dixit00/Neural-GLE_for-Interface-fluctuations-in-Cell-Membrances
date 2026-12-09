@@ -1,0 +1,36 @@
+
+XY SPATIAL CALIBRATION
+--------------------------------------------------
+Pixel width: None
+Pixel height: None
+XY calibration is NOT available in the ImageJ metadata extracted from this TIFF.
+All contour measurements must remain in pixel units until spatial calibration is independently verified.
+
+====================================================================
+CELL 6 COMPLETED SUCCESSFULLY
+====================================================================
+
+TIFF INFORMATION
+Axes: TZCYX
+Shape: (114, 15, 2, 317, 317)
+
+BIOLOGICAL CHANNELS
+Membrane: PLCδ-PH-mCherry — plasma membrane
+Arp66b: Arp66b-GFP — Arp2/3-associated signal
+
+ACQUISITION INFORMATION
+Frame interval: 20.0 seconds
+Z spacing: 0.3 µm
+
+SAVED OUTPUTS
+VERIFIED: neural_gle_nsc_results/cell6_membrane_z_montage.png
+VERIFIED: neural_gle_nsc_results/cell6_arp66b_z_montage.png
+VERIFIED: neural_gle_nsc_results/cell6_channel_z_audit.json
+
+JSON serialization: PASSED
+JSON reopening: PASSED
+JSON integrity verification: PASSED
+
+All Cell 6 execution and integrity checks passed.
+
+IMPORTANT: No Z-plane has been automatically selected. Final medial-plane selection requires biological and geometrical inspection.

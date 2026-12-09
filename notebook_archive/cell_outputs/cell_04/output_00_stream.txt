@@ -1,0 +1,8 @@
+Python: 3.13.18
+Platform: Linux-6.6.159+-x86_64-with-glibc2.39
+NumPy: 2.4.6
+Matplotlib: 3.10.0
+SciPy: 1.16.3
+
+Random seed: 20261130
+Output directory: /content/experiment_1_results

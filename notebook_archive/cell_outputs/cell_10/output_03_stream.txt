@@ -1,0 +1,7 @@
+
+========================================================================
+CELL 7 COMPLETED
+========================================================================
+Saved: experiment_1_results/experiment1_timestep_rmse_refinement.png
+Saved: experiment_1_results/experiment1_timestep_kl_refinement.png
+Saved: experiment_1_results/experiment1_timestep_refinement_results.json
