@@ -1,11 +1,11 @@
-# ============================================================
+
 # EXTRACTED FROM Exp_Notebook_1.ipynb
 # Original notebook cell(s): [12]
 # Source-faithful extraction. Review dependencies before import.
-# ============================================================
+
 
 # ---------------- NOTEBOOK CELL 12 ----------------
-# CELL 8
+
 # SEED-WISE DISTRIBUTIONAL VALIDATION
 
 import numpy as np
@@ -14,9 +14,9 @@ import matplotlib.pyplot as plt
 
 from scipy.stats import kurtosis, t as student_t
 
-# ------------------------------------------------------------
+
 # 1. Validation configuration
-# ------------------------------------------------------------
+
 
 assert len(SEEDS_FOR_REFINEMENT) == 10
 
@@ -29,9 +29,9 @@ print("CELL 8 — SEED-WISE DISTRIBUTIONAL VALIDATION")
 print("=" * 72)
 
 
-# ------------------------------------------------------------
+
 # 2. Across-seed confidence interval
-# ------------------------------------------------------------
+
 
 def seed_mean_ci(values, confidence=0.95):
 
@@ -56,9 +56,9 @@ def seed_mean_ci(values, confidence=0.95):
     }
 
 
-# ------------------------------------------------------------
+
 # 3. Evaluate each seed independently
-# ------------------------------------------------------------
+
 
 for dt in REFINEMENT_STEPS:
 
@@ -161,9 +161,9 @@ for dt in REFINEMENT_STEPS:
             f"Reduction={reduction:.2f}%"
         )
 
-    # --------------------------------------------------------
+
     # 4. Independent-seed summary at this timestep
-    # --------------------------------------------------------
+
 
     def get_metric(name):
         return [x[name] for x in individual]
@@ -187,9 +187,9 @@ for dt in REFINEMENT_STEPS:
         for x in individual
     )
 
-    # --------------------------------------------------------
+
     # 5. Store results
-    # --------------------------------------------------------
+
 
     seedwise_results[f"{dt:.8e}"] = {
         "individual_seed_results": individual,
@@ -233,9 +233,9 @@ for dt in REFINEMENT_STEPS:
     )
 
 
-# ------------------------------------------------------------
+
 # 6. Plot seed-wise KL differences
-# ------------------------------------------------------------
+
 
 fig, axes = plt.subplots(
     2, 2,
@@ -286,9 +286,9 @@ fig.savefig(
 plt.show()
 
 
-# ------------------------------------------------------------
+
 # 7. Save seed-wise validation
-# ------------------------------------------------------------
+
 
 output = {
     "experiment": "L=70 coefficient-tamed EM vs Milstein",

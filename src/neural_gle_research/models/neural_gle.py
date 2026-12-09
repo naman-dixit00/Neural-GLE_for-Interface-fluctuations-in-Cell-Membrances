@@ -1,13 +1,13 @@
-# ============================================================
+
 # EXTRACTED FROM Exp_Notebook_1.ipynb
 # Original notebook cell(s): [31]
 # Source-faithful extraction. Review dependencies before import.
-# ============================================================
+
 
 # ---------------- NOTEBOOK CELL 31 ----------------
-# ============================================================================
+
 # CELL 12 — EXPERIMENT 1: DIRECT NEURAL GLE + MILSTEIN
-# ============================================================================
+
 # Model:
 #   dq = [f_theta(q) + direct_memory(history)]dt
 #        + sigma(q)dW
@@ -24,7 +24,7 @@
 #   Auxiliary Prony states
 #   Latent colored noise eta(t)
 #   Experiment 2
-# ============================================================================
+
 
 import os
 import json
@@ -959,4 +959,3 @@ print("\nEXPERIMENT 1 ONLY")
 print("No Prony expansion.")
 print("No colored noise eta(t).")
 print("No Experiment 2.")
-# ============================================================================

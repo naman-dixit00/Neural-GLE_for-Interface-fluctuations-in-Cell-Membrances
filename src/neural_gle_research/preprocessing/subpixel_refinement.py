@@ -1,12 +1,12 @@
-# ============================================================
+
 # EXTRACTED FROM Exp_Notebook_1.ipynb
 # Original notebook cell(s): [28]
 # Source-faithful extraction. Review dependencies before import.
-# ============================================================
+
 
 # ---------------- NOTEBOOK CELL 28 ----------------
-# ============================================================
-# CELL 10C
+
+
 # SUB-PIXEL NORMAL-RAY REFINEMENT
 # AND TEMPORAL-PENALTY SENSITIVITY ANALYSIS
 #
@@ -34,12 +34,12 @@
 # No spline-generated waves.
 # No artificial contour closure.
 # No Arp66b segmentation.
-# ============================================================
 
 
-# ============================================================
+
+
 # 0. IMPORTS
-# ============================================================
+
 
 import numpy as np
 import pandas as pd
@@ -52,9 +52,9 @@ from pathlib import Path
 from scipy.ndimage import map_coordinates
 
 
-# ============================================================
+
 # 1. CONFIGURATION
-# ============================================================
+
 
 OUTPUT_DIR = Path(OUTPUT_DIR)
 
@@ -185,9 +185,9 @@ print("Final movement limit:", MAX_FINAL_MOVEMENT)
 print("Parameter configurations:", len(PARAMETER_CONFIGS))
 
 
-# ============================================================
+
 # 2. VALIDATE ORIGINAL REFERENCE GEOMETRY
-# ============================================================
+
 
 if not np.all(
     np.isfinite(reference_xy)
@@ -237,9 +237,9 @@ assert np.all(
 )
 
 
-# ============================================================
+
 # 3. PARAMETERIZED DYNAMIC PROGRAMMING
-# ============================================================
+
 
 def run_dp_10c(
 
@@ -274,9 +274,9 @@ def run_dp_10c(
         np.argmin(np.abs(OFFSETS))
     )
 
-    # --------------------------------------------------------
+
     # Candidate coordinates
-    # --------------------------------------------------------
+
 
     candidates = (
 
@@ -297,9 +297,9 @@ def run_dp_10c(
     local_y = cy - ROI_Y_MIN
 
 
-    # --------------------------------------------------------
+
     # Spatial constraints
-    # --------------------------------------------------------
+
 
     valid = (
 
@@ -314,9 +314,9 @@ def run_dp_10c(
     )
 
 
-    # --------------------------------------------------------
+
     # Sample image ridge evidence
-    # --------------------------------------------------------
+
 
     sampled_score = map_coordinates(
 
@@ -342,9 +342,9 @@ def run_dp_10c(
     )
 
 
-    # --------------------------------------------------------
+
     # Local energy
-    # --------------------------------------------------------
+
 
     local_cost = (
 
@@ -358,9 +358,9 @@ def run_dp_10c(
     )
 
 
-    # --------------------------------------------------------
+
     # Temporal energy
-    # --------------------------------------------------------
+
 
     displacement = np.linalg.norm(
 
@@ -380,9 +380,9 @@ def run_dp_10c(
     )
 
 
-    # --------------------------------------------------------
+
     # Fixed endpoint states
-    # --------------------------------------------------------
+
 
     valid[0, :] = False
 
@@ -399,9 +399,9 @@ def run_dp_10c(
     )
 
 
-    # --------------------------------------------------------
+
     # DP initialization
-    # --------------------------------------------------------
+
 
     dp = np.full(
         (n_points, n_states),
@@ -420,9 +420,9 @@ def run_dp_10c(
     ]
 
 
-    # --------------------------------------------------------
+
     # Spatial transition energy
-    # --------------------------------------------------------
+
 
     delta = (
 
@@ -443,9 +443,9 @@ def run_dp_10c(
     )
 
 
-    # --------------------------------------------------------
+
     # Forward recurrence
-    # --------------------------------------------------------
+
 
     for j in range(1, n_points):
 
@@ -492,9 +492,9 @@ def run_dp_10c(
         backpointer[j] = best_previous
 
 
-    # --------------------------------------------------------
+
     # Fixed final endpoint
-    # --------------------------------------------------------
+
 
     final_cost = dp[
         -1,
@@ -509,9 +509,9 @@ def run_dp_10c(
         )
 
 
-    # --------------------------------------------------------
+
     # Backtracking
-    # --------------------------------------------------------
+
 
     selected_states = np.empty(
         n_points,
@@ -552,9 +552,9 @@ def run_dp_10c(
     )
 
 
-    # --------------------------------------------------------
+
     # Geometry checks
-    # --------------------------------------------------------
+
 
     if not np.all(
         np.diff(integer_curve[:, 0]) > 0
@@ -596,9 +596,9 @@ def run_dp_10c(
     return integer_offsets, integer_curve
 
 
-# ============================================================
+
 # 4. SUB-PIXEL PARABOLIC INTERPOLATION
-# ============================================================
+
 
 def refine_subpixel_offsets(
 
@@ -806,9 +806,9 @@ def refine_subpixel_offsets(
     )
 
 
-# ============================================================
+
 # 5. APPLY SUB-PIXEL CORRECTION WITHOUT BREAKING CONSTRAINTS
-# ============================================================
+
 
 def apply_safe_subpixel_refinement(
 
@@ -970,9 +970,9 @@ def apply_safe_subpixel_refinement(
     )
 
 
-# ============================================================
+
 # 6. RUN THREE PARAMETER CONFIGURATIONS
-# ============================================================
+
 
 all_results = {}
 
@@ -997,9 +997,9 @@ for config in PARAMETER_CONFIGS:
     print("lambda_a:", lambda_a)
 
 
-    # --------------------------------------------------------
+
     # Allocate arrays
-    # --------------------------------------------------------
+
 
     integer_offsets_all = np.zeros(
         (
@@ -1049,9 +1049,9 @@ for config in PARAMETER_CONFIGS:
     )
 
 
-    # --------------------------------------------------------
+
     # Reference frame
-    # --------------------------------------------------------
+
 
     contours_all[0] = reference_xy
 
@@ -1063,9 +1063,9 @@ for config in PARAMETER_CONFIGS:
     previous_curve = reference_xy.copy()
 
 
-    # --------------------------------------------------------
+
     # Track subsequent frames
-    # --------------------------------------------------------
+
 
     for t in range(1, N_FRAMES):
 
@@ -1206,9 +1206,9 @@ for config in PARAMETER_CONFIGS:
             )
 
 
-    # --------------------------------------------------------
+
     # Construct normal-displacement field
-    # --------------------------------------------------------
+
 
     H_continuous = subpixel_offsets_all.copy()
 
@@ -1223,9 +1223,9 @@ for config in PARAMETER_CONFIGS:
     H_analysis[:, -ENDPOINT_EXCLUSION:] = np.nan
 
 
-    # --------------------------------------------------------
+
     # Arc-length coordinate
-    # --------------------------------------------------------
+
 
     reference_segment_lengths = np.linalg.norm(
         np.diff(reference_xy, axis=0),
@@ -1238,9 +1238,9 @@ for config in PARAMETER_CONFIGS:
     ])
 
 
-    # --------------------------------------------------------
+
     # Inter-frame movement
-    # --------------------------------------------------------
+
 
     motion = np.linalg.norm(
 
@@ -1263,9 +1263,9 @@ for config in PARAMETER_CONFIGS:
     )
 
 
-    # --------------------------------------------------------
+
     # Sub-pixel diagnostics
-    # --------------------------------------------------------
+
 
     interior = slice(
         ENDPOINT_EXCLUSION,
@@ -1322,9 +1322,9 @@ for config in PARAMETER_CONFIGS:
     )
 
 
-    # --------------------------------------------------------
+
     # Additional quality metrics
-    # --------------------------------------------------------
+
 
     boundary_offset_fraction = float(
         np.mean(
@@ -1392,9 +1392,9 @@ for config in PARAMETER_CONFIGS:
     )
 
 
-    # --------------------------------------------------------
+
     # Save scenario results in memory
-    # --------------------------------------------------------
+
 
     all_results[name] = {
 
@@ -1506,9 +1506,9 @@ for config in PARAMETER_CONFIGS:
     print("Final interpolation alpha mean:", np.mean(alpha_all))
 
 
-# ============================================================
+
 # 7. SUMMARY TABLE
-# ============================================================
+
 
 summary_df = pd.DataFrame(
     summary_records
@@ -1523,9 +1523,9 @@ display(
 )
 
 
-# ============================================================
+
 # 8. THREE-CONFIGURATION H(s,t) COMPARISON
-# ============================================================
+
 
 fig, axes_heatmap = plt.subplots(
     1,
@@ -1597,9 +1597,9 @@ plt.show()
 plt.close(fig)
 
 
-# ============================================================
+
 # 9. CONTOUR OVERLAYS AT SELECTED FRAMES
-# ============================================================
+
 
 DISPLAY_TIMES = [
     0, 14, 28, 42, 45
@@ -1695,9 +1695,9 @@ plt.show()
 plt.close(fig)
 
 
-# ============================================================
+
 # 10. SUB-PIXEL LOCALIZATION DIAGNOSTICS
-# ============================================================
+
 
 fig, axes_diag = plt.subplots(
     2,
@@ -1818,9 +1818,9 @@ plt.show()
 plt.close(fig)
 
 
-# ============================================================
+
 # 11. TRACKING MOVEMENT COMPARISON
-# ============================================================
+
 
 fig, ax = plt.subplots(
     figsize=(10, 5)
@@ -1883,9 +1883,9 @@ plt.show()
 plt.close(fig)
 
 
-# ============================================================
+
 # 12. SAVE NUMERICAL ARRAYS
-# ============================================================
+
 
 configuration_names = [
     cfg["name"]
@@ -1968,9 +1968,9 @@ np.savez_compressed(
 )
 
 
-# ============================================================
+
 # 13. SAVE CSV SUMMARY
-# ============================================================
+
 
 summary_csv = (
     OUTPUT_DIR / "cell10C_parameter_sensitivity.csv"
@@ -2060,9 +2060,9 @@ point_df.to_csv(
 )
 
 
-# ============================================================
+
 # 14. STRICT JSON REPORT
-# ============================================================
+
 
 report = {
 
@@ -2164,9 +2164,9 @@ assert len(
 ) == 3
 
 
-# ============================================================
+
 # 15. FINAL INTEGRITY CHECKS
-# ============================================================
+
 
 assert H_stack.shape == (
     3, 46, 100
@@ -2258,9 +2258,9 @@ for index in range(3):
     ).all()
 
 
-# ============================================================
+
 # 16. FINAL OUTPUT VERIFICATION
-# ============================================================
+
 
 output_files = [
 

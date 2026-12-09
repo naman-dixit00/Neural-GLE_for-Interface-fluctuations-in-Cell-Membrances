@@ -1,17 +1,17 @@
-# ============================================================
+
 # EXTRACTED FROM Exp_Notebook_1.ipynb
 # Original notebook cell(s): [5]
 # Source-faithful extraction. Review dependencies before import.
-# ============================================================
+
 
 # ---------------- NOTEBOOK CELL 5 ----------------
 # CELL 3: Exact evaluation of published coefficient relations
 # Droplet radius specified in the implementation plan
 L = 70.0
 
-# ------------------------------------------------------------
+
 # Stochastic coefficients: Eqs. (36)-(38)
-# ------------------------------------------------------------
+
 
 K0 = 2.6e-2 * L**2 - 7.0 * L + 565.4
 
@@ -20,9 +20,9 @@ K1 = -5.2e-2 * L**2 + 14.8 * L - 1137.8
 K2 = 2.5e-2 * L**2 - 7.3 * L + 565.2
 
 
-# ------------------------------------------------------------
+
 # Drift coefficients: Eqs. (39)-(41)
-# ------------------------------------------------------------
+
 
 c0 = 1.23 * L + 123.75
 
@@ -42,9 +42,9 @@ COEFFICIENTS = {
     "c3": c3,
 }
 
-# ------------------------------------------------------------
+
 # Define drift, diffusion, and diffusion derivative
-# ------------------------------------------------------------
+
 
 def drift(a):
     """Published cubic drift term."""
@@ -64,9 +64,9 @@ def diffusion_derivative(a):
     return K1 + 2.0 * K2 * a
 
 
-# ------------------------------------------------------------
+
 # Basic coefficient verification
-# ------------------------------------------------------------
+
 
 assert L == 70.0
 
@@ -79,9 +79,9 @@ np.testing.assert_allclose(c1, -208.91, rtol=1e-10)
 np.testing.assert_allclose(c3, -15.47, rtol=1e-10)
 
 
-# ------------------------------------------------------------
+
 # Report
-# ------------------------------------------------------------
+
 
 print("=" * 58)
 print("PUBLISHED EQS. (36)-(41): COEFFICIENTS AT L = 70")

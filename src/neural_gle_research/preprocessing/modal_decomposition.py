@@ -1,12 +1,12 @@
-# ============================================================
+
 # EXTRACTED FROM Exp_Notebook_1.ipynb
 # Original notebook cell(s): [29]
 # Source-faithful extraction. Review dependencies before import.
-# ============================================================
+
 
 # ---------------- NOTEBOOK CELL 29 ----------------
-# ============================================================
-# CELL 11
+
+
 # SPATIAL MODAL DECOMPOSITION
 # AND STOCHASTIC MEMORY DIAGNOSTICS
 #
@@ -31,12 +31,12 @@
 # 6. Strict temporal train/validation/test split
 #
 # NO Neural GLE training in this cell.
-# ============================================================
 
 
-# ============================================================
+
+
 # 0. IMPORTS
-# ============================================================
+
 
 import numpy as np
 import pandas as pd
@@ -51,9 +51,9 @@ from scipy.fft import dct, idct
 from scipy.stats import t as student_t
 
 
-# ============================================================
+
 # 1. CONFIGURATION
-# ============================================================
+
 
 OUTPUT_DIR = Path(OUTPUT_DIR)
 
@@ -91,9 +91,9 @@ RANDOM_SEED = 20261201
 np.random.seed(RANDOM_SEED)
 
 
-# ============================================================
+
 # 2. INPUT FILE VERIFICATION
-# ============================================================
+
 
 assert INPUT_NPZ.exists(), (
     f"Missing Cell 10C output: {INPUT_NPZ}"
@@ -108,9 +108,9 @@ print("Input:", INPUT_NPZ)
 print("Selected configuration:", PRIMARY_CONFIG)
 
 
-# ============================================================
+
 # 3. LOAD CELL 10C DATA
-# ============================================================
+
 
 with np.load(
     INPUT_NPZ,
@@ -188,9 +188,9 @@ assert len(time_minutes_all) == 46
 assert len(arc_length_all) == 100
 
 
-# ------------------------------------------------------------
+
 # Find selected configuration
-# ------------------------------------------------------------
+
 
 CONFIG_INDEX = configuration_names.index(
     PRIMARY_CONFIG
@@ -230,9 +230,9 @@ print("Selected:", PRIMARY_CONFIG)
 print("Original H shape:", H_original.shape)
 
 
-# ============================================================
+
 # 4. INPUT QUALITY VALIDATION
-# ============================================================
+
 
 assert H_original.shape == (
     TOTAL_FRAMES, 100
@@ -288,9 +288,9 @@ print("Spatial units: pixels")
 print("Temporal interval:", FRAME_INTERVAL_S, "seconds")
 
 
-# ============================================================
+
 # 5. QUANTIZATION AND STICKING AUDIT
-# ============================================================
+
 
 # This is important because Cell 10C produced a
 # substantial integer-valued fraction.
@@ -354,9 +354,9 @@ print(
 )
 
 
-# ============================================================
+
 # 6. STRICT TEMPORAL SPLIT
-# ============================================================
+
 
 assert 0 < TRAIN_END < VALIDATION_END < TOTAL_FRAMES
 
@@ -403,9 +403,9 @@ print(
 )
 
 
-# ============================================================
+
 # 7. OPEN-CURVE COSINE MODE DECOMPOSITION
-# ============================================================
+
 
 # DCT-II does not impose periodic endpoint wrapping.
 #
@@ -424,9 +424,9 @@ modal_coefficients_all = dct(
 assert modal_coefficients_all.shape == H.shape
 
 
-# ------------------------------------------------------------
+
 # Select mode count using TRAINING DATA ONLY
-# ------------------------------------------------------------
+
 
 training_coefficients = (
     modal_coefficients_all[
@@ -497,9 +497,9 @@ print(
 )
 
 
-# ------------------------------------------------------------
+
 # Modal state q(t)
-# ------------------------------------------------------------
+
 
 q_raw = modal_coefficients_all[
     :,
@@ -512,9 +512,9 @@ assert q_raw.shape == (
 )
 
 
-# ============================================================
+
 # 8. TRAINING-ONLY MODAL STANDARDIZATION
-# ============================================================
+
 
 modal_mean = np.mean(
     q_raw[:TRAIN_END],
@@ -584,9 +584,9 @@ print(
 )
 
 
-# ============================================================
+
 # 9. TEMPORAL RECONSTRUCTION AUDIT
-# ============================================================
+
 
 # Reconstruct using selected DCT modes only.
 
@@ -659,9 +659,9 @@ print(
 )
 
 
-# ============================================================
+
 # 10. AUTOCORRELATION FUNCTION
-# ============================================================
+
 
 def calculate_acf(
     x,
@@ -792,9 +792,9 @@ acf_df = pd.DataFrame(
 )
 
 
-# ============================================================
+
 # 11. CROSS-MODAL CORRELATION
-# ============================================================
+
 
 if N_ACTIVE_MODES >= 2:
 
@@ -845,9 +845,9 @@ print(
 )
 
 
-# ============================================================
+
 # 12. CONDITIONAL-HISTORY PREDICTION AUDIT
-# ============================================================
+
 
 # Compare:
 #
@@ -1115,9 +1115,9 @@ print(
 )
 
 
-# ============================================================
+
 # 13. MODE ENERGY TABLE
-# ============================================================
+
 
 energy_ratio = (
     modal_energy_train
@@ -1153,9 +1153,9 @@ display(
 )
 
 
-# ============================================================
+
 # 14. VISUALIZATION — MODAL ENERGY
-# ============================================================
+
 
 fig, ax = plt.subplots(
     figsize=(9, 5)
@@ -1203,9 +1203,9 @@ plt.show()
 plt.close(fig)
 
 
-# ============================================================
+
 # 15. VISUALIZATION — MODAL TIME SERIES
-# ============================================================
+
 
 fig, axes_modes = plt.subplots(
     N_ACTIVE_MODES,
@@ -1274,9 +1274,9 @@ plt.show()
 plt.close(fig)
 
 
-# ============================================================
+
 # 16. VISUALIZATION — AUTOCORRELATION
-# ============================================================
+
 
 lags = np.arange(
     MAX_ACF_LAG + 1
@@ -1332,9 +1332,9 @@ plt.show()
 plt.close(fig)
 
 
-# ============================================================
+
 # 17. VISUALIZATION — CROSS-MODE CORRELATION
-# ============================================================
+
 
 fig, ax = plt.subplots(
     figsize=(7, 6)
@@ -1382,9 +1382,9 @@ plt.show()
 plt.close(fig)
 
 
-# ============================================================
+
 # 18. VISUALIZATION — MODAL RECONSTRUCTION
-# ============================================================
+
 
 DISPLAY_FRAMES = [
     0, 7, 14, 21, 28, 35, 42, 45
@@ -1458,9 +1458,9 @@ plt.show()
 plt.close(fig)
 
 
-# ============================================================
+
 # 19. TRAIN / VALIDATION / TEST PREPARATION
-# ============================================================
+
 
 q_train = q_standardized[
     train_indices
@@ -1505,9 +1505,9 @@ print(
 )
 
 
-# ============================================================
+
 # 20. PARAMETER IDENTIFIABILITY WARNING
-# ============================================================
+
 
 training_transitions = len(q_train) - 1
 
@@ -1552,9 +1552,9 @@ if (
     )
 
 
-# ============================================================
+
 # 21. SAVE MODAL COEFFICIENT CSV
-# ============================================================
+
 
 modal_records = []
 
@@ -1610,9 +1610,9 @@ modal_df.to_csv(
 )
 
 
-# ============================================================
+
 # 22. SAVE AUTOCORRELATION AND CROSS-MODE RESULTS
-# ============================================================
+
 
 acf_csv = (
     OUTPUT_DIR / "cell11_acf_summary.csv"
@@ -1637,9 +1637,9 @@ cross_correlation_df.to_csv(
 )
 
 
-# ============================================================
+
 # 23. SAVE MODEL-READY MODAL DATA
-# ============================================================
+
 
 modal_npz = (
     OUTPUT_DIR / "cell11_modal_training_data.npz"
@@ -1684,9 +1684,9 @@ np.savez_compressed(
 )
 
 
-# ============================================================
+
 # 24. STRICT JSON REPORT
-# ============================================================
+
 
 def clean_json_value(obj):
 
@@ -1872,9 +1872,9 @@ assert verified_report[
 ]["training"] == [0, 31]
 
 
-# ============================================================
+
 # 25. FINAL OUTPUT VERIFICATION
-# ============================================================
+
 
 output_files = [
 
@@ -1909,9 +1909,9 @@ for path in output_files:
     print("VERIFIED:", path)
 
 
-# ============================================================
+
 # 26. FINAL SUMMARY
-# ============================================================
+
 
 print("\n" + "=" * 72)
 print("CELL 11 COMPLETED")

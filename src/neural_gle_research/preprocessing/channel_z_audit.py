@@ -1,11 +1,11 @@
-# ============================================================
+
 # EXTRACTED FROM Exp_Notebook_1.ipynb
 # Original notebook cell(s): [19]
 # Source-faithful extraction. Review dependencies before import.
-# ============================================================
+
 
 # ---------------- NOTEBOOK CELL 19 ----------------
-# ============================================================
+
 # CELL 6 — CHANNEL IDENTIFICATION & Z-PLANE AUDIT
 #
 # Dataset:
@@ -22,12 +22,12 @@
 #   3. Quantitative Z-plane diagnostics
 #   4. XY calibration audit
 #   5. JSON metadata report with integrity verification
-# ============================================================
 
 
-# ============================================================
+
+
 # 0. IMPORTS AND CONFIGURATION
-# ============================================================
+
 
 import numpy as np
 import pandas as pd
@@ -42,9 +42,9 @@ from scipy.ndimage import gaussian_filter
 from IPython.display import display
 
 
-# ------------------------------------------------------------
+
 # Verify input paths
-# ------------------------------------------------------------
+
 
 DATA_PATH = Path(DATA_PATH)
 OUTPUT_DIR = Path(OUTPUT_DIR)
@@ -66,9 +66,9 @@ print("Input:", DATA_PATH)
 print("Output directory:", OUTPUT_DIR.resolve())
 
 
-# ============================================================
+
 # 1. VERIFY TIFF STRUCTURE
-# ============================================================
+
 
 with tifffile.TiffFile(DATA_PATH) as tif:
 
@@ -113,9 +113,9 @@ with tifffile.TiffFile(DATA_PATH) as tif:
     print("Pages:", len(tif.pages))
 
 
-    # --------------------------------------------------------
+
     # ImageJ metadata
-    # --------------------------------------------------------
+
 
     ij = tif.imagej_metadata or {}
 
@@ -166,9 +166,9 @@ with tifffile.TiffFile(DATA_PATH) as tif:
     )
 
 
-    # --------------------------------------------------------
+
     # Validate TIFF page indexing against ImageJ Labels
-    # --------------------------------------------------------
+
 
     labels = ij.get("Labels", [])
 
@@ -235,9 +235,9 @@ with tifffile.TiffFile(DATA_PATH) as tif:
         )
 
 
-    # ========================================================
+
     # 2. BIOLOGICAL CHANNEL ASSIGNMENT
-    # ========================================================
+
 
     MEMBRANE_CHANNEL = 0
 
@@ -277,9 +277,9 @@ with tifffile.TiffFile(DATA_PATH) as tif:
     )
 
 
-    # ========================================================
+
     # 3. SELECT TIME POINTS AND EXTRACT Z PLANES
-    # ========================================================
+
 
     TIME_INDICES = [
         0,
@@ -340,9 +340,9 @@ with tifffile.TiffFile(DATA_PATH) as tif:
     )
 
 
-    # ========================================================
+
     # 4. COMMON DISPLAY CONTRAST LIMITS
-    # ========================================================
+
 
     contrast_limits = {}
 
@@ -375,9 +375,9 @@ with tifffile.TiffFile(DATA_PATH) as tif:
         )
 
 
-    # ========================================================
+
     # 5. MEMBRANE CHANNEL Z-PLANE MONTAGE
-    # ========================================================
+
 
     fig, membrane_plot_axes = plt.subplots(
         len(TIME_INDICES),
@@ -446,9 +446,9 @@ with tifffile.TiffFile(DATA_PATH) as tif:
     plt.close(fig)
 
 
-    # ========================================================
+
     # 6. ARP66B-GFP CHANNEL Z-PLANE MONTAGE
-    # ========================================================
+
 
     fig, arp_plot_axes = plt.subplots(
         len(TIME_INDICES),
@@ -517,9 +517,9 @@ with tifffile.TiffFile(DATA_PATH) as tif:
     plt.close(fig)
 
 
-    # ========================================================
+
     # 7. QUANTITATIVE Z-PLANE DIAGNOSTICS
-    # ========================================================
+
 
     z_quality = []
 
@@ -613,9 +613,9 @@ with tifffile.TiffFile(DATA_PATH) as tif:
     display(z_quality_df)
 
 
-    # ========================================================
+
     # 8. XY SPATIAL CALIBRATION AUDIT
-    # ========================================================
+
 
     pixel_width = ij.get(
         "pixel_width",
@@ -658,9 +658,9 @@ with tifffile.TiffFile(DATA_PATH) as tif:
         )
 
 
-    # ========================================================
+
     # 9. JSON-SAFE SERIALIZATION FUNCTION
-    # ========================================================
+
 
     def make_json_serializable(obj):
 
@@ -701,9 +701,9 @@ with tifffile.TiffFile(DATA_PATH) as tif:
         return obj
 
 
-    # --------------------------------------------------------
+
     # 10. Build the complete audit report
-    # --------------------------------------------------------
+
 
     audit_report = {
 
@@ -770,9 +770,9 @@ with tifffile.TiffFile(DATA_PATH) as tif:
     }
 
 
-    # --------------------------------------------------------
+
     # 11. Save JSON metadata audit
-    # --------------------------------------------------------
+
 
     audit_report = make_json_serializable(
         audit_report
@@ -796,9 +796,9 @@ with tifffile.TiffFile(DATA_PATH) as tif:
         )
 
 
-    # --------------------------------------------------------
+
     # 12. Reopen and validate the JSON
-    # --------------------------------------------------------
+
 
     with open(
         audit_path,
@@ -824,9 +824,9 @@ with tifffile.TiffFile(DATA_PATH) as tif:
     ) == 15
 
 
-# ============================================================
+
 # 13. FINAL OUTPUT VERIFICATION
-# ============================================================
+
 
 print("\n" + "=" * 68)
 print("CELL 6 COMPLETED SUCCESSFULLY")

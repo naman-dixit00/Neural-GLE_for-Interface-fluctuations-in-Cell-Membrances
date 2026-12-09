@@ -1,11 +1,11 @@
-# ============================================================
+
 # EXTRACTED FROM Exp_Notebook_1.ipynb
 # Original notebook cell(s): [6]
 # Source-faithful extraction. Review dependencies before import.
-# ============================================================
+
 
 # ---------------- NOTEBOOK CELL 6 ----------------
-# CELL 4
+
 # EXPERIMENT 1:
 # RAW EM / MILSTEIN STABILITY AUDIT
 # +
@@ -19,9 +19,9 @@ import numpy as np
 import matplotlib.pyplot as plt
 from time import perf_counter
 
-# ------------------------------------------------------------
+
 # PART A — NUMERICAL CONFIGURATION
-# ------------------------------------------------------------
+
 
 DT_FINE = 1.0e-5
 DT_COARSE = 2.0e-4
@@ -64,9 +64,9 @@ print(f"Raw audit horizon   : {RAW_AUDIT_HORIZON}")
 print(f"Audit replicates    : {RAW_AUDIT_REPLICATES}")
 
 
-# ------------------------------------------------------------
+
 # PART B — INITIAL CONDITION
-# ------------------------------------------------------------
+
 
 # Use the real deterministic fixed point of the published
 # drift polynomial as the common initial condition.
@@ -100,9 +100,9 @@ print(f"a(0) = {A_INITIAL:.12f}")
 print(f"b(a(0)) = {float(drift(A_INITIAL)):.4e}")
 
 
-# ------------------------------------------------------------
+
 # PART C — RAW, UNMODIFIED EXPLICIT SCHEMES
-# ------------------------------------------------------------
+
 
 def run_raw_explicit_audit(
     dW,
@@ -192,12 +192,12 @@ def run_raw_explicit_audit(
     }
 
 
-# ------------------------------------------------------------
+
 # Run paired raw audits at both time steps.
 #
 # Within each replicate, EM and Milstein receive the EXACT
 # same Brownian increments.
-# ------------------------------------------------------------
+
 
 raw_audit_results = []
 
@@ -267,9 +267,9 @@ for dt in (DT_COARSE, DT_FINE):
                 )
 
 
-# ------------------------------------------------------------
+
 # Raw audit summary
-# ------------------------------------------------------------
+
 
 print("\n" + "=" * 72)
 print("RAW AUDIT SUMMARY")
@@ -315,9 +315,9 @@ for dt in (DT_COARSE, DT_FINE):
 # It is not a mathematical proof of divergence for all paths.
 
 
-# ------------------------------------------------------------
+
 # PART D — COEFFICIENT-TAMED SCHEMES
-# ------------------------------------------------------------
+
 
 def simulate_coefficient_tamed(
     dW,
@@ -428,9 +428,9 @@ def simulate_coefficient_tamed(
     return path
 
 
-# ------------------------------------------------------------
+
 # PART E — COMMON BROWNIAN PATH CONSTRUCTION
-# ------------------------------------------------------------
+
 
 print("\n" + "=" * 72)
 print("PART 2 — COEFFICIENT-TAMED EM vs. MILSTEIN")
@@ -468,9 +468,9 @@ print("Fine Brownian increments:", len(dW_fine))
 print("Coarse Brownian increments:", len(dW_coarse))
 print("Shared Brownian path: VERIFIED")
 
-# ------------------------------------------------------------
+
 # PART F — FINE-STEP TAMED MILSTEIN REFERENCE
-# ------------------------------------------------------------
+
 
 start_time = perf_counter()
 
@@ -488,9 +488,9 @@ print(f"Reference steps: {N_FINE:,}")
 print(f"Reference runtime: {reference_runtime:.3f} seconds")
 
 
-# ------------------------------------------------------------
+
 # PART G — COARSE TAMED EM AND TAMED MILSTEIN
-# ------------------------------------------------------------
+
 
 start_time = perf_counter()
 
@@ -529,9 +529,9 @@ print(f"Tamed EM runtime:       {tamed_em_runtime:.3f} seconds")
 print(f"Tamed Milstein runtime: {tamed_milstein_runtime:.3f} seconds")
 
 
-# ------------------------------------------------------------
+
 # PART H — BURN-IN AND COMPARABLE SAMPLES
-# ------------------------------------------------------------
+
 
 BURN_INDEX = int(round(BURN_IN / DT_COARSE))
 
@@ -564,9 +564,9 @@ for name, samples in {
     )
 
 
-# ------------------------------------------------------------
+
 # PART I — COMMON-BIN PDF AND KL DIVERGENCE
-# ------------------------------------------------------------
+
 
 # A common histogram support is essential for a fair comparison.
 all_samples = np.concatenate([
@@ -686,9 +686,9 @@ if KL_REFERENCE_TO_TAMED_EM > 0.0:
     )
 
 
-# ------------------------------------------------------------
+
 # PART J — PDF COMPARISON FIGURE
-# ------------------------------------------------------------
+
 
 pdf_reference = p_reference / bin_widths
 pdf_tamed_em = p_tamed_em / bin_widths
@@ -739,9 +739,9 @@ fig.savefig(pdf_vector, bbox_inches="tight")
 
 plt.show()
 
-# ------------------------------------------------------------
+
 # PART K — SAVE REPRODUCIBLE OUTPUTS
-# ------------------------------------------------------------
+
 
 coarse_time = np.arange(N_COARSE + 1) * DT_COARSE
 

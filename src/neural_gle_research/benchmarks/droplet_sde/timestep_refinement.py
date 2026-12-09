@@ -1,11 +1,11 @@
-# ============================================================
+
 # EXTRACTED FROM Exp_Notebook_1.ipynb
 # Original notebook cell(s): [10]
 # Source-faithful extraction. Review dependencies before import.
-# ============================================================
+
 
 # ---------------- NOTEBOOK CELL 10 ----------------
-# CELL 7
+
 # TIME-STEP REFINEMENT AND CONVERGENCE DIAGNOSTICS
 #
 # 10 independent Brownian paths
@@ -28,9 +28,9 @@ from scipy.stats import t as student_t
 from time import perf_counter
 
 
-# ------------------------------------------------------------
+
 # 1. Configuration
-# ------------------------------------------------------------
+
 
 REFINEMENT_STEPS = [
     2.0e-4,
@@ -57,9 +57,9 @@ print("Reference dt:", DT_FINE)
 print("Coarse time steps:", REFINEMENT_STEPS)
 
 
-# ------------------------------------------------------------
+
 # 2. Storage
-# ------------------------------------------------------------
+
 
 refinement_data = {
     dt: {
@@ -87,9 +87,9 @@ simulation_times = {
 }
 
 
-# ------------------------------------------------------------
+
 # 3. Run matched simulations for each independent seed
-# ------------------------------------------------------------
+
 
 refinement_start = perf_counter()
 
@@ -153,9 +153,9 @@ for seed_index, seed in enumerate(
         # Coarse time-dependent burn-in index.
         burn_index = int(round(BURN_IN / dt))
 
-        # ----------------------------------------------------
+
         # Coefficient-tamed EM
-        # ----------------------------------------------------
+
 
         start = perf_counter()
 
@@ -168,9 +168,9 @@ for seed_index, seed in enumerate(
 
         em_elapsed = perf_counter() - start
 
-        # ----------------------------------------------------
+
         # Coefficient-tamed Milstein
-        # ----------------------------------------------------
+
 
         start = perf_counter()
 
@@ -186,9 +186,9 @@ for seed_index, seed in enumerate(
         assert len(em_path) == n_coarse + 1
         assert len(mil_path) == n_coarse + 1
 
-        # ----------------------------------------------------
+
         # Comparable post-burn-in trajectories
-        # ----------------------------------------------------
+
 
         ref_samples = reference_grid[burn_index:]
         em_samples = em_path[burn_index:]
@@ -201,9 +201,9 @@ for seed_index, seed in enumerate(
         assert np.all(np.isfinite(em_samples))
         assert np.all(np.isfinite(mil_samples))
 
-        # ----------------------------------------------------
+
         # Pathwise strong-error diagnostic
-        # ----------------------------------------------------
+
 
         rmse_em = float(
             np.sqrt(np.mean(
@@ -255,9 +255,9 @@ print("\nTotal refinement runtime:")
 print(f"{total_refinement_time:.3f} seconds")
 
 
-# ------------------------------------------------------------
+
 # 4. Confidence intervals across independent realizations
-# ------------------------------------------------------------
+
 
 def mean_ci(values, confidence=0.95):
 
@@ -285,9 +285,9 @@ def mean_ci(values, confidence=0.95):
     }
 
 
-# ------------------------------------------------------------
+
 # 5. Establish common histogram support
-# ------------------------------------------------------------
+
 
 all_minima = []
 all_maxima = []
@@ -315,9 +315,9 @@ common_refinement_edges = np.linspace(
 assert np.all(np.diff(common_refinement_edges) > 0)
 
 
-# ------------------------------------------------------------
+
 # 6. Distributional KL and pathwise RMSE summaries
-# ------------------------------------------------------------
+
 
 refinement_summary = {}
 
@@ -399,9 +399,9 @@ for dt in REFINEMENT_STEPS:
     )
 
 
-# ------------------------------------------------------------
+
 # 7. Empirical refinement slopes
-# ------------------------------------------------------------
+
 
 dt_values = np.array(
     REFINEMENT_STEPS,
@@ -451,9 +451,9 @@ print(
 )
 
 
-# ------------------------------------------------------------
+
 # 8. Plot RMSE refinement
-# ------------------------------------------------------------
+
 
 fig, ax = plt.subplots(figsize=(8.5, 5.5))
 
@@ -490,9 +490,9 @@ fig.savefig(
 plt.show()
 
 
-# ------------------------------------------------------------
+
 # 9. Plot KL refinement
-# ------------------------------------------------------------
+
 
 kl_em_values = np.array([
     refinement_summary[dt]["em_kl"]
@@ -539,9 +539,9 @@ fig.savefig(
 plt.show()
 
 
-# ------------------------------------------------------------
+
 # 10. Save numerical refinement results
-# ------------------------------------------------------------
+
 
 # Convert float dictionary keys to strings for JSON compatibility.
 json_ready_refinement = {

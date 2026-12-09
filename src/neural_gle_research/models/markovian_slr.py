@@ -1,11 +1,11 @@
-# ============================================================
+
 # EXTRACTED FROM Exp_Notebook_1.ipynb
 # Original notebook cell(s): [34]
 # Source-faithful extraction. Review dependencies before import.
-# ============================================================
+
 
 # ---------------- NOTEBOOK CELL 34 ----------------
-# ============================================================================
+
 # CELL 12B — MARKOVIAN SLR + EULER–MARUYAMA BASELINE
 #
 # Compared against:
@@ -28,7 +28,7 @@
 #   Zero memory
 #   Zero cross-mode coupling
 #   Euler–Maruyama integration
-# ============================================================================
+
 
 import os
 import json
@@ -39,9 +39,9 @@ import matplotlib.pyplot as plt
 from scipy.optimize import lsq_linear
 
 
-# ============================================================================
+
 # 0. CONFIGURATION
-# ============================================================================
+
 
 OUT_DIR = "neural_gle_nsc_results"
 
@@ -74,9 +74,9 @@ MAX_ACF_LAG = 8
 os.makedirs(OUT_DIR, exist_ok=True)
 
 
-# ============================================================================
+
 # 1. VERIFY REQUIRED CELL 12 ARTIFACTS
-# ============================================================================
+
 
 required_files = [
     INPUT_FILE,
@@ -94,9 +94,9 @@ for path in required_files:
         )
 
 
-# ============================================================================
+
 # 2. LOAD EXACT SAME DATASET
-# ============================================================================
+
 
 with np.load(INPUT_FILE, allow_pickle=False) as data:
 
@@ -160,9 +160,9 @@ with np.load(
     )
 
 
-# ============================================================================
+
 # 3. DATA INTEGRITY CHECKS
-# ============================================================================
+
 
 assert q_all.shape == (46, 8), (
     f"Unexpected full modal state shape: {q_all.shape}"
@@ -231,9 +231,9 @@ print("Sampling interval:", DT, "seconds")
 print("Full state:", q.shape)
 
 
-# ============================================================================
+
 # 4. EXACT SAME TRANSITION INDICES AS CELL 12
-# ============================================================================
+
 
 # Two-lag history in Cell 12 requires its first training
 # transition to start at observation index 1.
@@ -262,9 +262,9 @@ print("Validation:", X_validation.shape[0], "transitions")
 print("Test:", X_test.shape[0], "transitions")
 
 
-# ============================================================================
+
 # 5. FIT UNCOUPLED MARKOVIAN CUBIC SLR
-# ============================================================================
+
 
 # Drift model:
 #
@@ -399,9 +399,9 @@ for i, mode in enumerate(ACTIVE_MODES):
     )
 
 
-# ============================================================================
+
 # 6. VERIFY COEFFICIENT CONSTRAINTS
-# ============================================================================
+
 
 assert np.all(
     slr_coefficients[:, 1] <= 1e-10
@@ -417,9 +417,9 @@ assert np.all(np.isfinite(slr_sigmas))
 print("\nCoefficient constraints verified.")
 
 
-# ============================================================================
+
 # 7. DETERMINISTIC CONDITIONAL-MEAN PREDICTIONS
-# ============================================================================
+
 
 def slr_drift(X):
 
@@ -452,9 +452,9 @@ slr_pred_validation = slr_one_step_prediction(X_validation)
 slr_pred_test = slr_one_step_prediction(X_test)
 
 
-# ============================================================================
+
 # 8. LOAD AND RECOMPUTE NEURAL GLE ONE-STEP METRICS
-# ============================================================================
+
 
 def get_split_predictions(df, split_name):
 
@@ -514,9 +514,9 @@ for split_name, expected_target in [
     }
 
 
-# ============================================================================
+
 # 9. METRIC FUNCTIONS
-# ============================================================================
+
 
 def calculate_rmse(actual, predicted):
 
@@ -610,9 +610,9 @@ for split_name in ["train", "validation", "test"]:
     )
 
 
-# ============================================================================
+
 # 10. EULER–MARUYAMA STOCHASTIC ROLLOUT
-# ============================================================================
+
 
 # Same test initialization as Cell 12:
 # q[38] is the last observed state before the test targets.
@@ -730,9 +730,9 @@ else:
     slr_rollout_mae = np.nan
 
 
-# ============================================================================
+
 # 11. VERIFY SAVED NEURAL GLE MILSTEIN ROLLOUT
-# ============================================================================
+
 
 assert ngle_rollout_mean_all.shape == (8, DIM), (
     f"Unexpected Neural GLE rollout mean shape: "
@@ -767,9 +767,9 @@ assert np.isclose(
 ), "Saved Neural GLE rollout does not match Cell 12 report."
 
 
-# ============================================================================
+
 # 12. ADD ROLLOUT METRICS TO COMPARISON TABLE
-# ============================================================================
+
 
 comparison_rows.extend([
     {
@@ -791,9 +791,9 @@ comparison_rows.extend([
 comparison_df = pd.DataFrame(comparison_rows)
 
 
-# ============================================================================
+
 # 13. TRAINING RESIDUAL AUTOCORRELATION
-# ============================================================================
+
 
 # Important:
 # This is the autocorrelation of one-step training residuals:
@@ -881,9 +881,9 @@ for m in range(DIM):
     )
 
 
-# ============================================================================
+
 # 14. COMPARISON TABLE
-# ============================================================================
+
 
 print("\n" + "=" * 100)
 print("MARKOVIAN SLR + EM  vs.  DIRECT NEURAL GLE + MILSTEIN")
@@ -907,9 +907,9 @@ print("\nRollout stability:")
 print("Failed SLR EM trajectories:", n_failed)
 
 
-# ============================================================================
+
 # 15. PLOT — RMSE AND MAE COMPARISON
-# ============================================================================
+
 
 plot_windows = [
     "Train (one-step)",
@@ -993,9 +993,9 @@ fig.savefig(
 plt.show()
 
 
-# ============================================================================
+
 # 16. PLOT — TEST ROLLOUT COMPARISON
-# ============================================================================
+
 
 test_times = time_all[39:46]
 
@@ -1093,9 +1093,9 @@ fig.savefig(
 plt.show()
 
 
-# ============================================================================
+
 # 17. PLOT — TRAINING RESIDUAL AUTOCORRELATION C_r(tau)
-# ============================================================================
+
 
 fig, axes = plt.subplots(
     DIM, 1,
@@ -1168,9 +1168,9 @@ fig.savefig(
 plt.show()
 
 
-# ============================================================================
+
 # 18. SAVE COEFFICIENT TABLE
-# ============================================================================
+
 
 coefficient_df = pd.DataFrame({
 
@@ -1201,9 +1201,9 @@ coefficient_df.to_csv(
 )
 
 
-# ============================================================================
+
 # 19. SAVE PREDICTIONS
-# ============================================================================
+
 
 prediction_records = []
 
@@ -1251,9 +1251,9 @@ pd.DataFrame(
 )
 
 
-# ============================================================================
+
 # 20. SAVE ROLLOUTS AND METRICS
-# ============================================================================
+
 
 np.savez_compressed(
     os.path.join(
@@ -1366,9 +1366,9 @@ with open(
     json.dump(summary, f, indent=2)
 
 
-# ============================================================================
+
 # 21. FINAL AUDIT
-# ============================================================================
+
 
 print("\n" + "=" * 78)
 print("CELL 12B COMPLETED")
@@ -1437,7 +1437,3 @@ print("8. cell12B_residual_autocorrelation.png")
 
 print("\nEXPERIMENT 1 — MARKOVIAN BASELINE AUDIT FINISHED.")
 print("=" * 78)
-
-# ============================================================================
-# END CELL 12B
-# ============================================================================

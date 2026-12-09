@@ -1,11 +1,11 @@
-# ============================================================
+
 # EXTRACTED FROM Exp_Notebook_1.ipynb
 # Original notebook cell(s): [21]
 # Source-faithful extraction. Review dependencies before import.
-# ============================================================
+
 
 # ---------------- NOTEBOOK CELL 21 ----------------
-# ============================================================
+
 # CELL 8 — FULL TEMPORAL ICB LOCALIZATION AND ROI AUDIT
 #
 # Dataset: Neural stem-cell membrane microscopy
@@ -19,7 +19,7 @@
 #
 # This cell does NOT perform automatic segmentation.
 # The purpose is to validate an ICB candidate ROI.
-# ============================================================
+
 
 import numpy as np
 import pandas as pd
@@ -32,9 +32,9 @@ from scipy.ndimage import gaussian_filter
 from matplotlib.patches import Rectangle
 
 
-# ============================================================
+
 # 1. CONFIGURATION
-# ============================================================
+
 
 DATA_PATH = Path(DATA_PATH)
 OUTPUT_DIR = Path(OUTPUT_DIR)
@@ -99,9 +99,9 @@ print("Frame interval:", FRAME_INTERVAL_S)
 print("Candidate ROI:", ROI_CANDIDATE)
 
 
-# ============================================================
+
 # 2. COMMON DISPLAY NORMALIZATION
-# ============================================================
+
 
 # Use the fixed Cell 6 channel limits.
 # No independent frame-wise contrast stretching.
@@ -145,9 +145,9 @@ def make_overlay(membrane, arp):
     return rgb
 
 
-# ============================================================
+
 # 3. TIFF READING
-# ============================================================
+
 
 def read_plane_from_tiff(tif, t, z, c):
 
@@ -166,9 +166,9 @@ def read_plane_from_tiff(tif, t, z, c):
     )
 
 
-# ============================================================
+
 # 4. FULL-TIMEPOINT QUANTITATIVE AUDIT
-# ============================================================
+
 
 # Store compact metrics, not entire 3D image stacks.
 
@@ -204,9 +204,9 @@ with tifffile.TiffFile(DATA_PATH) as tif:
                 ARP66B_CHANNEL
             )
 
-            # ------------------------------------------------
+
             # Candidate ROI crops
-            # ------------------------------------------------
+
 
             membrane_roi = membrane[
                 y_min:y_max,
@@ -218,9 +218,9 @@ with tifffile.TiffFile(DATA_PATH) as tif:
                 x_min:x_max
             ]
 
-            # ------------------------------------------------
+
             # Membrane-channel intensity metrics
-            # ------------------------------------------------
+
 
             c0_median = float(
                 np.median(membrane_roi)
@@ -236,9 +236,9 @@ with tifffile.TiffFile(DATA_PATH) as tif:
 
             c0_contrast = c0_p95 - c0_median
 
-            # ------------------------------------------------
+
             # Arp66b intensity metrics
-            # ------------------------------------------------
+
 
             c1_median = float(
                 np.median(arp_roi)
@@ -250,9 +250,9 @@ with tifffile.TiffFile(DATA_PATH) as tif:
 
             c1_contrast = c1_p95 - c1_median
 
-            # ------------------------------------------------
+
             # Membrane edge-energy metric
-            # ------------------------------------------------
+
 
             membrane_smooth = gaussian_filter(
                 membrane_roi,
@@ -267,9 +267,9 @@ with tifffile.TiffFile(DATA_PATH) as tif:
                 np.mean(gx**2 + gy**2)
             )
 
-            # ------------------------------------------------
+
             # Arp66b edge-energy metric
-            # ------------------------------------------------
+
 
             arp_smooth = gaussian_filter(
                 arp_roi,
@@ -284,9 +284,9 @@ with tifffile.TiffFile(DATA_PATH) as tif:
                 np.mean(ax**2 + ay**2)
             )
 
-            # ------------------------------------------------
+
             # Saturation diagnostics
-            # ------------------------------------------------
+
 
             saturation_fraction = float(
                 np.mean(
@@ -294,9 +294,9 @@ with tifffile.TiffFile(DATA_PATH) as tif:
                 )
             )
 
-            # ------------------------------------------------
+
             # Store quantitative record
-            # ------------------------------------------------
+
 
             audit_records.append({
 
@@ -342,9 +342,9 @@ with tifffile.TiffFile(DATA_PATH) as tif:
 
             })
 
-            # ------------------------------------------------
+
             # Store selected overlays for visualization
-            # ------------------------------------------------
+
 
             if t in T_CONTACT:
 
@@ -361,9 +361,9 @@ with tifffile.TiffFile(DATA_PATH) as tif:
         print(f"Completed Z={z}: {T} frames")
 
 
-# ============================================================
+
 # 5. CONVERT METRICS TO DATAFRAME
-# ============================================================
+
 
 audit_df = pd.DataFrame(
     audit_records
@@ -393,9 +393,9 @@ display(
 )
 
 
-# ============================================================
+
 # 6. TEMPORAL MEMBRANE SIGNAL AUDIT
-# ============================================================
+
 
 fig, axes_temporal = plt.subplots(
     2, 2,
@@ -471,9 +471,9 @@ plt.show()
 plt.close(fig)
 
 
-# ============================================================
+
 # 7. TIME × Z-PLANE HEATMAPS
-# ============================================================
+
 
 def create_metric_heatmap(
     dataframe,
@@ -563,9 +563,9 @@ create_metric_heatmap(
 )
 
 
-# ============================================================
+
 # 8. FULL-TIME DUAL-CHANNEL CONTACT SHEET
-# ============================================================
+
 
 fig, contact_axes = plt.subplots(
     len(Z_CANDIDATES),
@@ -646,9 +646,9 @@ plt.show()
 plt.close(fig)
 
 
-# ============================================================
+
 # 9. ROI-ONLY DUAL-CHANNEL CROPS
-# ============================================================
+
 
 roi_crop_width = x_max - x_min
 roi_crop_height = y_max - y_min
@@ -715,9 +715,9 @@ plt.show()
 plt.close(fig)
 
 
-# ============================================================
+
 # 10. EARLY / LATE SIGNAL RETENTION AUDIT
-# ============================================================
+
 
 # This is NOT an estimate of photobleaching alone.
 # It is a raw ROI intensity comparison which may also reflect
@@ -784,9 +784,9 @@ print("-" * 55)
 display(retention_df.round(5))
 
 
-# ============================================================
+
 # 11. SAVE FULL AUDIT
-# ============================================================
+
 
 audit_csv = (
     OUTPUT_DIR / "cell8_full_temporal_roi_audit.csv"

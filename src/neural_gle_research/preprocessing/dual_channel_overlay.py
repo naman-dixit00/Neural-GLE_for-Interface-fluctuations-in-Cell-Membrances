@@ -1,11 +1,11 @@
-# ============================================================
+
 # EXTRACTED FROM Exp_Notebook_1.ipynb
 # Original notebook cell(s): [20]
 # Source-faithful extraction. Review dependencies before import.
-# ============================================================
+
 
 # ---------------- NOTEBOOK CELL 20 ----------------
-# ============================================================
+
 # CELL 7 — DUAL-CHANNEL OVERLAY AND ICB LOCALIZATION
 #
 # C0: PLCδ-PH-mCherry (membrane)
@@ -20,7 +20,7 @@
 # IMPORTANT:
 # Maximum-intensity projections are visualization only.
 # Quantitative contour extraction will use the actual planes.
-# ============================================================
+
 
 import numpy as np
 import matplotlib.pyplot as plt
@@ -30,9 +30,9 @@ import json
 from pathlib import Path
 
 
-# ============================================================
+
 # 1. CONFIGURATION AND INPUT VERIFICATION
-# ============================================================
+
 
 DATA_PATH = Path(DATA_PATH)
 OUTPUT_DIR = Path(OUTPUT_DIR)
@@ -60,9 +60,9 @@ print("Arp66b channel:", ARP66B_CHANNEL)
 print("Selected timepoints:", TIME_INDICES)
 
 
-# ============================================================
+
 # 2. FIXED DISPLAY NORMALIZATION
-# ============================================================
+
 
 # Use exactly the same channel-wise limits used in Cell 6.
 # Do not normalize each image independently.
@@ -92,9 +92,9 @@ def normalize_for_display(image, channel):
     return normalized
 
 
-# ============================================================
+
 # 3. READ SELECTED TWO-CHANNEL Z-STACKS
-# ============================================================
+
 
 # Only five selected timepoints are loaded.
 # Full dataset remains on disk.
@@ -154,9 +154,9 @@ assert sampled_volume.shape == (
 )
 
 
-# ============================================================
+
 # 4. GENERATE RGB OVERLAY
-# ============================================================
+
 
 def make_dual_channel_overlay(
     membrane_image,
@@ -201,9 +201,9 @@ def make_dual_channel_overlay(
     return rgb
 
 
-# ============================================================
+
 # 5. FIVE-TIMEPOINT / FIFTEEN-PLANE OVERLAY MONTAGE
-# ============================================================
+
 
 fig, overlay_axes = plt.subplots(
     len(TIME_INDICES),
@@ -276,9 +276,9 @@ plt.show()
 plt.close(fig)
 
 
-# ============================================================
+
 # 6. CREATE Z-PROJECTIONS FOR ANATOMICAL LOCALIZATION
-# ============================================================
+
 
 # These projections are strictly for visual localization.
 # They must NOT be used for quantitative H extraction.
@@ -375,9 +375,9 @@ plt.show()
 plt.close(fig)
 
 
-# ============================================================
+
 # 7. DISPLAY ACTUAL MEMBRANE-CHANNEL PLANES
-# ============================================================
+
 
 # The next segmentation step must use C0, not C1.
 # Show selected planes without projection.
@@ -455,9 +455,9 @@ plt.show()
 plt.close(fig)
 
 
-# ============================================================
+
 # 8. TEMPORAL SAMPLING LIMITATIONS
-# ============================================================
+
 
 TOTAL_DURATION = (
     (T - 1) * FRAME_INTERVAL_S
@@ -508,9 +508,9 @@ print(
 )
 
 
-# ============================================================
+
 # 9. SAVE DUAL-CHANNEL AUDIT
-# ============================================================
+
 
 cell7_report = {
 

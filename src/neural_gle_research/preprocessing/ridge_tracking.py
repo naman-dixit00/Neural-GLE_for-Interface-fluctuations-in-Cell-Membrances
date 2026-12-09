@@ -1,12 +1,12 @@
-# ============================================================
+
 # EXTRACTED FROM Exp_Notebook_1.ipynb
 # Original notebook cell(s): [23]
 # Source-faithful extraction. Review dependencies before import.
-# ============================================================
+
 
 # ---------------- NOTEBOOK CELL 23 ----------------
-# ============================================================
-# CELL 10
+
+
 # BACKGROUND-CORRECTED MEMBRANE RIDGE TRACKING
 # AND LOCAL NORMAL DISPLACEMENT H(s,t)
 #
@@ -29,12 +29,12 @@
 # No Arp66b pixels are used in segmentation.
 # No artificial contour closure is applied.
 # No photobleaching correction is applied.
-# ============================================================
 
 
-# ============================================================
+
+
 # 0. IMPORTS
-# ============================================================
+
 
 import numpy as np
 import pandas as pd
@@ -56,9 +56,9 @@ from skimage.draw import line
 from skimage.morphology import binary_dilation, disk
 
 
-# ============================================================
+
 # 1. EXPERIMENTAL CONFIGURATION
-# ============================================================
+
 
 PROVISIONAL_Z = 7
 
@@ -151,9 +151,9 @@ OUTPUT_DIR.mkdir(
 )
 
 
-# ============================================================
+
 # 2. INPUT AND GEOMETRY VALIDATION
-# ============================================================
+
 
 assert DATA_PATH.exists()
 
@@ -232,9 +232,9 @@ print("ROI:", (
 print("Initial contour points:", len(INITIAL_CONTOUR_XY))
 
 
-# ============================================================
+
 # 3. EXTRACT C0 ONLY FROM ORIGINAL TIFF
-# ============================================================
+
 
 ROI_WIDTH = ROI_X_MAX - ROI_X_MIN
 
@@ -285,9 +285,9 @@ assert raw_stack.shape == (
 )
 
 
-# ============================================================
+
 # 4. BACKGROUND CORRECTION
-# ============================================================
+
 
 # Subtract broad spatial background from each image.
 # This is not temporal photobleaching correction.
@@ -334,9 +334,9 @@ print(
 )
 
 
-# ============================================================
+
 # 5. BRIGHT MEMBRANE RIDGE ENHANCEMENT
-# ============================================================
+
 
 ridge_stack = np.empty_like(
     corrected_stack
@@ -363,10 +363,10 @@ for t in range(N_TRACK_FRAMES):
     )
 
 
-# ------------------------------------------------------------
+
 # Fixed global scale based on early high-SNR reference frames.
 # No individual frame contrast normalization.
-# ------------------------------------------------------------
+
 
 EARLY_SCALE_FRAMES = [
     0, 14, 28, 42
@@ -410,9 +410,9 @@ print(
 )
 
 
-# ============================================================
+
 # 6. ARC-LENGTH RESAMPLING
-# ============================================================
+
 
 def resample_open_curve(xy, n_points):
 
@@ -500,9 +500,9 @@ def resample_open_curve(xy, n_points):
     ])
 
 
-# ============================================================
+
 # 7. INITIAL SEED CONTOUR
-# ============================================================
+
 
 initial_xy = resample_open_curve(
     INITIAL_CONTOUR_XY,
@@ -566,9 +566,9 @@ plt.show()
 plt.close(fig)
 
 
-# ============================================================
+
 # 8. ACTIVE-CONTOUR TRACKING
-# ============================================================
+
 
 contours_xy = []
 
@@ -592,9 +592,9 @@ for t in range(N_TRACK_FRAMES):
         initial_snake = previous_snake_rc.copy()
 
 
-    # --------------------------------------------------------
+
     # Active contour
-    # --------------------------------------------------------
+
 
     snake_rc = active_contour(
         tracking_image,
@@ -636,9 +636,9 @@ for t in range(N_TRACK_FRAMES):
         )
 
 
-    # --------------------------------------------------------
+
     # Preserve contour orientation
-    # --------------------------------------------------------
+
 
     if t > 0:
 
@@ -661,9 +661,9 @@ for t in range(N_TRACK_FRAMES):
             snake_rc = snake_rc[::-1].copy()
 
 
-    # --------------------------------------------------------
+
     # Convert local [row,column] to global [x,y]
-    # --------------------------------------------------------
+
 
     xy = np.column_stack([
         snake_rc[:, 1] + ROI_X_MIN,
@@ -686,9 +686,9 @@ for t in range(N_TRACK_FRAMES):
     )
 
 
-    # --------------------------------------------------------
+
     # Tracking displacement relative to previous frame
-    # --------------------------------------------------------
+
 
     if t == 0:
 
@@ -713,9 +713,9 @@ for t in range(N_TRACK_FRAMES):
         )
 
 
-    # --------------------------------------------------------
+
     # Current curve geometry
-    # --------------------------------------------------------
+
 
     segments = np.diff(
         xy,
@@ -741,9 +741,9 @@ for t in range(N_TRACK_FRAMES):
     )
 
 
-    # --------------------------------------------------------
+
     # Local normal directions
-    # --------------------------------------------------------
+
 
     tangent = np.gradient(
         xy,
@@ -770,9 +770,9 @@ for t in range(N_TRACK_FRAMES):
     ])
 
 
-    # --------------------------------------------------------
+
     # Sample membrane ridge and neighbouring background
-    # --------------------------------------------------------
+
 
     corrected = corrected_stack[t]
 
@@ -839,9 +839,9 @@ for t in range(N_TRACK_FRAMES):
         ridge_contrast / max(ridge_noise, 1e-8)
     )
 
-    # --------------------------------------------------------
+
     # Diagnostic flags
-    # --------------------------------------------------------
+
 
     flags = []
 
@@ -876,9 +876,9 @@ for t in range(N_TRACK_FRAMES):
         )
 
 
-    # --------------------------------------------------------
+
     # Store frame metadata
-    # --------------------------------------------------------
+
 
     tracking_records.append({
 
@@ -963,9 +963,9 @@ print("\nContour tracking completed.")
 print("Contour array:", contours_xy.shape)
 
 
-# ============================================================
+
 # 9. VISUAL VALIDATION OF TRACKED CONTOURS
-# ============================================================
+
 
 DISPLAY_TIMES = [
     0, 7, 14, 21, 28, 35, 42, 49, 56
@@ -1057,9 +1057,9 @@ plt.show()
 plt.close(fig)
 
 
-# ============================================================
+
 # 10. TRACKING QUALITY PLOT
-# ============================================================
+
 
 fig, axes_qc = plt.subplots(
     3,
@@ -1145,9 +1145,9 @@ plt.show()
 plt.close(fig)
 
 
-# ============================================================
+
 # 11. COMPUTE LOCAL NORMAL DISPLACEMENT H(s,t)
-# ============================================================
+
 
 # The first accepted geometry is used as the reference contour.
 # This is a relative displacement field, not an absolute
@@ -1277,9 +1277,9 @@ print("Arc length:", s_reference[-1], "pixels")
 print("Endpoint exclusion:", ENDPOINT_EXCLUSION)
 
 
-# ============================================================
+
 # 12. PLOT H(s,t) HEATMAP
-# ============================================================
+
 
 fig, ax = plt.subplots(
     figsize=(12, 5.5)
@@ -1328,9 +1328,9 @@ plt.show()
 plt.close(fig)
 
 
-# ============================================================
+
 # 13. H(s,t) SELECTED-TIME VISUALIZATION
-# ============================================================
+
 
 fig, ax = plt.subplots(
     figsize=(10, 5)
@@ -1380,9 +1380,9 @@ plt.show()
 plt.close(fig)
 
 
-# ============================================================
+
 # 14. FRAME-LEVEL CONTOUR QUALITY SUMMARY
-# ============================================================
+
 
 primary_tracking_df = tracking_df[
     tracking_df["frame"] <= PRIMARY_LAST_FRAME
@@ -1459,9 +1459,9 @@ print(
 )
 
 
-# ============================================================
+
 # 15. SAVE CONTOURS, H(s,t), AND TRACKING METADATA
-# ============================================================
+
 
 np.savez_compressed(
 
@@ -1575,9 +1575,9 @@ tracking_df.to_csv(
 )
 
 
-# ============================================================
+
 # 16. COMPLETE REPRODUCIBILITY REPORT
-# ============================================================
+
 
 report = {
 
@@ -1722,9 +1722,9 @@ with open(
     )
 
 
-# ============================================================
+
 # 17. FINAL INTEGRITY CHECK
-# ============================================================
+
 
 assert contours_xy.shape == (
     57,

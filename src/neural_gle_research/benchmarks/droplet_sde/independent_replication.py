@@ -1,11 +1,11 @@
-# ============================================================
+
 # EXTRACTED FROM Exp_Notebook_1.ipynb
 # Original notebook cell(s): [9]
 # Source-faithful extraction. Review dependencies before import.
-# ============================================================
+
 
 # ---------------- NOTEBOOK CELL 9 ----------------
-# CELL 6
+
 # INDEPENDENT-SEED REPLICATION
 #
 # Total target: 10 independent Brownian realizations
@@ -25,9 +25,9 @@ from time import perf_counter
 from scipy.stats import t as student_t
 
 
-# ------------------------------------------------------------
+
 # 1. Replication configuration
-# ------------------------------------------------------------
+
 
 N_TOTAL_SEEDS = 10
 N_ADDITIONAL_SEEDS = N_TOTAL_SEEDS - 1
@@ -60,9 +60,9 @@ print("Additional seeds:", INDEPENDENT_SEEDS)
 print("Target total realizations:", N_TOTAL_SEEDS)
 
 
-# ------------------------------------------------------------
+
 # 2. Run independent realizations
-# ------------------------------------------------------------
+
 
 replication_start = perf_counter()
 
@@ -194,9 +194,9 @@ print("\nTotal replication runtime:")
 print(f"{total_replication_time:.3f} seconds")
 
 
-# ------------------------------------------------------------
+
 # 3. One common histogram support across ALL seeds
-# ------------------------------------------------------------
+
 
 all_reference_values = np.concatenate([
     r["reference"] for r in replication_results
@@ -240,9 +240,9 @@ print(f"Maximum: {support_max:.8f}")
 print("Number of bins:", N_COMMON_BINS)
 
 
-# ------------------------------------------------------------
+
 # 4. Compute paired KL scores for every realization
-# ------------------------------------------------------------
+
 
 seed_level_metrics = []
 
@@ -292,9 +292,9 @@ for item in seed_level_metrics:
     )
 
 
-# ------------------------------------------------------------
+
 # 5. Across-seed confidence intervals
-# ------------------------------------------------------------
+
 
 def mean_t_confidence_interval(values, confidence=0.95):
 
@@ -359,9 +359,9 @@ reduction_summary = mean_t_confidence_interval(
 )
 
 
-# ------------------------------------------------------------
+
 # 6. Report across-seed results
-# ------------------------------------------------------------
+
 
 print("\n" + "=" * 72)
 print("INDEPENDENT-REALIZATION SUMMARY")
@@ -429,9 +429,9 @@ else:
     )
 
 
-# ------------------------------------------------------------
+
 # 7. Plot independent-seed paired KL results
-# ------------------------------------------------------------
+
 
 fig, ax = plt.subplots(figsize=(9, 5))
 
@@ -470,9 +470,9 @@ fig.savefig(
 plt.show()
 
 
-# ------------------------------------------------------------
+
 # 8. Save results
-# ------------------------------------------------------------
+
 
 summary_payload = {
     "experiment": "L70 coefficient-tamed EM vs Milstein",

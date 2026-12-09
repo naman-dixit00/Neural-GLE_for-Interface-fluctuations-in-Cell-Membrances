@@ -1,14 +1,14 @@
-# ============================================================
+
 # EXTRACTED FROM Exp_Notebook_1.ipynb
 # Original notebook cell(s): ['34:Euler-Maruyama rollout']
 # Source-faithful extraction. Review dependencies before import.
-# ============================================================
+
 
 # This is the original notebook's EM rollout block, not a standalone function.
 # It depends on variables initialized by the Markovian SLR experiment in models/markovian_slr.py.
 
 # 10. EULER–MARUYAMA STOCHASTIC ROLLOUT
-# ============================================================================
+
 
 # Same test initialization as Cell 12:
 # q[38] is the last observed state before the test targets.

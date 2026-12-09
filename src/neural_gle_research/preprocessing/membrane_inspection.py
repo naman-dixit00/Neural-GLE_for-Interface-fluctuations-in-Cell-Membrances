@@ -1,11 +1,11 @@
-# ============================================================
+
 # EXTRACTED FROM Exp_Notebook_1.ipynb
 # Original notebook cell(s): [22]
 # Source-faithful extraction. Review dependencies before import.
-# ============================================================
+
 
 # ---------------- NOTEBOOK CELL 22 ----------------
-# ============================================================
+
 # CELL 9 — ISOLATED MEMBRANE INTERFACE INSPECTION
 #
 # Provisional working plane: Z=7
@@ -16,7 +16,7 @@
 # Goal:
 # Examine the actual membrane boundary independently
 # before any segmentation or contour tracking.
-# ============================================================
+
 
 import numpy as np
 import matplotlib.pyplot as plt
@@ -26,9 +26,9 @@ import json
 from pathlib import Path
 
 
-# ============================================================
+
 # 1. CONFIGURATION
-# ============================================================
+
 
 PROVISIONAL_Z = 7
 
@@ -70,9 +70,9 @@ print("Membrane channel:", MEMBRANE_CHANNEL)
 print("Arp66b channel:", ARP66B_CHANNEL)
 
 
-# ============================================================
+
 # 2. READ ACTUAL TIFF PLANES
-# ============================================================
+
 
 channel_crops = {
     MEMBRANE_CHANNEL: {},
@@ -124,9 +124,9 @@ print(
 )
 
 
-# ============================================================
+
 # 3. FIXED-CONTRAST DISPLAY FUNCTION
-# ============================================================
+
 
 def show_channel_crop(
     ax,
@@ -196,9 +196,9 @@ def show_channel_crop(
     )
 
 
-# ============================================================
+
 # 4. MEMBRANE CHANNEL: C0 ONLY
-# ============================================================
+
 
 fig, membrane_axes = plt.subplots(
     3,
@@ -244,9 +244,9 @@ plt.show()
 plt.close(fig)
 
 
-# ============================================================
+
 # 5. ARP66B CHANNEL: C1 ONLY
-# ============================================================
+
 
 fig, arp_axes = plt.subplots(
     3,
@@ -292,9 +292,9 @@ plt.show()
 plt.close(fig)
 
 
-# ============================================================
+
 # 6. DIRECT CHANNEL COMPARISON AT KEY FRAMES
-# ============================================================
+
 
 KEY_TIMES = [
     0, 28, 56, 85
@@ -353,9 +353,9 @@ plt.show()
 plt.close(fig)
 
 
-# ============================================================
+
 # 7. PIXEL-COORDINATE REFERENCE
-# ============================================================
+
 
 # This image provides a full-frame coordinate reference
 # for later manual annotation of the ICB-associated membrane.
@@ -458,9 +458,9 @@ plt.show()
 plt.close(fig)
 
 
-# ============================================================
+
 # 8. DATA AVAILABILITY AND INTENSITY DECLARATIONS
-# ============================================================
+
 
 cell9_report = {
 
@@ -534,9 +534,9 @@ with open(
     )
 
 
-# ============================================================
+
 # 9. FINAL OUTPUT VERIFICATION
-# ============================================================
+
 
 for path in [
 

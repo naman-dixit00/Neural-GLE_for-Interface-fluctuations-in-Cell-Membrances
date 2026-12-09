@@ -1,11 +1,11 @@
-# ============================================================
+
 # EXTRACTED FROM Exp_Notebook_1.ipynb
 # Original notebook cell(s): [27]
 # Source-faithful extraction. Review dependencies before import.
-# ============================================================
+
 
 # ---------------- NOTEBOOK CELL 27 ----------------
-# ============================================================
+
 # CELL 10B — BOUNDED NORMAL-RAY DYNAMIC PROGRAMMING
 #              MEMBRANE INTERFACE TRACKER
 #
@@ -23,12 +23,12 @@
 # No free-boundary active contour.
 # No artificial contour closure.
 # Strict JSON-compliant output.
-# ============================================================
 
 
-# ============================================================
+
+
 # 0. IMPORTS
-# ============================================================
+
 
 import numpy as np
 import pandas as pd
@@ -48,9 +48,9 @@ from scipy.ndimage import (
 from skimage.filters import sato
 
 
-# ============================================================
+
 # 1. EXPERIMENTAL CONFIGURATION
-# ============================================================
+
 
 PROVISIONAL_Z = 7
 
@@ -130,9 +130,9 @@ OUTPUT_DIR.mkdir(
 )
 
 
-# ============================================================
+
 # 2. STRICT JSON SERIALIZATION HELPER
-# ============================================================
+
 
 def make_json_serializable(obj):
     """
@@ -190,9 +190,9 @@ def make_json_serializable(obj):
     return obj
 
 
-# ============================================================
+
 # 3. INPUT VALIDATION
-# ============================================================
+
 
 assert DATA_PATH.exists()
 
@@ -243,9 +243,9 @@ print(
 )
 
 
-# ============================================================
+
 # 4. MANUAL INITIAL GEOMETRIC SEED
-# ============================================================
+
 
 # Coordinates are in the original 317x317 TIFF.
 # These are provisional manually supplied coordinates.
@@ -296,9 +296,9 @@ assert np.all(
 )
 
 
-# ============================================================
+
 # 5. OPEN-CURVE ARC-LENGTH RESAMPLING
-# ============================================================
+
 
 def resample_curve(xy, n_points):
 
@@ -364,9 +364,9 @@ seed_curve = resample_curve(
 )
 
 
-# ============================================================
+
 # 6. REFERENCE TANGENTS AND NORMALS
-# ============================================================
+
 
 def calculate_tangent_normal(curve):
 
@@ -404,9 +404,9 @@ seed_tangent, seed_normal = (
 )
 
 
-# ============================================================
+
 # 7. LOAD THREE-SLICE C0 STACK
-# ============================================================
+
 
 # C0 only. No C1 images enter the segmentation process.
 
@@ -458,9 +458,9 @@ print(
 )
 
 
-# ============================================================
+
 # 8. BACKGROUND CORRECTION
-# ============================================================
+
 
 corrected_3d = np.empty_like(
     raw_3d
@@ -505,9 +505,9 @@ print("Background correction completed.")
 print("C0 three-slice average generated.")
 
 
-# ============================================================
+
 # 9. SATO RIDGE DETECTION
-# ============================================================
+
 
 ridge_stack = np.empty_like(
     corrected_mean_stack
@@ -580,9 +580,9 @@ assert np.all(
 print("Fixed ridge scale:", RIDGE_SCALE)
 
 
-# ============================================================
+
 # 10. DYNAMIC-PROGRAMMING TRACKER
-# ============================================================
+
 
 def dynamic_programming_normal_tracker(
 
@@ -629,9 +629,9 @@ def dynamic_programming_normal_tracker(
     local_y = candidate_y - ROI_Y_MIN
 
 
-    # --------------------------------------------------------
+
     # Spatial validity
-    # --------------------------------------------------------
+
 
     valid = (
 
@@ -646,9 +646,9 @@ def dynamic_programming_normal_tracker(
     )
 
 
-    # --------------------------------------------------------
+
     # Subpixel ridge sampling
-    # --------------------------------------------------------
+
 
     sampled_score = map_coordinates(
 
@@ -683,9 +683,9 @@ def dynamic_programming_normal_tracker(
     )
 
 
-    # --------------------------------------------------------
+
     # Frame-to-frame displacement constraint
-    # --------------------------------------------------------
+
 
     if previous_curve is not None:
 
@@ -708,9 +708,9 @@ def dynamic_programming_normal_tracker(
         )
 
 
-    # --------------------------------------------------------
+
     # Fixed endpoints
-    # --------------------------------------------------------
+
 
     valid[0, :] = False
 
@@ -728,9 +728,9 @@ def dynamic_programming_normal_tracker(
     )
 
 
-    # --------------------------------------------------------
+
     # Dynamic-programming arrays
-    # --------------------------------------------------------
+
 
     dp = np.full(
         (n_points, n_states),
@@ -770,9 +770,9 @@ def dynamic_programming_normal_tracker(
     )
 
 
-    # --------------------------------------------------------
+
     # Forward DP
-    # --------------------------------------------------------
+
 
     for j in range(1, n_points):
 
@@ -822,9 +822,9 @@ def dynamic_programming_normal_tracker(
         backpointer[j] = best_previous
 
 
-    # --------------------------------------------------------
+
     # Final endpoint
-    # --------------------------------------------------------
+
 
     final_cost = dp[
         -1,
@@ -840,9 +840,9 @@ def dynamic_programming_normal_tracker(
         )
 
 
-    # --------------------------------------------------------
+
     # Backtracking
-    # --------------------------------------------------------
+
 
     selected_states = np.empty(
         n_points,
@@ -883,9 +883,9 @@ def dynamic_programming_normal_tracker(
     )
 
 
-    # --------------------------------------------------------
+
     # Geometry validation
-    # --------------------------------------------------------
+
 
     if not np.all(
         np.diff(selected_curve[:, 0]) > 0
@@ -942,9 +942,9 @@ def dynamic_programming_normal_tracker(
     )
 
 
-# ============================================================
+
 # 11. FIRST-FRAME RE-ANCHORING
-# ============================================================
+
 
 print("\nRefining reference interface at T=0...")
 
@@ -996,9 +996,9 @@ print(
 )
 
 
-# ============================================================
+
 # 12. REFERENCE CONTOUR FIGURE
-# ============================================================
+
 
 fig, ax = plt.subplots(
     figsize=(8, 7)
@@ -1067,9 +1067,9 @@ plt.show()
 plt.close(fig)
 
 
-# ============================================================
+
 # 13. TRACK ALL FRAMES
-# ============================================================
+
 
 all_contours = np.empty(
     (
@@ -1188,9 +1188,9 @@ assert np.all(
 )
 
 
-# ============================================================
+
 # 14. COMPUTE H(s,t)
-# ============================================================
+
 
 H_all = all_offsets.copy()
 
@@ -1268,9 +1268,9 @@ print(
 )
 
 
-# ============================================================
+
 # 15. FRAME-LEVEL QUALITY CONTROL
-# ============================================================
+
 
 records = []
 
@@ -1400,9 +1400,9 @@ primary_qc = qc_df[
 ].copy()
 
 
-# ============================================================
+
 # 16. HARD GEOMETRY CHECKS
-# ============================================================
+
 
 assert all_contours.shape == (
     57, 100, 2
@@ -1464,9 +1464,9 @@ assert np.all(
 )
 
 
-# ============================================================
+
 # 17. TRACKING VISUALIZATION
-# ============================================================
+
 
 DISPLAY_FRAMES = [
     0, 7, 14, 21, 28,
@@ -1537,9 +1537,9 @@ plt.show()
 plt.close(fig)
 
 
-# ============================================================
+
 # 18. H(s,t) HEATMAP
-# ============================================================
+
 
 fig, ax = plt.subplots(
     figsize=(12, 5.5)
@@ -1588,9 +1588,9 @@ plt.show()
 plt.close(fig)
 
 
-# ============================================================
+
 # 19. TRACKING QUALITY VISUALIZATION
-# ============================================================
+
 
 fig, axes_qc = plt.subplots(
     3,
@@ -1683,9 +1683,9 @@ plt.show()
 plt.close(fig)
 
 
-# ============================================================
+
 # 20. SAVE NUMERICAL DATA
-# ============================================================
+
 
 npz_path = (
     OUTPUT_DIR / "cell10B_H_st_data.npz"
@@ -1722,9 +1722,9 @@ np.savez_compressed(
 )
 
 
-# ============================================================
+
 # 21. POINTWISE CSV
-# ============================================================
+
 
 point_records = []
 
@@ -1795,9 +1795,9 @@ qc_df.to_csv(
 )
 
 
-# ============================================================
+
 # 22. SAFE SUMMARY STATISTICS
-# ============================================================
+
 
 # IMPORTANT FIX:
 #
@@ -1857,9 +1857,9 @@ assert np.isfinite(minimum_inside_fraction)
 assert np.isfinite(mean_primary_ridge_score)
 
 
-# ============================================================
+
 # 23. REPRODUCIBILITY REPORT
-# ============================================================
+
 
 report = {
 
@@ -1973,9 +1973,9 @@ report = {
 }
 
 
-# ============================================================
+
 # 24. JSON SANITIZATION AND SAVING — FIXED
-# ============================================================
+
 
 # Recursively remove every non-finite numerical value
 # before strict JSON serialization.
@@ -2002,9 +2002,9 @@ with open(
     )
 
 
-# ============================================================
+
 # 25. REOPEN AND VERIFY JSON
-# ============================================================
+
 
 with open(
     report_path,
@@ -2041,9 +2041,9 @@ print("JSON reopening: PASSED")
 print("JSON strict compliance: PASSED")
 
 
-# ============================================================
+
 # 26. FINAL INTEGRITY CHECKS
-# ============================================================
+
 
 assert H.shape == (
     46, 100
@@ -2081,9 +2081,9 @@ assert np.all(
 )
 
 
-# ============================================================
+
 # 27. FINAL OUTPUT VERIFICATION
-# ============================================================
+
 
 output_files = [
 
@@ -2118,9 +2118,9 @@ for path in output_files:
     print("VERIFIED:", path)
 
 
-# ============================================================
+
 # 28. FINAL SUMMARY
-# ============================================================
+
 
 print("\n" + "=" * 72)
 

@@ -1,11 +1,11 @@
-# ============================================================
+
 # EXTRACTED FROM Exp_Notebook_1.ipynb
 # Original notebook cell(s): [35]
 # Source-faithful extraction. Review dependencies before import.
-# ============================================================
+
 
 # ---------------- NOTEBOOK CELL 35 ----------------
-# ============================================================================
+
 # CELL 13 — REAL DROSOPHILA DATA: Q-ONLY COUPLED L1-PRONY NEURAL GLE + MILSTEIN
 # Compared with:
 #   (1) Uncoupled Markovian cubic SLR + Euler-Maruyama (Cell 12B formulation)
@@ -36,7 +36,7 @@
 #   46 frames / 30 training transitions are very limited for this many latent
 #   parameters. Treat fitted kernel/noise parameters as exploratory and inspect
 #   identifiability / uncertainty before physical interpretation.
-# ============================================================================
+
 
 import os
 import json

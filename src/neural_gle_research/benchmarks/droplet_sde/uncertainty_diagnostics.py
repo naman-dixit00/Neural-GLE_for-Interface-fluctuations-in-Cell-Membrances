@@ -1,25 +1,25 @@
-# ============================================================
+
 # EXTRACTED FROM Exp_Notebook_1.ipynb
 # Original notebook cell(s): [7, 8]
 # Source-faithful extraction. Review dependencies before import.
-# ============================================================
+
 
 # ---------------- NOTEBOOK CELL 7 ----------------
-# ============================================================
-# CELL 5
+
+
 # UNCERTAINTY QUANTIFICATION AND ROBUSTNESS DIAGNOSTICS
 #
 # Paired moving-block bootstrap
 # Histogram-bin sensitivity
-# ============================================================
+
 
 import numpy as np
 import warnings
 import json
 
-# ------------------------------------------------------------
+
 # 1. Input validation
-# ------------------------------------------------------------
+
 
 series = {
     "Reference": np.asarray(reference_samples, dtype=float),
@@ -41,9 +41,9 @@ for name, values in series.items():
 print("Paired observations:", N)
 
 
-# ------------------------------------------------------------
+
 # 2. FFT-based autocorrelation estimation
-# ------------------------------------------------------------
+
 
 def estimate_integrated_autocorrelation_time(
     x,
@@ -118,9 +118,9 @@ for name, values in series.items():
     )
 
 
-# ------------------------------------------------------------
+
 # 3. Choose a conservative common block length
-# ------------------------------------------------------------
+
 
 max_tau = max(
     item["tau_int"]
@@ -154,9 +154,9 @@ if effective_blocks < 30:
     )
 
 
-# ------------------------------------------------------------
+
 # 4. Histogram-based KL calculation
-# ------------------------------------------------------------
+
 
 BOOTSTRAP_EDGES = np.asarray(histogram_edges, dtype=float)
 
@@ -203,9 +203,9 @@ np.testing.assert_allclose(
 )
 
 
-# ------------------------------------------------------------
+
 # 5. Paired moving-block bootstrap
-# ------------------------------------------------------------
+
 
 N_BOOTSTRAP = 1000
 BOOTSTRAP_SEED = RANDOM_SEED + 500
@@ -258,9 +258,9 @@ for b in range(N_BOOTSTRAP):
     )
 
 
-# ------------------------------------------------------------
+
 # 6. Confidence intervals
-# ------------------------------------------------------------
+
 
 def percentile_interval(values, confidence=0.95):
 
@@ -343,9 +343,9 @@ else:
     )
 
 
-# ------------------------------------------------------------
+
 # 7. Histogram-bin sensitivity
-# ------------------------------------------------------------
+
 
 BIN_COUNTS = [60, 80, 120, 160, 240, 320]
 
@@ -395,9 +395,9 @@ for n_bins in BIN_COUNTS:
     )
 
 
-# ------------------------------------------------------------
+
 # 8. Save uncertainty results
-# ------------------------------------------------------------
+
 
 bootstrap_results = {
     "bootstrap_seed": BOOTSTRAP_SEED,
@@ -439,9 +439,9 @@ with open(
     )
 
 
-# ------------------------------------------------------------
+
 # 9. Plot block-bootstrap distributions
-# ------------------------------------------------------------
+
 
 fig, axes = plt.subplots(
     1,

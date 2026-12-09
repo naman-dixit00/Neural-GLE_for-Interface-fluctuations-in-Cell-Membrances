@@ -1,8 +1,8 @@
-# ============================================================
+
 # EXTRACTED FROM Exp_Notebook_1.ipynb
 # Original notebook cell(s): [17]
 # Source-faithful extraction. Review dependencies before import.
-# ============================================================
+
 
 # ---------------- NOTEBOOK CELL 17 ----------------
 # CELL 4 — TIFF STRUCTURE INSPECTION

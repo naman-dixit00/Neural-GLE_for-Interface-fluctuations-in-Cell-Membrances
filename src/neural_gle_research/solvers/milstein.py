@@ -1,8 +1,8 @@
-# ============================================================
+
 # EXTRACTED FROM Exp_Notebook_1.ipynb
 # Original notebook cell(s): ['31:milstein_step']
 # Source-faithful extraction. Review dependencies before import.
-# ============================================================
+
 
 def milstein_step(model, q_now, history, dt, dW):
 
