@@ -18,9 +18,9 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-# ============================================================================
-# ADDED SETUP: RESTORE TRAINING STATE BEFORE TEST EXECUTION
-# ============================================================================
+
+# Load the saved training state before evaluation.
+
 
 try:
     import cloudpickle
@@ -66,7 +66,7 @@ if _MISSING_TRANSFER_NAMES:
     )
 
 
-# Restore the training variables, functions and model instance.
+# Restore the variables, functions, and model instance saved by training.
 
 globals().update(_TRANSFER_STATE)
 
@@ -85,9 +85,9 @@ del (
     _stream
 )
 
-# ============================================================================
-# END CHECKPOINT LOAD
-# ============================================================================
+
+
+
 
 def rmse(a, b):
     return float(np.sqrt(np.mean((a-b)**2)))
@@ -148,7 +148,7 @@ for split in ["train", "validation", "test"]:
         f"MAE={metrics[split+'_mae']:.6f}"
     )
 
-# -------------------------- MILSTEIN -----------------------------------------
+# Milstein integration
 
 def milstein_step(model, q_now, history, dt, dW):
 
@@ -200,7 +200,7 @@ def milstein_step(model, q_now, history, dt, dW):
     return q_next.detach()
 
 
-# ----------------------- STOCHASTIC ROLLOUT ---------------------------------
+# Stochastic rollout
 
 def stochastic_rollout(
     model,
@@ -289,7 +289,7 @@ print("-" * 65)
 print("Number of independent trajectories:", N_ROLLOUTS)
 print("Test rollout RMSE:", rollout_rmse)
 
-# ----------------------- DIAGNOSTIC PLOTS ------------------------------------
+# Diagnostic plots
 
 log_df = pd.DataFrame(training_history)
 
@@ -486,7 +486,7 @@ plt.savefig(
 
 plt.show()
 
-# ----------------------- SAVE RESULTS -----------------------------------------
+# Save results
 
 log_df.to_csv(
     os.path.join(OUT_DIR, "cell12_training_history.csv"),
@@ -557,7 +557,7 @@ np.savez_compressed(
     active_modes=np.asarray(ACTIVE_MODES)
 )
 
-# ----------------------- FINAL -----------------------------------------------
+# Final checks
 
 print("\n" + "=" * 75)
 print("CELL 12 COMPLETED")
@@ -590,4 +590,3 @@ print("\nEXPERIMENT 1 ONLY")
 print("No Prony expansion.")
 print("No colored noise eta(t).")
 print("No Experiment 2.")
-# ============================================================================

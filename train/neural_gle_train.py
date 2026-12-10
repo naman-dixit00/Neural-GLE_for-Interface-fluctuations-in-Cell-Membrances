@@ -8,9 +8,9 @@ except NameError:
 
 os.chdir(_ROOT_DIR)
 
-# ============================================================================
-# CELL 12 — EXPERIMENT 1: DIRECT NEURAL GLE + MILSTEIN
-# ============================================================================
+
+# Experiment 1: Direct Neural GLE with Milstein integration
+
 # Model:
 #   dq = [f_theta(q) + direct_memory(history)]dt
 #        + sigma(q)dW
@@ -22,12 +22,12 @@ os.chdir(_ROOT_DIR)
 #   Genuine diagonal Milstein integration
 #   Validation/test evaluation
 #
-# EXCLUDES:
+# Not included in this experiment:
 #   Prony expansion
 #   Auxiliary Prony states
 #   Latent colored noise eta(t)
 #   Experiment 2
-# ============================================================================
+
 
 import os
 import json
@@ -40,7 +40,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-# ----------------------------- CONFIG ----------------------------------------
+# Configuration
 
 SEED = 20261330
 
@@ -77,7 +77,7 @@ N_ROLLOUTS = 30
 
 os.makedirs(OUT_DIR, exist_ok=True)
 
-# ----------------------------- LOAD ARCHIVE ----------------------------------
+# Load archive
 
 with np.load(INPUT_FILE, allow_pickle=False) as data:
 
@@ -139,7 +139,7 @@ assert q_test.shape == (7, DIM)
 print("\nSelected DCT modes:", ACTIVE_MODES)
 print("Reduced state shape:", q.shape)
 
-# --------------------------- HISTORY -----------------------------------------
+# History
 
 def make_history(series, t, n_lags):
     """
@@ -192,7 +192,7 @@ print("Train:", X_train.shape, H_train.shape, Y_train.shape)
 print("Validation:", X_val.shape, H_val.shape, Y_val.shape)
 print("Test:", X_test.shape, H_test.shape, Y_test.shape)
 
-# ---------------------------- TENSORS ----------------------------------------
+# Tensors
 
 def tensor(x):
     return torch.tensor(
@@ -211,7 +211,7 @@ X_test_t = tensor(X_test)
 H_test_t = tensor(H_test)
 Y_test_t = tensor(Y_test)
 
-# ----------------------------- MODEL -----------------------------------------
+# Model
 
 class DirectNeuralGLE(nn.Module):
 
@@ -280,7 +280,7 @@ model = DirectNeuralGLE(
     DIM, HIDDEN, MEMORY_LAGS
 ).to(DEVICE)
 
-# ------------------------ TRAINING --------------------------------------------
+# Training
 
 optimizer = torch.optim.AdamW(
     model.parameters(),
@@ -399,7 +399,7 @@ print("\nTraining completed.")
 print("Best epoch:", best_epoch)
 print("Best validation loss:", best_val)
 
-# ----------------------- RESIDUAL-BASED DIFFUSION ----------------------------
+# Residual-based diffusion
 
 # Estimate per-mode residual scales using training transitions only.
 # This prevents held-out test data from calibrating diffusion.
@@ -429,7 +429,7 @@ print("\nTraining residual-based diffusion initialization")
 print("Residual SD:", residual_std)
 print("Diffusion initialization:", sigma_init)
 
-# ---------------------- DIFFUSION CALIBRATION -------------------------------
+# Diffusion calibration
 
 # Calibrate diffusion network to residual magnitude.
 # This stage uses training residuals only.
@@ -459,13 +459,13 @@ for _ in range(150):
     diffusion_loss.backward()
     diff_optimizer.step()
 
-# -------------------------- METRICS ------------------------------------------
+# Metrics
 
 
 
-# ============================================================================
-# ADDED SETUP: SAVE TRAINING STATE FOR SEPARATE TEST PROCESS
-# ============================================================================
+
+# Save the fitted training state for the test script.
+
 
 try:
     import cloudpickle
@@ -511,7 +511,7 @@ with open(_TRANSFER_FILE, "wb") as _stream:
     )
 
 
-# Verify that the checkpoint can be loaded again.
+# Check that the saved state can be loaded again.
 
 with open(_TRANSFER_FILE, "rb") as _stream:
 
@@ -539,7 +539,3 @@ del (
     _TRANSFER_FILE,
     _stream
 )
-
-# ============================================================================
-# END CHECKPOINT SAVE
-# ============================================================================

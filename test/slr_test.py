@@ -15,9 +15,9 @@ import matplotlib.pyplot as plt
 
 from scipy.optimize import lsq_linear
 
-# ============================================================================
-# ADDED SETUP: RESTORE TRAINING STATE BEFORE TEST EXECUTION
-# ============================================================================
+
+# Load the saved training state before evaluation.
+
 
 try:
     import cloudpickle
@@ -63,7 +63,7 @@ if _MISSING_TRANSFER_NAMES:
     )
 
 
-# Restore the training variables, functions and model instance.
+# Restore the variables, functions, and model instance saved by training.
 
 globals().update(_TRANSFER_STATE)
 
@@ -82,13 +82,13 @@ del (
     _stream
 )
 
-# ============================================================================
-# END CHECKPOINT LOAD
-# ============================================================================
 
-# ============================================================================
-# 7. DETERMINISTIC CONDITIONAL-MEAN PREDICTIONS
-# ============================================================================
+
+
+
+
+# Deterministic conditional-mean predictions
+
 
 def slr_drift(X):
 
@@ -121,9 +121,9 @@ slr_pred_validation = slr_one_step_prediction(X_validation)
 slr_pred_test = slr_one_step_prediction(X_test)
 
 
-# ============================================================================
-# 8. LOAD AND RECOMPUTE NEURAL GLE ONE-STEP METRICS
-# ============================================================================
+
+# Load and recompute Neural GLE one-step metrics
+
 
 def get_split_predictions(df, split_name):
 
@@ -183,9 +183,9 @@ for split_name, expected_target in [
     }
 
 
-# ============================================================================
-# 9. METRIC FUNCTIONS
-# ============================================================================
+
+# Metric functions
+
 
 def calculate_rmse(actual, predicted):
 
@@ -279,9 +279,9 @@ for split_name in ["train", "validation", "test"]:
     )
 
 
-# ============================================================================
-# 10. EULER–MARUYAMA STOCHASTIC ROLLOUT
-# ============================================================================
+
+# Euler–Maruyama stochastic rollout
+
 
 # Same test initialization as Cell 12:
 # q[38] is the last observed state before the test targets.
@@ -399,9 +399,9 @@ else:
     slr_rollout_mae = np.nan
 
 
-# ============================================================================
-# 11. VERIFY SAVED NEURAL GLE MILSTEIN ROLLOUT
-# ============================================================================
+
+# Check the saved Neural GLE Milstein rollout
+
 
 assert ngle_rollout_mean_all.shape == (8, DIM), (
     f"Unexpected Neural GLE rollout mean shape: "
@@ -436,9 +436,9 @@ assert np.isclose(
 ), "Saved Neural GLE rollout does not match Cell 12 report."
 
 
-# ============================================================================
-# 12. ADD ROLLOUT METRICS TO COMPARISON TABLE
-# ============================================================================
+
+# Add rollout metrics to the comparison table
+
 
 comparison_rows.extend([
     {
@@ -460,11 +460,11 @@ comparison_rows.extend([
 comparison_df = pd.DataFrame(comparison_rows)
 
 
-# ============================================================================
-# 13. TRAINING RESIDUAL AUTOCORRELATION
-# ============================================================================
 
-# Important:
+# Training residual autocorrelation
+
+
+# Note:
 # This is the autocorrelation of one-step training residuals:
 #
 #   r(t) = observed next state - predicted next state
@@ -550,9 +550,9 @@ for m in range(DIM):
     )
 
 
-# ============================================================================
-# 14. COMPARISON TABLE
-# ============================================================================
+
+# Comparison table
+
 
 print("\n" + "=" * 100)
 print("MARKOVIAN SLR + EM  vs.  DIRECT NEURAL GLE + MILSTEIN")
@@ -576,9 +576,9 @@ print("\nRollout stability:")
 print("Failed SLR EM trajectories:", n_failed)
 
 
-# ============================================================================
-# 15. PLOT — RMSE AND MAE COMPARISON
-# ============================================================================
+
+# Compare RMSE and MAE
+
 
 plot_windows = [
     "Train (one-step)",
@@ -662,9 +662,9 @@ fig.savefig(
 plt.show()
 
 
-# ============================================================================
-# 16. PLOT — TEST ROLLOUT COMPARISON
-# ============================================================================
+
+# Compare test rollouts
+
 
 test_times = time_all[39:46]
 
@@ -762,9 +762,9 @@ fig.savefig(
 plt.show()
 
 
-# ============================================================================
-# 17. PLOT — TRAINING RESIDUAL AUTOCORRELATION C_r(tau)
-# ============================================================================
+
+# Training residual autocorrelation
+
 
 fig, axes = plt.subplots(
     DIM, 1,
@@ -837,9 +837,9 @@ fig.savefig(
 plt.show()
 
 
-# ============================================================================
-# 18. SAVE COEFFICIENT TABLE
-# ============================================================================
+
+# Save coefficient table
+
 
 coefficient_df = pd.DataFrame({
 
@@ -870,9 +870,9 @@ coefficient_df.to_csv(
 )
 
 
-# ============================================================================
-# 19. SAVE PREDICTIONS
-# ============================================================================
+
+# Save predictions
+
 
 prediction_records = []
 
@@ -920,9 +920,9 @@ pd.DataFrame(
 )
 
 
-# ============================================================================
-# 20. SAVE ROLLOUTS AND METRICS
-# ============================================================================
+
+# Save rollouts and metrics
+
 
 np.savez_compressed(
     os.path.join(
@@ -1035,9 +1035,9 @@ with open(
     json.dump(summary, f, indent=2)
 
 
-# ============================================================================
-# 21. FINAL AUDIT
-# ============================================================================
+
+# Final checks
+
 
 print("\n" + "=" * 78)
 print("CELL 12B COMPLETED")
@@ -1106,7 +1106,3 @@ print("8. cell12B_residual_autocorrelation.png")
 
 print("\nEXPERIMENT 1 — MARKOVIAN BASELINE AUDIT FINISHED.")
 print("=" * 78)
-
-# ============================================================================
-# END CELL 12B
-# ============================================================================

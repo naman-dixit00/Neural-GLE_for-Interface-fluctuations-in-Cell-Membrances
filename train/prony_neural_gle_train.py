@@ -7,13 +7,13 @@ except NameError:
     _ROOT_DIR = Path("/content")
 
 os.chdir(_ROOT_DIR)
-# ============================================================================
-# CELL 13 — REAL DROSOPHILA DATA: Q-ONLY COUPLED L1-PRONY NEURAL GLE + MILSTEIN
+
+# Q-only coupled L1-Prony Neural GLE on Drosophila data
 # Compared with:
 #   (1) Uncoupled Markovian cubic SLR + Euler-Maruyama (Cell 12B formulation)
 #   (2) Direct Neural GLE + diagonal Milstein (Cell 12 formulation)
 #
-# DATA:
+# Data:
 #   neural_gle_nsc_results/cell11_modal_training_data.npz
 #   Standardized DCT modes [4, 1] (two highest-energy modes in Cell 11)
 #   dt = 20 seconds
@@ -22,23 +22,23 @@ os.chdir(_ROOT_DIR)
 #       val:   t=31..37 (7 transitions; targets q[32]..q[38])
 #       test:  t=38..44 (7 transitions; targets q[39]..q[45])
 #
-# STRICT Q-ONLY TRAINING:
+# Q-only training:
 #   No zc, zs, eta, f(q), Sigma_c(q), Sigma_w(q), C, gamma, omega, Lambda,
 #   or B labels are read from the dataset or used as supervision.
 #   zc/zs are recursively constructed from observed q history.
 #   eta is inferred online with a Kalman filter from q-increment innovations.
 #   The q transition likelihood jointly estimates the model parameters.
 #
-# NUMERICAL NOTE:
+# Numerical note:
 #   q uses componentwise diagonal Milstein. The colored OU filter is advanced
 #   with its exact linear-Gaussian discrete transition. The paired Prony states
 #   use the exact frozen-q exponential update over dt for numerical stability.
 #
-# IMPORTANT:
+# Note:
 #   46 frames / 30 training transitions are very limited for this many latent
 #   parameters. Treat fitted kernel/noise parameters as exploratory and inspect
 #   identifiability / uncertainty before physical interpretation.
-# ============================================================================
+
 
 import os
 import json
@@ -56,7 +56,7 @@ import torch.nn.functional as F
 
 from scipy.optimize import lsq_linear
 
-# ------------------------------ Configuration -------------------------------
+# Configuration
 SEED = 20261202
 random.seed(SEED)
 np.random.seed(SEED)
@@ -111,7 +111,7 @@ def _assert_file(path, description):
         )
 
 
-# ------------------------------- Load data -----------------------------------
+# Load data
 _assert_file(INPUT_FILE, "Cell 11 modal archive")
 
 with np.load(INPUT_FILE, allow_pickle=False) as archive:
@@ -162,7 +162,7 @@ print("Transitions train/validation/test:",
       len(TRAIN_TRANSITIONS), len(VAL_TRANSITIONS), len(TEST_TRANSITIONS))
 print("Training mode: q-only latent-state inference; no oracle latent labels.")
 
-# ----------------------------- Torch helpers ---------------------------------
+# Torch helpers
 def TT(x, *, dtype=torch.float32):
     return torch.as_tensor(x, dtype=dtype, device=DEVICE)
 
@@ -172,7 +172,7 @@ def _logit(p):
     return np.log(p / (1.0 - p))
 
 
-# ------------------------------ Model ----------------------------------------
+# Model
 class QOnlyStructuredPronyGLE(nn.Module):
     """Two-mode form of proposal Eqs. (1)-(3), (6)-(7), with q-only fitting."""
 
@@ -283,7 +283,7 @@ optimizer = torch.optim.AdamW(
     model.parameters(), lr=LEARNING_RATE, weight_decay=WEIGHT_DECAY
 )
 
-# ------------------------ Exact OU and Prony updates -------------------------
+# Exact OU and Prony updates
 def stationary_ou_covariance_torch(Lambda, B):
     """Analytic continuous Lyapunov solution for 2x2 lower-triangular Lambda."""
     D = B @ B.T
@@ -336,7 +336,7 @@ def update_prony_states(model, qv, zc, zs):
     return zc_next, zs_next
 
 
-# ----------------------------- q-only Kalman filter --------------------------
+# Q-only Kalman filter
 def run_q_only_filter(q_np, score_transitions, upto_transition, training=False):
     """Sequential q-only likelihood and filtered hidden-state inference.
 
@@ -435,7 +435,7 @@ def regularization_loss():
     )
 
 
-# ------------------------------ Fit q-only model -----------------------------
+# Fit q-only model
 print("\nFitting q-only latent-state likelihood (no latent labels)...")
 best_val = np.inf
 best_state = None
@@ -510,7 +510,7 @@ torch.save(
     os.path.join(OUT_DIR, "cell13_qonly_structured_prony_gle.pt")
 )
 
-# --------------------------- Extract parameters ------------------------------
+# Extract parameters
 with torch.no_grad():
     learned_C = model.C.detach().cpu().numpy()
     learned_gamma = model.gamma.detach().cpu().numpy()
@@ -529,9 +529,9 @@ print("B =\n", learned_B)
 
 
 
-# ============================================================================
-# ADDED SETUP: SAVE TRAINING STATE FOR SEPARATE TEST PROCESS
-# ============================================================================
+
+# Save the fitted training state for the test script.
+
 
 try:
     import cloudpickle
@@ -545,7 +545,7 @@ except ImportError as exc:
 _REQUIRED_TRANSFER_NAMES = ('ACTIVE_MODES', 'DT', 'INPUT_FILE', 'N_PRONY', 'N_ROLLOUTS', 'OUT_DIR', 'ROLLOUT_SEED', 'SEED', 'STATE_DIM', 'TEST_TRANSITIONS', 'TRAIN_TRANSITIONS', 'TT', 'VAL_TRANSITIONS', '_assert_file', 'best_epoch', 'best_val', 'learned_B', 'learned_C', 'learned_Lambda', 'learned_gamma', 'learned_omega', 'model', 'ou_discrete_parameters', 'q', 'run_q_only_filter', 'time_all', 'slr_coefficients', 'slr_sigma')
 
 
-# ---------------------- Refit matching 2-mode SLR + EM ------------------------
+# Refit matching 2-mode SLR + em
 # Same per-mode cubic drift constraints and train transition indices as Cell 12B.
 Xtr = q[TRAIN_TRANSITIONS]
 Ytr = q[TRAIN_TRANSITIONS + 1]
@@ -602,7 +602,7 @@ with open(_TRANSFER_FILE, "wb") as _stream:
     )
 
 
-# Verify that the checkpoint can be loaded again.
+# Check that the saved state can be loaded again.
 
 with open(_TRANSFER_FILE, "rb") as _stream:
 
@@ -630,7 +630,3 @@ del (
     _TRANSFER_FILE,
     _stream
 )
-
-# ============================================================================
-# END CHECKPOINT SAVE
-# ============================================================================

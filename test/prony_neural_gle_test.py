@@ -22,9 +22,9 @@ import torch.nn.functional as F
 
 from scipy.optimize import lsq_linear
 
-# ============================================================================
-# ADDED SETUP: RESTORE TRAINING STATE BEFORE TEST EXECUTION
-# ============================================================================
+
+# Load the saved training state before evaluation.
+
 
 try:
     import cloudpickle
@@ -70,7 +70,7 @@ if _MISSING_TRANSFER_NAMES:
     )
 
 
-# Restore the training variables, functions and model instance.
+# Restore the variables, functions, and model instance saved by training.
 
 globals().update(_TRANSFER_STATE)
 
@@ -89,11 +89,11 @@ del (
     _stream
 )
 
-# ============================================================================
-# END CHECKPOINT LOAD
-# ============================================================================
 
-# ------------------------- One-step predictions ------------------------------
+
+
+
+# One-step predictions
 train_fit = run_q_only_filter(q, TRAIN_TRANSITIONS, int(TRAIN_TRANSITIONS[-1]))
 val_fit = run_q_only_filter(q, VAL_TRANSITIONS, int(VAL_TRANSITIONS[-1]))
 test_fit = run_q_only_filter(q, TEST_TRANSITIONS, int(TEST_TRANSITIONS[-1]))
@@ -170,7 +170,7 @@ slr_rollout_mean = slr_rollouts[:, 1:, :].mean(axis=0)
 slr_rollout_std = slr_rollouts[:, 1:, :].std(axis=0)
 slr_rollout_metrics = _metric_pair(q[39:46], slr_rollout_mean)
 
-# --------------------- Direct Neural GLE + Milstein --------------------------
+# Direct Neural GLE + Milstein
 # Cell 12 trained three modes [4,1,2]. Compare its same-mode projection [4,1]
 # rather than mixing a three-dimensional aggregate with this two-mode model.
 ngle_pred_file = os.path.join(OUT_DIR, "cell12_predictions.csv")
@@ -219,7 +219,7 @@ ngle_rollout_mean = ngle_rollouts[:, 1:, :].mean(axis=0)
 ngle_rollout_std = ngle_rollouts[:, 1:, :].std(axis=0)
 ngle_rollout_metrics = _metric_pair(q[39:46], ngle_rollout_mean)
 
-# ----------------------- Q-only Prony Milstein rollout -----------------------
+# Q-only Prony Milstein rollout
 # Filter all observations through transition 37. This yields the eta prior and
 # q-history Prony states at t=38 without looking at test targets q[39:46].
 initial_state = run_q_only_filter(q, [], 37)
@@ -296,7 +296,7 @@ prony_rollout_mean = prony_rollouts[:, 1:, :].mean(axis=0)
 prony_rollout_std = prony_rollouts[:, 1:, :].std(axis=0)
 prony_rollout_metrics = _metric_pair(q[39:46], prony_rollout_mean)
 
-# ----------------------------- Metrics table ---------------------------------
+# Metrics table
 models = {
     "Markovian SLR + EM": {
         "one_step": slr_metrics,
@@ -329,7 +329,7 @@ print("REAL-DATA COMPARISON — MODES [4,1], DT=20 s, TRANSITIONS 30/7/7")
 print("=" * 120)
 print(comparison.to_string(index=False, float_format=lambda v: f"{v:.6f}"))
 
-# ---------------------- Residual ACF diagnostic -------------------------------
+# Residual ACF diagnostic
 def acf_direct(x, max_lag):
     x = np.asarray(x, dtype=np.float64)
     x = x - np.mean(x)
@@ -360,7 +360,7 @@ acf_df.to_csv(
     os.path.join(OUT_DIR, "cell13_real_qonly_train_residual_acf.csv"), index=False
 )
 
-# ------------------------------ Figures --------------------------------------
+# Figures
 # Figure 1: RMSE and MAE by split.
 fig, axes = plt.subplots(1, 2, figsize=(15, 5))
 model_names = list(models.keys())
@@ -437,7 +437,7 @@ fig.savefig(os.path.join(OUT_DIR, "cell13_real_qonly_residual_acf.png"), dpi=220
             bbox_inches="tight")
 plt.show()
 
-# ------------------------------- Save artifacts -------------------------------
+# Save artifacts
 coeff_rows = []
 for k in range(N_PRONY):
     for i in range(STATE_DIM):
@@ -561,4 +561,3 @@ for filename in [
 print("\nSCIENTIFIC LIMIT: short single-trajectory q-only inference is underdetermined;")
 print("do not interpret fitted kernel/noise parameters as validated biological estimates.")
 print("=" * 82)
-

@@ -8,8 +8,8 @@ except NameError:
 
 os.chdir(_ROOT_DIR)
 
-# ============================================================================
-# CELL 12B — MARKOVIAN SLR + EULER–MARUYAMA BASELINE
+
+# Markovian SLR baseline with Euler–Maruyama
 #
 # Compared against:
 #   Cell 12: Direct Neural GLE + Diagonal Milstein
@@ -31,7 +31,7 @@ os.chdir(_ROOT_DIR)
 #   Zero memory
 #   Zero cross-mode coupling
 #   Euler–Maruyama integration
-# ============================================================================
+
 
 import os
 import json
@@ -42,9 +42,9 @@ import matplotlib.pyplot as plt
 from scipy.optimize import lsq_linear
 
 
-# ============================================================================
-# 0. CONFIGURATION
-# ============================================================================
+
+# Configuration
+
 
 OUT_DIR = "neural_gle_nsc_results"
 
@@ -77,9 +77,9 @@ MAX_ACF_LAG = 8
 os.makedirs(OUT_DIR, exist_ok=True)
 
 
-# ============================================================================
-# 1. VERIFY REQUIRED CELL 12 ARTIFACTS
-# ============================================================================
+
+# Check required Cell 12 artifacts
+
 
 required_files = [
     INPUT_FILE,
@@ -97,9 +97,9 @@ for path in required_files:
         )
 
 
-# ============================================================================
-# 2. LOAD EXACT SAME DATASET
-# ============================================================================
+
+# Load the same dataset
+
 
 with np.load(INPUT_FILE, allow_pickle=False) as data:
 
@@ -163,9 +163,9 @@ with np.load(
     )
 
 
-# ============================================================================
-# 3. DATA INTEGRITY CHECKS
-# ============================================================================
+
+# Data integrity checks
+
 
 assert q_all.shape == (46, 8), (
     f"Unexpected full modal state shape: {q_all.shape}"
@@ -234,9 +234,9 @@ print("Sampling interval:", DT, "seconds")
 print("Full state:", q.shape)
 
 
-# ============================================================================
-# 4. EXACT SAME TRANSITION INDICES AS CELL 12
-# ============================================================================
+
+# Use the same transition indices as Cell 12
+
 
 # Two-lag history in Cell 12 requires its first training
 # transition to start at observation index 1.
@@ -265,9 +265,9 @@ print("Validation:", X_validation.shape[0], "transitions")
 print("Test:", X_test.shape[0], "transitions")
 
 
-# ============================================================================
-# 5. FIT UNCOUPLED MARKOVIAN CUBIC SLR
-# ============================================================================
+
+# Fit the uncoupled Markovian cubic SLR model
+
 
 # Drift model:
 #
@@ -402,9 +402,9 @@ for i, mode in enumerate(ACTIVE_MODES):
     )
 
 
-# ============================================================================
-# 6. VERIFY COEFFICIENT CONSTRAINTS
-# ============================================================================
+
+# Check coefficient constraints
+
 
 assert np.all(
     slr_coefficients[:, 1] <= 1e-10
@@ -422,9 +422,9 @@ print("\nCoefficient constraints verified.")
 
 
 
-# ============================================================================
-# ADDED SETUP: SAVE TRAINING STATE FOR SEPARATE TEST PROCESS
-# ============================================================================
+
+# Save the fitted training state for the test script.
+
 
 try:
     import cloudpickle
@@ -470,7 +470,7 @@ with open(_TRANSFER_FILE, "wb") as _stream:
     )
 
 
-# Verify that the checkpoint can be loaded again.
+# Check that the saved state can be loaded again.
 
 with open(_TRANSFER_FILE, "rb") as _stream:
 
@@ -498,7 +498,3 @@ del (
     _TRANSFER_FILE,
     _stream
 )
-
-# ============================================================================
-# END CHECKPOINT SAVE
-# ============================================================================
