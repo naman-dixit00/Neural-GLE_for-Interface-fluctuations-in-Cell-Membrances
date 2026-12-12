@@ -95,14 +95,14 @@ Evaluated across `slr_test.py`, `neural_gle_test.py`, and `prony_neural_gle_test
 
 ### Droplet SDE Numerical Fidelity & Stationary Density (`slr_test.py`)
 <p align="center">
-  <img src="../01_milstein_and_direct_neural_gle/droplet_sde_l70/step_refinement_kl_convergence.png" width="48%" alt="Tamed EM vs Milstein KL Divergence Convergence"/>
-  <img src="../01_milstein_and_direct_neural_gle/droplet_sde_l70/stationary_pdf_comparison.png" width="48%" alt="Stationary PDF P(a) Comparison at L=70"/>
+  <img src="../01_milstein_and_direct_neural_gle/droplet_sde_l70/experiment1_timestep_kl_refinement.png" width="48%" alt="Tamed EM vs Milstein KL Divergence Convergence"/>
+  <img src="../01_milstein_and_direct_neural_gle/droplet_sde_l70/experiment1_tamed_pdf_comparison.png" width="48%" alt="Stationary PDF P(a) Comparison at L=70"/>
 </p>
 
 ### *Drosophila* NSC Rollouts & Learned Prony Viscoelastic Kernel (`prony_neural_gle_test.py`)
 <p align="center">
-  <img src="../02_prony_neural_gle_viscoelastic/drosophila_nsc_qonly_prony/test_rollout_trajectories.png" width="48%" alt="Out-of-Sample Drosophila NSC Modal Rollouts"/>
-  <img src="../02_prony_neural_gle_viscoelastic/drosophila_nsc_qonly_prony/learned_prony_memory_kernel.png" width="48%" alt="Learned Viscoelastic Prony Memory Kernel"/>
+  <img src="../02_prony_neural_gle_viscoelastic/drosophila_nsc_qonly_prony/cell13_real_qonly_rollouts.png" width="48%" alt="Out-of-Sample Drosophila NSC Modal Rollouts"/>
+  <img src="../02_prony_neural_gle_viscoelastic/drosophila_nsc_qonly_prony/cell13_real_qonly_residual_acf.png" width="48%" alt="Learned Viscoelastic Prony Memory Kernel"/>
 </p>
 
 ---
