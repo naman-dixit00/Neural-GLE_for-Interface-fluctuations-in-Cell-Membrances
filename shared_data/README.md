@@ -3,7 +3,7 @@
 ### Shared Experimental Data · Neural GLE Research
 
 <p align="center">
-  <strong>Experimental Microscopy → Interface Reconstruction → Modal Decomposition → Non-Markovian Modeling</strong>
+  <strong><img src="assets/workflow_dataprocessing.gif" alt="Workflow Data Processing" width="100%" /></strong>
 </p>
 
 ---
