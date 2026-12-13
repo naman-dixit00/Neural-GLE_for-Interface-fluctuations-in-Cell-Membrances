@@ -169,7 +169,7 @@ The benchmark trajectory simulates two mechanically coupled membrane modes $\mat
 ## 03 · Visual Two-Panel Summary
 
 <p align="center">
-  <img src="experiment2_two_panel_summary.png" width="92%" alt="Two-Panel Summary: Autocorrelation/PDF Match and O(N) vs O(N^2) Runtime Scaling"/>
+  <img src="https://raw.githubusercontent.com/naman-dixit00/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/main/02_prony_neural_gle_viscoelastic/synthetic_viscoelastic_2mode/experiment2_two_panel_summary.png" width="92%" alt="Two-Panel Summary: Autocorrelation/PDF Match and O(N) vs O(N^2) Runtime Scaling"/>
 </p>
 
 > [!NOTE]
@@ -250,11 +250,11 @@ Under live-cell spinning-disk confocal microscopy, we observe only the plasma-me
 ## 03 · Visual Diagnostic Results
 
 <p align="center">
-  <img src="cell13_real_qonly_rollouts.png" width="48%" alt="Strict q-Only Prony Neural GLE-Milstein Test Rollouts"/>
-  <img src="cell13_real_qonly_metrics.png" width="48%" alt="Head-to-Head Model Comparison Metrics on Drosophila NSC"/>
+  <img src="https://raw.githubusercontent.com/naman-dixit00/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/main/02_prony_neural_gle_viscoelastic/drosophila_nsc_qonly_prony/cell13_real_qonly_rollouts.png" width="48%" alt="Strict q-Only Prony Neural GLE-Milstein Test Rollouts"/>
+  <img src="https://raw.githubusercontent.com/naman-dixit00/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/main/02_prony_neural_gle_viscoelastic/drosophila_nsc_qonly_prony/cell13_real_qonly_metrics.png" width="48%" alt="Head-to-Head Model Comparison Metrics on Drosophila NSC"/>
 </p>
 <p align="center">
-  <img src="cell13_real_qonly_residual_acf.png" width="65%" alt="Residual Autocorrelation Whitening Audit"/>
+  <img src="https://raw.githubusercontent.com/naman-dixit00/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/main/02_prony_neural_gle_viscoelastic/drosophila_nsc_qonly_prony/cell13_real_qonly_residual_acf.png" width="65%" alt="Residual Autocorrelation Whitening Audit"/>
 </p>
 
 ---
