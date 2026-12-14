@@ -1,14 +1,14 @@
-# Live *Drosophila* Neural Stem-Cell Membrane Dataset
+<h1 align="center">🧫 Live <em>Drosophila</em> Neural Stem-Cell Membrane Dataset</h1>
 
-### Shared Experimental Data · Neural GLE Research
+<p align="center"><strong>Shared Experimental Data · Neural GLE Research</strong></p>
 
 <p align="center">
-  <strong><img src="assets/workflow_dataprocessing.gif" alt="Workflow Data Processing" width="100%" /></strong>
+  <strong><img src="assets/workflow_dataprocessing.gif" alt="Workflow Data Processing" width="94%" /></strong>
 </p>
 
 ---
 
-## Research Overview
+## 🧬 Research Overview
 
 This directory contains the experimental preprocessing pipeline and derived datasets for studying **non-Markovian viscoelastic plasma-membrane fluctuations** in live dividing *Drosophila melanogaster* neural stem cells (NSCs).
 
@@ -29,7 +29,7 @@ The dataset provides experimentally extracted membrane-interface dynamics $H(s,t
   </tr>
 </table>
 
-### Key Experimental Findings
+### 📊 Key Experimental Findings
 
 | Diagnostic | Observed Result |
 |---|---:|
@@ -47,7 +47,7 @@ The dataset provides experimentally extracted membrane-interface dynamics $H(s,t
 
 ---
 
-# 01 · Scientific Motivation
+# 🔬 01 · Scientific Motivation
 
 ## From Turbulent Fluid Interfaces to Living Cell Membranes
 
@@ -105,9 +105,9 @@ Its relevance comes from five experimental characteristics:
 
 ---
 
-# 02 · Experimental Dataset
+# 🧪 02 · Experimental Dataset
 
-## Acquisition Specifications
+## 📷 Acquisition Specifications
 
 | Parameter | Description |
 |---|---|
@@ -126,7 +126,7 @@ Its relevance comes from five experimental characteristics:
 | Observation duration | 900 seconds |
 | Data partition | 30 training / 7 validation / 7 test transitions |
 
-### Fluorescence Channel Assignment
+### 🧫 Fluorescence Channel Assignment
 
 | Channel | Fluorescence Marker | Role |
 |---|---|---|
@@ -137,11 +137,11 @@ The actin channel is retained for structural comparison and quality auditing but
 
 ---
 
-# 03 · Experimental Preprocessing Pipeline
+# ⚙️ 03 · Experimental Preprocessing Pipeline
 
 All preprocessing artifacts are generated through 📄 `notebooks/exp_1_notebook/nsc_direct_neural_gle.ipynb`, and the implementation is organized under 📁 `src/neural_gle_research/preprocessing/`. The complete workflow consists of five stages.
 
-## Stage 01 — Multi-Channel and Z-Stack Quality Audit
+## 🔍 Stage 01 — Multi-Channel and Z-Stack Quality Audit
 
 **Notebook cells:** 6–7
 
@@ -160,7 +160,7 @@ All preprocessing artifacts are generated through 📄 `notebooks/exp_1_notebook
 - `cell7_dual_channel_overlay_montage.png`
 - `cell7_dual_channel_3d_projection.png`
 
-## Stage 02 — Intercellular-Bridge Localization and Channel Isolation
+## 📍 Stage 02 — Intercellular-Bridge Localization and Channel Isolation
 
 **Notebook cells:** 8–9
 
@@ -183,7 +183,7 @@ All preprocessing artifacts are generated through 📄 `notebooks/exp_1_notebook
 - `cell9_arp66b_channel_only_z7.png`
 - `cell9_channel_comparison_z7.png`
 
-## Stage 03 — Initial and Bounded Dynamic-Programming Contour Tracking
+## 📐 Stage 03 — Initial and Bounded Dynamic-Programming Contour Tracking
 
 **Notebook cells:** 10–10B
 
@@ -203,7 +203,7 @@ All preprocessing artifacts are generated through 📄 `notebooks/exp_1_notebook
 - `cell10B_H_st_data.npz`
 - `cell10B_extraction_report.json`
 
-## Stage 04 — Sub-Pixel Refinement and Sensitivity Analysis
+## 🎯 Stage 04 — Sub-Pixel Refinement and Sensitivity Analysis
 
 **Notebook cell:** 10C
 
@@ -222,7 +222,7 @@ All preprocessing artifacts are generated through 📄 `notebooks/exp_1_notebook
 - `cell10C_subpixel_interface_data.npz`
 - `cell10C_refinement_report.json`
 
-## Stage 05 — DCT-II Modal Decomposition and Statistical Audit
+## 📈 Stage 05 — DCT-II Modal Decomposition and Statistical Audit
 
 **Notebook cell:** 11
 
@@ -253,7 +253,7 @@ The resulting modal coordinates are subsequently examined through:
 
 ---
 
-# 04 · Empirical Findings
+# 📊 04 · Empirical Findings
 
 ## 4.1 Strong Inter-Mode Correlation
 
@@ -288,7 +288,7 @@ These observations motivate investigating memory-dependent dynamics rather than 
 
 ---
 
-# 05 · Directory Structure
+# 🗂️ 05 · Directory Structure
 
 The preprocessing directory contains the complete collection of intermediate audits, extracted interface fields, statistical diagnostics, and final modal archives (55 files in flat layout).
 
@@ -370,7 +370,7 @@ The preprocessing directory contains the complete collection of intermediate aud
 
 ---
 
-# 06 · Loading the Processed Dataset
+# 💻 06 · Loading the Processed Dataset
 
 The two primary NumPy archives provide the interface displacement field and its DCT-II modal representation.
 
@@ -397,7 +397,7 @@ print("Interface archive keys:", list(interface_archive.keys()))
 
 ---
 
-# 07 · Downstream Neural GLE Experiments
+# 🧩 07 · Downstream Neural GLE Experiments
 
 The shared experimental dataset supports two complementary experimental phases using the shared preprocessing archives rather than independently repeating the microscopy extraction pipeline.
 
@@ -424,7 +424,7 @@ The shared experimental dataset supports two complementary experimental phases u
 
 ---
 
-# 08 · Reproducibility and Data Provenance
+# 📚 08 · Reproducibility and Data Provenance
 
 The complete experimental preprocessing workflow is documented in 📄 `notebooks/exp_1_notebook/nsc_direct_neural_gle.ipynb`. The primary data dependencies are:
 
@@ -438,7 +438,7 @@ The complete experimental preprocessing workflow is documented in 📄 `notebook
 
 All derived outputs should be interpreted in conjunction with the original experimental recording and its associated preprocessing diagnostics.
 
-### Primary Dataset Citation
+### 📖 Primary Dataset Citation
 
 When using the original microscopy recording or its derived modal coordinates, cite the original experimental dataset alongside this repository.
 
