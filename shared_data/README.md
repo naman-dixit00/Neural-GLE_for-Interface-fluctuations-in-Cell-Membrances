@@ -7,6 +7,7 @@
 </p>
 
 ---
+
 ## Research Overview
 
 This directory contains the experimental preprocessing pipeline and derived datasets for studying **non-Markovian viscoelastic plasma-membrane fluctuations** in live dividing *Drosophila melanogaster* neural stem cells (NSCs).
@@ -41,6 +42,7 @@ The dataset provides experimentally extracted membrane-interface dynamics $H(s,t
 
 > [!NOTE]
 > **Research Motivation**
+>
 > The experimentally observed cross-modal dependence and persistent temporal correlations motivate extending independent-mode, memoryless Langevin regression toward coupled non-Markovian dynamics with learned memory kernels and partially observable latent states.
 
 ---
@@ -58,13 +60,19 @@ The framework provides an interpretable reduced-order Langevin description of fl
 **Three assumptions motivate this extension:**
 
 **A. Independent Spatial Modes**
-$$\vert{}\mathcal{C}_{ij}\vert{} < 0.005$$
+
+$$
+\vert{}\mathcal{C}_{ij}\vert{} < 0.005
+$$
+
 Negligible equal-time cross-modal correlations allow spatial modes to be modeled independently.
 
 **B. Markovian Dynamics**
+
 Memory effects are neglected by selecting a suitable lag time $\tau$, with stochastic forcing approximated as delta-correlated white noise.
 
 **C. Homogeneous Fluid Interface**
+
 The original benchmark considers turbulent binary-fluid droplets rather than actively regulated biological membranes with viscoelastic scaffolding.
 
 ### 1.2 The Biological Extension
@@ -88,6 +96,7 @@ The Neural GLE framework investigates these effects through learned memory repre
 The selected recording, 📄 `6D_Arp66b_NSC2_time_20_sec_per_frame.tif`, captures a dividing *Drosophila* larval-brain neural stem cell using dual-channel spinning-disk confocal microscopy.
 
 Its relevance comes from five experimental characteristics:
+
 1. **Independent fluorescence channels:** Plasma membrane (`C0`: `PLCδ-PH-mCherry`) and cortical actin (`C1`: `Arp66b-GFP`) are separately labeled.
 2. **Intercellular bridge geometry:** The dynamic intercellular bridge (ICB) provides a quasi-one-dimensional membrane contour suitable for interface reconstruction.
 3. **Temporal sampling:** A 20-second sampling interval across 46 frames provides a 900-second observation window.
@@ -135,6 +144,7 @@ All preprocessing artifacts are generated through 📄 `notebooks/exp_1_notebook
 ## Stage 01 — Multi-Channel and Z-Stack Quality Audit
 
 **Notebook cells:** 6–7
+
 - Inspected raw 5D TIFF metadata and fluorescence intensity distributions.
 - Evaluated signal-to-noise characteristics across optical Z-planes.
 - Compared membrane and actin fluorescence channels.
@@ -142,6 +152,7 @@ All preprocessing artifacts are generated through 📄 `notebooks/exp_1_notebook
 - Selected $Z=7$ as the primary focal plane, retaining neighboring planes $Z=6,8$ for quality assessment.
 
 **Principal outputs:**
+
 - `cell6_channel_z_audit.json`
 - `cell6_membrane_z_montage.png`
 - `cell6_arp66b_z_montage.png`
@@ -152,6 +163,7 @@ All preprocessing artifacts are generated through 📄 `notebooks/exp_1_notebook
 ## Stage 02 — Intercellular-Bridge Localization and Channel Isolation
 
 **Notebook cells:** 8–9
+
 - Computed spatial intensity-contrast and edge-gradient heatmaps.
 - Localized a fixed region of interest spanning the intercellular bridge.
 - Audited temporal ROI quality across all 46 frames.
@@ -159,6 +171,7 @@ All preprocessing artifacts are generated through 📄 `notebooks/exp_1_notebook
 - Archived the actin channel (`C1`) for independent structural comparison.
 
 **Principal outputs:**
+
 - `cell8_icb_roi_audit.json`
 - `cell8_membrane_contrast_heatmap.png`
 - `cell8_membrane_gradient_heatmap.png`
@@ -173,6 +186,7 @@ All preprocessing artifacts are generated through 📄 `notebooks/exp_1_notebook
 ## Stage 03 — Initial and Bounded Dynamic-Programming Contour Tracking
 
 **Notebook cells:** 10–10B
+
 - Initialized a membrane-ridge seed contour.
 - Formulated ridge extraction as a bounded dynamic-programming shortest-path problem.
 - Enforced spatial continuity constraints relative to a reference contour.
@@ -180,6 +194,7 @@ All preprocessing artifacts are generated through 📄 `notebooks/exp_1_notebook
 - Extracted the membrane displacement field $H(s,t)$ along arc-length coordinate $s$.
 
 **Principal outputs:**
+
 - `cell10_initial_contour_seed.png`
 - `cell10_tracked_membrane_contours.png`
 - `cell10_H_st_heatmap.png`
@@ -191,12 +206,14 @@ All preprocessing artifacts are generated through 📄 `notebooks/exp_1_notebook
 ## Stage 04 — Sub-Pixel Refinement and Sensitivity Analysis
 
 **Notebook cell:** 10C
+
 - Refined integer-pixel ridge coordinates through local transverse parabolic interpolation.
 - Obtained sub-pixel membrane displacement estimates.
 - Evaluated sensitivity across smoothing and search-window configurations.
 - Generated final refined interface data.
 
 **Principal outputs:**
+
 - `cell10C_subpixel_diagnostics.png`
 - `cell10C_temporal_movement.png`
 - `cell10C_tracking_sensitivity.png`
@@ -211,15 +228,19 @@ All preprocessing artifacts are generated through 📄 `notebooks/exp_1_notebook
 
 The extracted interface field is projected onto orthogonal DCT-II spatial basis functions:
 
-$$H(s,t)\longrightarrow\mathbf{q}(t)$$
+$$
+H(s,t)\longrightarrow\mathbf{q}(t)
+$$
 
 The resulting modal coordinates are subsequently examined through:
+
 - Modal energy spectra.
 - Temporal autocorrelation functions.
 - Equal-time cross-modal correlation matrices.
 - Modal reconstruction diagnostics.
 
 **Principal outputs:**
+
 - `cell11_cosine_mode_energy.png`
 - `cell11_modal_time_series.png`
 - `cell11_modal_reconstruction.png`
@@ -238,7 +259,9 @@ The resulting modal coordinates are subsequently examined through:
 
 The dominant spatial modes `[4, 1]` exhibit an equal-time cross-modal correlation magnitude of:
 
-$$\boxed{\vert{}\mathcal{C}_{ij}\vert{}=0.8934}$$
+$$
+\boxed{\vert{}\mathcal{C}_{ij}\vert{}=0.8934}
+$$
 
 This is substantially greater than the reference threshold of 0.005 associated with the uncoupled-mode assumption in the SLR benchmark.
 
@@ -398,6 +421,7 @@ The shared experimental dataset supports two complementary experimental phases u
 
 - **Phase I — Direct Neural GLE:** Establishes the direct Neural GLE baseline using experimentally extracted membrane modal coordinates.
 - **Phase II — Prony Neural GLE:** Investigates non-Markovian viscoelastic dynamics through Prony memory representations and sequential latent-state inference under strict `q`-only observability.
+
 ---
 
 # 08 · Reproducibility and Data Provenance
