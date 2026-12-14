@@ -133,15 +133,15 @@ In real fluorescence microscopy, latent Prony states $(\mathbf{z}_k^c, \mathbf{z
 
 ### A. Synthetic 2-Mode Viscoelastic & $O(N)$ Runtime Scaling (`Experiment 2`)
 
-- **Plot:** `../../02_prony_neural_gle_viscoelastic/synthetic_viscoelastic_2mode/experiment2_two_panel_summary.png`
+- **Plot:** `https://raw.githubusercontent.com/naman-dixit00/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/main/02_prony_neural_gle_viscoelastic/synthetic_viscoelastic_2mode/experiment2_two_panel_summary.png`
 - **Other Archived Files:** `experiment2_structured_prony_gle.pt`, `experiment2_training_history.csv`, `experiment2_synthetic_two_mode_trajectory.npz`, `experiment2_stationary_comparison.npz`, `experiment2_runtime_scaling.csv`, `experiment2_report.json`.
 
 ### B. Live *Drosophila* NSC Strict `q`-Only Diagnostics (`Cell 13`)
 
 - **Plots:**
-- `../../02_prony_neural_gle_viscoelastic/drosophila_nsc_qonly_prony/cell13_real_qonly_metrics.png` (RMSE & MAE bar comparison across train/val/test/7-step rollout)
-- `../../02_prony_neural_gle_viscoelastic/drosophila_nsc_qonly_prony/cell13_real_qonly_rollouts.png` (7-step test rollouts from observed $\mathbf{q}[38]$ across modes `[4, 1]`)
-- `../../02_prony_neural_gle_viscoelastic/drosophila_nsc_qonly_prony/cell13_real_qonly_residual_acf.png` (Training one-step residual ACF diagnostic)
+- `https://raw.githubusercontent.com/naman-dixit00/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/main/02_prony_neural_gle_viscoelastic/drosophila_nsc_qonly_prony/cell13_real_qonly_metrics.png` (RMSE & MAE bar comparison across train/val/test/7-step rollout)
+- `https://raw.githubusercontent.com/naman-dixit00/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/main/02_prony_neural_gle_viscoelastic/drosophila_nsc_qonly_prony/cell13_real_qonly_rollouts.png` (7-step test rollouts from observed $\mathbf{q}[38]$ across modes `[4, 1]`)
+- `https://raw.githubusercontent.com/naman-dixit00/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/main/02_prony_neural_gle_viscoelastic/drosophila_nsc_qonly_prony/cell13_real_qonly_residual_acf.png` (Training one-step residual ACF diagnostic)
 
 
 - **Other Archived Files:** `cell13_qonly_structured_prony_gle.pt`, `cell13_qonly_training_history.csv`, `cell13_real_qonly_comparison.csv`, `cell13_real_qonly_predictions.csv`, `cell13_real_qonly_prony_parameters.csv`, `cell13_real_qonly_rollouts.npz`, `cell13_real_qonly_report.json`.
