@@ -5,17 +5,20 @@
 </p>
 
 ---
+
 # Experiment 1 Notebooks
 
 1. `droplet_sde_l70.ipynb` — Tamed Euler–Maruyama vs. Tamed Milstein for turbulent droplet acceleration at L = 70.
 2. `nsc_direct_neural_gle.ipynb` — Direct Neural GLE with Milstein vs. Markovian SLR with Euler–Maruyama on the Drosophila NSC membrane interface.
 
 ---
+
 ## 1. Directory Overview & Scientific Motivation
 
 This directory houses the complete, reproducible Jupyter notebooks for **Phase I** of our research project (*Neural Generalized Langevin Extension of SLR for Complex Fluid–Structure Interactions in Cell Membranes*), extending the **Stochastic Langevin Regression (SLR)** framework introduced by Khiangte et al. (*Interface Fluctuations in a Turbulent Binary Fluid using Data-Driven Methods*, [arXiv:2603.02341v1](https://arxiv.org), 2026).
 
 ### Why Phase I Splits Into Two Dedicated Notebooks
+
 In Khiangte et al. (2026), reduced-order stochastic interface models rely on standard **Euler–Maruyama (EM)** integration, **uncoupled spatial modes** ($\vert\mathcal{C}_{ij}\vert < 0.005$), and **memoryless Markovian dynamics**. As outlined in our research proposal, extending SLR to high-intermittency regimes and living viscoelastic cell membranes requires isolating each architectural upgrade systematically:
 
 1. **`droplet_sde_l70.ipynb` (Numerical Solver & Small-Scale Intermittency Benchmark):**
@@ -45,6 +48,7 @@ notebooks/exp_1_notebook/
 ## 3. Notebook 1 Deep Dive: `droplet_sde_l70.ipynb`
 
 ### 3.1 Mathematical Formulation (`Eqs. 35–41`)
+
 Scalar droplet acceleration $a_x(t)$ in homogeneous isotropic turbulence obeys the nonlinear multiplicative-noise SDE:
 
 $$da_x = b(a_x)\,dt + \sigma(a_x)\,dW_t$$
@@ -63,10 +67,15 @@ $$b(a_x) = c_0 + c_1 a_x + c_3 a_x^3, \qquad \sigma(a_x) = K_0 + K_1 a_x + K_2 a
 * **Verified Analytical Properties (`Cell 3`):** Global diffusion minimum occurs at $a_{\min} = -K_1 / (2K_2) = 1.009054895303$ with strictly positive amplitude $\sigma_{\min} = 22.885512167516 > 0$. All trajectories start from the unique real deterministic drift fixed point $a(0) = 0.942501590850$ ($b(a(0)) = 2.1316\times 10^{-14}$).
 
 ### 3.2 Step-by-Step Execution Workflow (`Cells 1–8`)
+
 * **Cells 1–3 (Environment Setup & Exact Coefficient Audit):** Clones Khiangte et al.'s reference repository (`utils.py`) and asserts exact agreement (`rtol = 1e-10`) with the published polynomial coefficients at $L = 70.0$.
 * **Cell 4, Part 1 (Raw Unmodified Explicit Solver Stability Audit):** Integrates raw untamed EM and scalar Milstein updates across $5$ paired Brownian paths (`RAW_AUDIT_HORIZON = 2.0`, blow-up threshold $\vert a_x \vert > 10^{12}$, zero clipping) at $\Delta t = 2.0\times 10^{-4}$ and $\Delta t = 1.0\times 10^{-5}$.
 * **Cell 4, Part 2 (Coefficient-Tamed Solvers & Matched Brownian Reference):** Implements step-dependent coefficient taming with exact analytical derivative consistency:
-  $$b_h(a) = \frac{b(a)}{1 + h\vert b(a)\vert}, \qquad \sigma_h(a) = \frac{\sigma(a)}{1 + \sqrt{h}\,\sigma(a)}, \qquad \sigma_h'(a) = \frac{\sigma'(a)}{(1 + \sqrt{h}\,\sigma(a))^2}$$
+
+  $$
+  b_h(a) = \frac{b(a)}{1 + h\vert b(a)\vert}, \qquad \sigma_h(a) = \frac{\sigma(a)}{1 + \sqrt{h}\,\sigma(a)}, \qquad \sigma_h'(a) = \frac{\sigma'(a)}{(1 + \sqrt{h}\,\sigma(a))^2}
+  $$
+
   Generates a fine reference trajectory ($\Delta t_{\text{fine}} = 10^{-5}$, $T_{\text{total}} = 20.0$, $2{,}000{,}000$ steps, burn-in $2.0$, $N = 90{,}001$ post-burn-in samples) and sums increments ($\Delta W_{\text{coarse}} = \sum_{j=1}^{20} \Delta W_{\text{fine},j}$) so Tamed EM and Tamed Milstein share identical Brownian paths at $\Delta t_{\text{coarse}} = 2.0\times 10^{-4}$.
 * **Cell 5 (Moving-Block Bootstrap & Histogram Bin Sensitivity):** Evaluates single-path statistical uncertainty via $1{,}000$-replicate paired moving-block bootstrap (`block_size = 200` samples, $450.005$ effective blocks) and tests histogram bin sensitivity across `60, 80, 120, 160, 240, 320` bins.
 * **Cells 6–8 (10-Seed Independent Replication & Multi-Step Refinement):** Scales the matched Brownian comparison across **$10$ independent Brownian seeds** (`seed = 20261330` plus $9$ independent realizations) and **$4$ coarse step sizes** $\Delta t \in \{2.0\times 10^{-4}, 1.0\times 10^{-4}, 5.0\times 10^{-5}, 2.0\times 10^{-5}\}$ on a common $160$-bin support (Jeffreys pseudocount `0.5`).
@@ -155,13 +164,6 @@ To test SLR's Section IV (Outlook) on real living cell membranes, nsc_direct_neu
    - Raw 5D spinning-disk confocal stack (`6D_Arp66b_NSC2_time_20_sec_per_frame.tif`, `114 × 15 × 2 × 317 × 317`, `TZCYX`) separates **Channel `C0` (`PLCδ-PH-mCherry`, plasma membrane)** from **Channel `C1` (`Arp66b-GFP`, cortical actin)**.
    - Z-plane SNR auditing selects optimal focal plane **$Z = 7$** (`Z ∈ {6, 7, 8}`), while spatial contrast and transverse gradient heatmaps localize a drift-free Region of Interest (ROI) spanning the open **Intercellular Bridge (ICB)** across $T = 46$ high-SNR frames ($\Delta t = 20\text{ s}$, $900\text{ s}$ window).
 
-2. **Isolated Membrane Inspection & Bounded Sub-Pixel Tracking (`Cells 9–10C`):**
-   - Channel `C1` (`Arp66b-GFP`) is strictly excluded so actin fluorescence never contaminates membrane contours (`cell9_channel_comparison_z7.png`).
-   - Initial dynamic-programming (DP) contour tracking (`Cell 10`) is constrained within spatial continuity bounds around a mean reference contour (`Cell 10B`) to eliminate boundary jumps, then refined to **sub-pixel precision** via transverse parabolic interpolation (`Cell 10C`) to yield the local normal displacement field $H(s, t)$.
-
-3. **Orthogonal DCT-II Spatial Cosine Mode Decomposition (`Cell 11`):**
-   - Projecting $H(s, t)$ onto orthogonal Discrete Cosine Transform (DCT-II) basis modes extracts reduced-order modal coordinates $\mathbf{q}(t)$, proving strong equal-time cross-modal coupling (**$\vert\mathcal{C}_{ij}\vert = 0.8934 \gg 0.005$**) and persistent viscoelastic autocorrelation tails.
-
 **Exact Plots for Stage A (`shared_data/drosophila_nsc_preprocessing/`):**
 
 - **Raw Microscopy & Z-Stack Audits (`Cells 6–7`):**
@@ -192,6 +194,10 @@ To test SLR's Section IV (Outlook) on real living cell membranes, nsc_direct_neu
 <p align="center">
   <img src="https://raw.githubusercontent.com/naman-dixit00/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/main/shared_data/drosophila_nsc_preprocessing/cell8_temporal_roi_quality.png" width="65%" alt="Temporal ROI Quality"/>
 </p>
+
+2. **Isolated Membrane Inspection & Bounded Sub-Pixel Tracking (`Cells 9–10C`):**
+   - Channel `C1` (`Arp66b-GFP`) is strictly excluded so actin fluorescence never contaminates membrane contours (`cell9_channel_comparison_z7.png`).
+   - Initial dynamic-programming (DP) contour tracking (`Cell 10`) is constrained within spatial continuity bounds around a mean reference contour (`Cell 10B`) to eliminate boundary jumps, then refined to **sub-pixel precision** via transverse parabolic interpolation (`Cell 10C`) to yield the local normal displacement field $H(s, t)$.
 
 - **Isolated Membrane Channel Inspection (`Cell 9`):**
 
@@ -238,6 +244,9 @@ To test SLR's Section IV (Outlook) on real living cell membranes, nsc_direct_neu
   <img src="https://raw.githubusercontent.com/naman-dixit00/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/main/shared_data/drosophila_nsc_preprocessing/cell10C_H_st_sensitivity.png" width="48%" alt="H_st Sensitivity"/>
 </p>
 
+3. **Orthogonal DCT-II Spatial Cosine Mode Decomposition (`Cell 11`):**
+   - Projecting $H(s, t)$ onto orthogonal Discrete Cosine Transform (DCT-II) basis modes extracts reduced-order modal coordinates $\mathbf{q}(t)$, proving strong equal-time cross-modal coupling (**$\vert\mathcal{C}_{ij}\vert = 0.8934 \gg 0.005$**) and persistent viscoelastic autocorrelation tails.
+
 - **Spatial Cosine Mode Energy & Modal Audit (`Cell 11`):**
 
 <p align="center">
@@ -259,10 +268,6 @@ To test SLR's Section IV (Outlook) on real living cell membranes, nsc_direct_neu
 1. **Direct Neural GLE–Milstein (`Cell 12`):**
    - Models coupled nonlinear drift $\mathbf{f}_\theta(\mathbf{q})$ and state-dependent multiplicative diffusion $\boldsymbol{\Sigma}_\theta(\mathbf{q})$ on the top DCT-II modes (`[4, 1, 2]`, chronological `30 / 7 / 7` split, $\Delta t = 20\text{ s}$) *without* Prony auxiliary memory states, integrated via Milstein updates (retaining autograd diffusion Jacobians).
 
-2. **Uncoupled SLR–EM Baseline & Residual ACF Proof (`Cell 12B`):**
-   - Reproduces Khiangte et al.'s uncoupled polynomial Langevin regression baseline per mode (`a0 + a1*q + a3*q^3`, Euler–Maruyama integration).
-   - Innovation autocorrelation (`cell12B_residual_autocorrelation.png`) reveals significant unwhitened lag correlation, proving that instantaneous Markovian drift alone cannot capture cortical viscoelastic memory—motivating **Notebook 2 (`exp_2_notebook/`)**.
-
 **Exact Plots for Stage B (`01_milstein_and_direct_neural_gle/nsc_direct_neural_gle/`):**
 
 - **Direct Neural GLE–Milstein Training & Rollouts (`Cell 12`):**
@@ -279,6 +284,10 @@ To test SLR's Section IV (Outlook) on real living cell membranes, nsc_direct_neu
   <img src="https://raw.githubusercontent.com/naman-dixit00/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/main/01_milstein_and_direct_neural_gle/nsc_direct_neural_gle/cell12_diffusion_audit.png" width="65%" alt="Diffusion Audit"/>
 </p>
 
+2. **Uncoupled SLR–EM Baseline & Residual ACF Proof (`Cell 12B`):**
+   - Reproduces Khiangte et al.'s uncoupled polynomial Langevin regression baseline per mode (`a0 + a1*q + a3*q^3`, Euler–Maruyama integration).
+   - Innovation autocorrelation (`cell12B_residual_autocorrelation.png`) reveals significant unwhitened lag correlation, proving that instantaneous Markovian drift alone cannot capture cortical viscoelastic memory—motivating **Notebook 2 (`exp_2_notebook/`)**.
+
 - **SLR–EM Comparison & Residual Autocorrelation (`Cell 12B`):**
 
 <p align="center">
@@ -288,6 +297,8 @@ To test SLR's Section IV (Outlook) on real living cell membranes, nsc_direct_neu
 <p align="center">
   <img src="https://raw.githubusercontent.com/naman-dixit00/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/main/01_milstein_and_direct_neural_gle/nsc_direct_neural_gle/cell12B_residual_autocorrelation.png" width="65%" alt="Residual Autocorrelation"/>
 </p>
+
+---
 
 ## 5. How to Run Both Notebooks in Google Colab
 
