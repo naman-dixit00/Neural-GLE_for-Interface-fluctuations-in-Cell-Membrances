@@ -6,7 +6,7 @@
 
 ---
 
-## Project Overview
+## 🔬 Project Overview
 
 This repository develops a structured extension of **Stochastic Langevin Regression (SLR)** for stochastic interface dynamics, progressing from a numerical solver benchmark in turbulent droplets to experimentally observed, viscoelastic *Drosophila* neural stem-cell (NSC) membranes.
 
@@ -18,6 +18,9 @@ The work is organized into two phases:
 | **II — Structured memory & partial observability** | Coupled $L_1$-regularized Prony Neural GLE, colored OU forcing, Milstein integration and sequential Kalman inference | Models viscoelastic memory while inferring hidden states using only observed modal coordinates. |
 
 The reference SLR framework is Khiangte et al., *Interface Fluctuations in a Turbulent Binary Fluid using Data-Driven Methods*, arXiv:2603.02341v1 (2026). Its assumptions of weakly coupled modes ($|\mathcal{C}_{ij}|<0.005$), memoryless Markovian dynamics and Euler–Maruyama integration motivate the successive extensions below.
+
+> [!NOTE]
+> **Research progression.** Phase I evaluates numerical integration and identifies cross-modal coupling and residual temporal memory in live-cell data. Phase II builds on those findings with structured Prony memory and strict `q`-only hidden-state inference.
 
 ## Repository Structure
 
@@ -88,7 +91,7 @@ $$
 
 A fine reference path uses $\Delta t_{\rm fine}=10^{-5}$ over $T=20$, with burn-in $2$ and $90{,}001$ post-burn-in samples. Coarse Brownian increments are sums of the corresponding fine increments, so Tamed EM and Tamed Milstein are compared on matched paths. The multi-seed benchmark uses **10 independent Brownian realizations**, four coarse step sizes and a common 160-bin histogram support.
 
-### Numerical findings
+### 📊 Numerical findings
 
 Both raw explicit schemes blew up in all five paired paths at both tested step sizes. The tamed 10-seed benchmark then showed lower distributional KL divergence for Milstein at every coarse step:
 
@@ -110,6 +113,9 @@ Pathwise strong RMSE also decreased for Milstein at each step size:
 
 The empirical log–log RMSE slopes were 0.1739 for Tamed EM and 0.3070 for Tamed Milstein. Single-path moving-block bootstrap estimates at $\Delta t=2.0\times10^{-4}$ were KL = 0.365842 (EM) and 0.188230 (Milstein). The raw-solver audit, coefficient checks, bootstrap and refinement outputs are archived in `01_milstein_and_direct_neural_gle/droplet_sde_l70/`.
 
+> [!IMPORTANT]
+> **Numerical takeaway.** Across all 10 matched Brownian realizations, Tamed Milstein achieved lower KL divergence at each of the four coarse step sizes (10/10 wins per step). Its pathwise RMSE was also lower at every tested step size.
+
 ## 2. Live *Drosophila* NSC Microscopy & Direct Neural GLE Ablation
 
 The second notebook processes the spinning-disk confocal recording `6D_Arp66b_NSC2_time_20_sec_per_frame.tif` (shape `114 × 15 × 2 × 317 × 317`, `TZCYX`, `uint16`) from LaFoya & Prehoda (2026; Dryad DOI: [10.5061/dryad.tmpg4f5d1](https://doi.org/10.5061/dryad.tmpg4f5d1)). It separates **C0 (`PLCδ-PH-mCherry`)**, the plasma-membrane target, from **C1 (`Arp66b-GFP`)**, the cortical-actin channel, which is excluded from membrane ridge tracking.
@@ -123,6 +129,9 @@ $$
 $$
 
 approximately a **178×** violation of the weak-coupling assumption used in the reference SLR analysis.
+
+> [!IMPORTANT]
+> **Key microscopy result.** The measured cross-modal correlation, $|\mathcal{C}_{ij}|=0.8934$, is approximately 178 times the reference threshold of 0.005. This motivates modelling coupled modes rather than imposing an uncoupled approximation.
 
 ### Direct model and baseline
 
@@ -200,9 +209,12 @@ Because microscopy provides only the modal observations, **Cell 13 uses strict `
 
 For closed-loop evaluation, the filter uses observations only through $\mathbf{q}[38]$ to obtain the initial hidden-state posterior. It then generates **30 stochastic seven-step rollouts** (140 s) without accessing the held-out future observations $\mathbf{q}[39\ldots45]$.
 
+> [!NOTE]
+> **Inference constraint.** The Kalman filter and Prony states are inferred from the observed modal history; held-out future observations are not used to initialize or condition the seven-step test rollouts.
+
 Training uses AdamW with early stopping (`EPOCHS = 100`, `PATIENCE = 20`, learning rate `8e-4`, `L1_WEIGHT = 2e-3`). Early stopping occurred at epoch 67 and restored the best validation checkpoint at epoch 47 (`best_val = 0.092763`).
 
-## 5. Phase II Results
+## 5. 📈 Phase II Results
 
 ### Three-model benchmark on real *Drosophila* NSC membrane modes `[4, 1]`
 
@@ -214,6 +226,9 @@ Training uses AdamW with early stopping (`EPOCHS = 100`, `PATIENCE = 20`, learni
 
 The `q`-only Prony model achieves the lowest validation one-step error and the best held-out seven-step rollout error among these three models. The Prony-free Direct Neural GLE exhibits substantially larger rollout error, while the structured memory model improves multi-step stability relative to both baselines.
 
+> [!IMPORTANT]
+> **Held-out rollout result.** The `q`-only $L_1$-Prony model records a seven-step test RMSE of **0.660552**, compared with **0.699648** for SLR + EM and **1.946935** for the Prony-free Direct Neural GLE.
+
 ### Learned exploratory memory and colored-noise parameters
 
 At the best validation checkpoint (epoch 47), the two learned Prony components have:
@@ -224,7 +239,10 @@ At the best validation checkpoint (epoch 47), the two learned Prony components h
 | Memory time $\tau_k=1/\gamma_k$ | 98.65 s | 49.41 s |
 | Oscillation frequency $\omega_k$ ($\mathrm{s}^{-1}$) | 0.00609754 | 0.01212517 |
 
-The learned coupling matrices $\mathbf{C}_k$ and OU parameters $\boldsymbol{\Lambda}$ and $\mathbf{B}$ are saved with the Phase II outputs. **Interpretation caveat:** 30 training transitions are limited relative to the latent parameter space; the fitted Prony and OU parameters are exploratory diagnostics, not definitive biological constants. No stationary $D_{KL}$ is claimed.
+The learned coupling matrices $\mathbf{C}_k$ and OU parameters $\boldsymbol{\Lambda}$ and $\mathbf{B}$ are saved with the Phase II outputs.
+
+> [!WARNING]
+> **Interpretation caveat:** 30 training transitions are limited relative to the latent parameter space; the fitted Prony and OU parameters are exploratory diagnostics, not definitive biological constants. No stationary $D_{KL}$ is claimed.
 
 ## 6. Selected Phase II Diagnostics
 
@@ -243,7 +261,7 @@ Synthetic benchmark outputs are archived in `02_prony_neural_gle_viscoelastic/sy
 
 ---
 
-## 7. Running the Notebooks in Google Colab
+## 7. ⚙️ Running the Notebooks in Google Colab
 
 ### Phase I — Droplet solver benchmark
 
@@ -269,6 +287,9 @@ Synthetic benchmark outputs are archived in `02_prony_neural_gle_viscoelastic/sy
 ```
 
 3. Ensure the Phase I files required by the notebook are available in `neural_gle_nsc_results/`:
+
+> [!TIP]
+> **Phase II inputs.** Before running Cell 13, make sure the Phase I modal archive and the two Cell 12 prediction/rollout artifacts are present in `neural_gle_nsc_results/`, as shown below.
 
 ```python
 import os
