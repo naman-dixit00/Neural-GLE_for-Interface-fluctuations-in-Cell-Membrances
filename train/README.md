@@ -12,14 +12,15 @@ This directory contains the standalone, modular Python training scripts for all 
 
 ### Bridging SLR (Khiangte et al., 2026) to Living Viscoelastic Membranes
 
-In *Interface Fluctuations in a Turbulent Binary Fluid using Data-Driven Methods* (Khiangte et al., [arXiv:2603.02341v1](https://arxiv.org), 2026), **Stochastic Langevin Regression (SLR)** models reduced-order fluid interface fluctuations as uncoupled ($\vert\mathcal{C}_{ij}\vert < 0.005$), memoryless Markovian Langevin processes driven by delta-correlated white noise. In **Section IV (Outlook)**, Khiangte et al. identify **biological cell membranes** as a primary extension target—where actin–spectrin cortical viscoelasticity produces strong inter-mode mechanical coupling (**$\vert\mathcal{C}_{ij}\vert = 0.8934 \gg 0.005$**) and persistent non-Markovian memory.
+In *Interface Fluctuations in a Turbulent Binary Fluid using Data-Driven Methods* (Khiangte et al., [arXiv:2603.02341v1](https://arxiv.org), 2026), **Stochastic Langevin Regression (SLR)** models reduced-order fluid interface fluctuations as uncoupled ($\left|\mathcal{C}_{ij}\right| < 0.005$), memoryless Markovian Langevin processes driven by delta-correlated white noise. In **Section IV (Outlook)**, Khiangte et al. identify **biological cell membranes** as a primary extension target—where actin–spectrin cortical viscoelasticity produces **strong inter-mode mechanical coupling** ($\left|\mathcal{C}_{ij}\right| = 0.8934 \gg 0.005$) and persistent non-Markovian memory.
 
 Following Section II of our research proposal (*Neural Generalized Langevin Extension of SLR for Complex Fluid–Structure Interactions in Cell Membranes*), the `train/` module implements a controlled, three-stage model progression:
 
 1. **`neural_gle_train.py` (Phase I Direct Neural GLE + Diagonal Milstein):** Replaces SLR's uncoupled polynomial drift with a coupled neural drift $\mathbf{f}_\theta(\mathbf{q})$, explicit finite-lag neural history (`MEMORY_LAGS = 2`), and residual-calibrated state-dependent multiplicative diffusion (`Cell 12` formulation).
-2. **`slr_train.py` (Uncoupled Markovian Cubic SLR Baseline):** Fits independent mode-wise cubic restoring drifts and constant diagonal white diffusion on the exact same `30 / 7 / 7` chronological split (`Cell 12B` formulation).
-3. **`prony_neural_gle_train.py` (Phase II Winning $L_1$-Prony Neural GLE + Colored OU Noise + Milstein):** Implements the full proposal architecture (`Eqs. 1–9`) using $O(N)$ auxiliary Prony memory states $(\mathbf{z}_k^c, \mathbf{z}_k^s)$, Mercer-inspired colored Ornstein–Uhlenbeck noise $\boldsymbol{\eta}(t)$, componentwise diagonal Milstein integration, and **strict `q`-only sequential Kalman filtering** (`Cell 13` formulation).
 
+2. **`slr_train.py` (Uncoupled Markovian Cubic SLR Baseline):** Fits independent mode-wise cubic restoring drifts and constant diagonal white diffusion on the exact same `30 / 7 / 7` chronological split (`Cell 12B` formulation).
+
+3. **`prony_neural_gle_train.py` (Phase II Winning $L_1$-Prony Neural GLE + Colored OU Noise + Milstein):** Implements the full proposal architecture (`Eqs. 1–9`) using $O(N)$ auxiliary Prony memory states $(\mathbf{z}_k^c, \mathbf{z}_k^s)$, Mercer-inspired colored Ornstein–Uhlenbeck noise $\boldsymbol{\eta}(t)$, componentwise diagonal Milstein integration, and **strict `q`-only sequential Kalman filtering** (`Cell 13` formulation).
 ---
 
 ## 2. Exact Directory Structure
