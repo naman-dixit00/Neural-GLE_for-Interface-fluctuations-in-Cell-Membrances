@@ -1,4 +1,4 @@
-<!-- Cache Buster Timestamp: 1797565610.1520524 -->
+<!-- Cache Buster Timestamp: 1797565912.158792 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -58,30 +58,33 @@
 
 
 
+
+
+
 <style id="custom-theme-styles">
-  /* Universal text and background reset to ensure black text on white backgrounds */
+  /* Base resets to eliminate any traces of green and use strictly White/Black/Blue */
   body, html, .hero, .section, .footer, .box, .card, .content {
     background-color: #ffffff !important;
     color: #1a1a1a !important;
   }
 
-  /* Force text inside any sections/cards/boxes to be dark/black */
+  /* Ensure all textual elements are dark black for contrast */
   p, span, li, td, th, div, em, strong, .title, .subtitle, label, dd, dt {
     color: #1a1a1a !important;
   }
 
-  /* Disable old traditional Bulma navigation and success/warning green elements */
+  /* Disable old Bulma navigation completely */
   .navbar, .nav, #navbarMenu, .nav-toggle, .nav-menu, .green-bar, .hero.is-primary {
     display: none !important;
   }
 
-  /* Floating Navigation Menu Bar with Frosted Glass Effect */
+  /* Floating Navigation with Glass Effect, No Emojis, No blue border */
   .floating-nav {
     position: fixed !important;
     top: 25px !important;
     left: 50% !important;
     transform: translateX(-50%) !important;
-    background: rgba(255, 255, 255, 0.45) !important;
+    background: rgba(255, 255, 255, 0.5) !important;
     backdrop-filter: blur(15px) saturate(180%) !important;
     -webkit-backdrop-filter: blur(15px) saturate(180%) !important;
     padding: 12px 35px !important;
@@ -91,7 +94,7 @@
     display: flex !important;
     gap: 25px !important;
     align-items: center !important;
-    border: none !important;
+    border: none !important; /* No borders */
   }
 
   .floating-nav a {
@@ -107,25 +110,24 @@
     text-shadow: 0 0 10px rgba(0, 68, 255, 0.3) !important;
   }
 
-  /* Headings & Links (Strictly Royal Blue) */
+  /* Royal Blue headings & Links */
   h1, h2, .title, .content a, .section a {
     color: #0044ff !important;
   }
   
-  /* Ensure hover effect for links */
   .content a:hover, .section a:hover {
     color: #0022aa !important;
   }
 
-  /* Tables customization - strictly Baby Blue background and border instead of green */
+  /* Tables Customization - Baby Blue style, absolutely no green */
   table, .table {
     background-color: #ffffff !important;
-    border: 1px solid #b0c4de !important; /* Baby Blue border */
+    border: 1px solid #b0c4de !important; 
     color: #1a1a1a !important;
   }
 
   th {
-    background-color: #e6f0fa !important; /* Soft Baby Blue header background */
+    background-color: #e6f0fa !important; 
     color: #1a1a1a !important;
     border: 1px solid #b0c4de !important;
   }
@@ -136,12 +138,11 @@
     color: #1a1a1a !important;
   }
 
-  /* Highlighted or striped rows in baby blue */
   tr:nth-child(even) td {
     background-color: #f4f8fc !important;
   }
 
-  /* Fix badges and buttons to be strictly dark/blue/white themed */
+  /* Badges and button tags strictly dark/white */
   .tag, .is-success, .is-warning, .button.is-link, .button.is-primary, .external-link, .button {
     background-color: #1a1a1a !important;
     color: #ffffff !important;
@@ -156,7 +157,7 @@
     color: #ffffff !important;
   }
 
-  /* Force Columns with plots/figures/images to render Horizontally */
+  /* Force Columns with plots/figures to render Horizontally side-by-side */
   .columns.is-vcentered, .columns, .image-gallery, .grid-container, .figures-container {
     display: flex !important;
     flex-direction: row !important;
@@ -166,20 +167,10 @@
     gap: 20px !important;
   }
 
-  /* Adapt column items inside a row */
   .column, .figure-item {
     flex: 1 !important;
     width: auto !important;
     max-width: 50% !important;
-  }
-
-  /* Remove any hidden/residual green elements or text across the entire page */
-  .has-text-success, [style*="color: green"], [style*="color:green"] {
-    color: #0044ff !important;
-  }
-  
-  .has-background-success, [style*="background-color: green"], [style*="background-color:green"] {
-    background-color: #0044ff !important;
   }
 </style>
 
