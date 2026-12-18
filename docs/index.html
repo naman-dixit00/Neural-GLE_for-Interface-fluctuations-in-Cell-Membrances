@@ -1,4 +1,4 @@
-<!-- Cache Buster Timestamp: 1797566051.3810055 -->
+<!-- Cache Buster Timestamp: 1797566225.5319238 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -64,24 +64,38 @@
 
 
 
+
+
+
 <style id="custom-theme-styles">
-  /* Zero-tolerance for green and strict color rules */
+  /* Erase all traces of green globally */
   body, html, .hero, .section, .footer, .box, .card, .content {
     background-color: #ffffff !important;
     color: #1a1a1a !important;
   }
 
-  /* Override all text content to dark black */
-  p, span, li, td, th, div, em, strong, .title, .subtitle, label {
-    color: #1a1a1a !important;
+  /* Ensure no elements use dark green backgrounds or texts */
+  *[style*="green"], .has-text-success, .has-background-success, .has-background-success-light, .is-success, .green-text, .green-bar {
+    background-color: #0044ff !important; 
+    color: #ffffff !important;
+    border-color: #0044ff !important;
   }
 
-  /* Hide old default navigation bars */
-  .navbar, .nav, #navbarMenu, .nav-toggle, .nav-menu, .green-bar, .hero.is-primary {
+  /* Override text color inside all core tags to strict dark black/royal blue */
+  p, span, li, td, th, div, em, strong, label, dd, dt {
+    color: #1a1a1a !important;
+  }
+  
+  h1, h2, .title, .content a, .section a {
+    color: #0044ff !important;
+  }
+
+  /* Completely hide Bulma navigation menu/bars */
+  .navbar, .nav, #navbarMenu, .nav-toggle, .nav-menu {
     display: none !important;
   }
 
-  /* Elegant Floating Navigation Bar (No border, No emojis, No green) */
+  /* Transparent glass floating nav with no emojis, blue border or green accents */
   .floating-nav {
     position: fixed !important;
     top: 25px !important;
@@ -110,19 +124,9 @@
 
   .floating-nav a:hover {
     color: #0044ff !important;
-    text-shadow: 0 0 10px rgba(0, 68, 255, 0.3) !important;
   }
 
-  /* Headings & Links in Royal Blue */
-  h1, h2, .title, .content a, .section a {
-    color: #0044ff !important;
-  }
-  
-  .content a:hover, .section a:hover {
-    color: #0022aa !important;
-  }
-
-  /* Soft Baby Blue Theme for Tables (No Green) */
+  /* Soft Baby Blue Theme for Tables (Absolutely zero green) */
   table, .table {
     background-color: #ffffff !important;
     border: 1px solid #b0c4de !important;
@@ -145,42 +149,28 @@
     background-color: #f4f8fc !important;
   }
 
-  /* Buttons & Tags in Deep Navy/Black and White */
-  .tag, .is-success, .is-warning, .button.is-link, .button.is-primary, .external-link, .button {
-    background-color: #1a1a1a !important;
-    color: #ffffff !important;
-    border: 1.5px solid #1a1a1a !important;
-    font-weight: bold !important;
-    border-radius: 8px !important;
-  }
-
-  .tag:hover, .button.is-link:hover, .button.is-primary:hover, .external-link:hover, .button:hover {
-    background-color: #0044ff !important;
-    border-color: #0044ff !important;
-    color: #ffffff !important;
-  }
-
-  /* Force Columns/Figures/Plots to render Horizontally with side-by-side alignment */
-  .columns, .columns.is-vcentered, .image-gallery, .grid-container, .figures-container, .columns.is-centered {
+  /* Force ALL image containers/figures/plots to render horizontally to minimize vertical scrolling */
+  .columns, .columns.is-vcentered, .image-gallery, .grid-container, .figures-container, .columns.is-centered, .hero-body .container .columns {
     display: flex !important;
     flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    justify-content: space-around !important;
+    flex-wrap: nowrap !important; /* No stacking, strictly horizontal */
+    justify-content: space-between !important;
     align-items: stretch !important;
     gap: 15px !important;
     width: 100% !important;
+    overflow-x: auto !important; /* Enable smooth horizontal scrollbar if needed */
   }
 
-  .column, .figure-item, .card-image, .publication-video {
+  .column, .figure-item, .card-image, .publication-video, .column.is-6, .column.is-4 {
     flex: 1 !important;
     width: auto !important;
     max-width: 48% !important;
   }
 
-  /* Force all inline green properties to inherit the blue theme */
-  *[style*="green"], .has-text-success, .has-background-success-light {
-    color: #0044ff !important;
-    background-color: #e6f0fa !important;
+  img, video {
+    max-width: 100% !important;
+    height: auto !important;
+    display: block !important;
   }
 </style>
 
