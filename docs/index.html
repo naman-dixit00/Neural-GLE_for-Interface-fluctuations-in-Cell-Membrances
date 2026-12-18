@@ -51,24 +51,33 @@
 
 
 
+
+
+
 <style id="custom-theme-styles">
+  /* Universal text and background reset to ensure black text on white backgrounds */
   body, html, .hero, .section, .footer, .box, .card, .content {
     background-color: #ffffff !important;
     color: #1a1a1a !important;
   }
-  
-  /* पुराने सभी पारंपरिक नैविगेशन या ग्रीन एलिमेंट्स को पूरी तरह छुपाएं */
+
+  /* Force text inside any sections/cards/boxes to be dark/black */
+  p, span, li, td, th, div, em, strong, .title, .subtitle, label, dd, dt {
+    color: #1a1a1a !important;
+  }
+
+  /* Disable old traditional Bulma navigation and success/warning green elements */
   .navbar, .nav, #navbarMenu, .nav-toggle, .nav-menu, .green-bar, .hero.is-primary {
     display: none !important;
   }
 
-  /* फ्लोटिंग ग्लास नेविगेशन बार */
+  /* Floating Navigation Menu Bar with Frosted Glass Effect */
   .floating-nav {
     position: fixed !important;
     top: 25px !important;
     left: 50% !important;
     transform: translateX(-50%) !important;
-    background: rgba(255, 255, 255, 0.25) !important;
+    background: rgba(255, 255, 255, 0.45) !important;
     backdrop-filter: blur(15px) saturate(180%) !important;
     -webkit-backdrop-filter: blur(15px) saturate(180%) !important;
     padding: 12px 35px !important;
@@ -94,17 +103,52 @@
     text-shadow: 0 0 10px rgba(0, 68, 255, 0.3) !important;
   }
 
-  /* टाइटल्स - केवल ब्लू और ब्लैक */
-  h1, h2, .title {
+  /* Headings & Links (Strictly Royal Blue) */
+  h1, h2, .title, .content a, .section a {
     color: #0044ff !important;
   }
-  h3, h4, .subtitle {
+  
+  /* Ensure hover effect for links */
+  .content a:hover, .section a:hover {
+    color: #0022aa !important;
+  }
+
+  /* Tables customization - strictly Baby Blue background and border instead of green */
+  table, .table {
+    background-color: #ffffff !important;
+    border: 1px solid #b0c4de !important; /* Baby Blue border */
     color: #1a1a1a !important;
   }
-  
-  /* पीला/हरा सब जगह से हटा दिया */
-  .tag, .is-success, .is-warning {
+
+  th {
+    background-color: #e6f0fa !important; /* Soft Baby Blue header background */
+    color: #1a1a1a !important;
+    border: 1px solid #b0c4de !important;
+  }
+
+  td {
+    border: 1px solid #e6f0fa !important;
+    background-color: #ffffff !important;
+    color: #1a1a1a !important;
+  }
+
+  /* Highlighted or striped rows in baby blue */
+  tr:nth-child(even) td {
+    background-color: #f4f8fc !important;
+  }
+
+  /* Fix badges and buttons to be strictly dark/blue/white themed */
+  .tag, .is-success, .is-warning, .button.is-link, .button.is-primary, .external-link, .button {
+    background-color: #1a1a1a !important;
+    color: #ffffff !important;
+    border: 1.5px solid #1a1a1a !important;
+    font-weight: bold !important;
+    border-radius: 8px !important;
+  }
+
+  .tag:hover, .button.is-link:hover, .button.is-primary:hover, .external-link:hover, .button:hover {
     background-color: #0044ff !important;
+    border-color: #0044ff !important;
     color: #ffffff !important;
   }
 </style>
