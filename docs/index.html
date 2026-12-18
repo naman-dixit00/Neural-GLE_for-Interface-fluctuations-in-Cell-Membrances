@@ -70,104 +70,46 @@
 
 
 
+
+
+
 <style id="custom-theme-styles">
-  /* Erase all traces of green globally */
+  /* Absolutely zero green across the entire document */
   body, html, .hero, .section, .footer, .box, .card, .content {
     background-color: #ffffff !important;
     color: #1a1a1a !important;
   }
 
-  /* Ensure no elements use dark green backgrounds or texts */
-  *[style*="green"], .has-text-success, .has-background-success, .has-background-success-light, .is-success, .green-text, .green-bar {
-    background-color: #0044ff !important; 
-    color: #ffffff !important;
+  /* Target any color styled green and force to royal blue or black */
+  *[style*="green"], .has-text-success, .has-background-success, .has-background-success-light, .is-success, .green-text, .green-bar, .has-text-success-dark, .has-background-success-dark {
+    color: #0044ff !important;
+    background-color: #ffffff !important;
     border-color: #0044ff !important;
   }
 
-  /* Override text color inside all core tags to strict dark black/royal blue */
-  p, span, li, td, th, div, em, strong, label, dd, dt {
+  p, span, li, td, th, div, em, strong, label, dd, dt, h3, h4, .subtitle {
     color: #1a1a1a !important;
   }
-  
+
   h1, h2, .title, .content a, .section a {
     color: #0044ff !important;
   }
 
-  /* Completely hide Bulma navigation menu/bars */
-  .navbar, .nav, #navbarMenu, .nav-toggle, .nav-menu {
-    display: none !important;
-  }
-
-  /* Transparent glass floating nav with no emojis, blue border or green accents */
-  .floating-nav {
-    position: fixed !important;
-    top: 25px !important;
-    left: 50% !important;
-    transform: translateX(-50%) !important;
-    background: rgba(255, 255, 255, 0.75) !important;
-    backdrop-filter: blur(15px) saturate(180%) !important;
-    -webkit-backdrop-filter: blur(15px) saturate(180%) !important;
-    padding: 12px 35px !important;
-    border-radius: 50px !important;
-    box-shadow: 0 10px 30px rgba(0, 68, 255, 0.12) !important;
-    z-index: 99999 !important;
-    display: flex !important;
-    gap: 25px !important;
-    align-items: center !important;
-    border: none !important;
-  }
-
-  .floating-nav a {
-    color: #1a1a1a !important;
-    font-weight: 700 !important;
-    text-decoration: none !important;
-    font-size: 14px !important;
-    transition: all 0.3s ease !important;
-  }
-
-  .floating-nav a:hover {
-    color: #0044ff !important;
-  }
-
-  /* Soft Baby Blue Theme for Tables (Absolutely zero green) */
-  table, .table {
-    background-color: #ffffff !important;
-    border: 1px solid #b0c4de !important;
-    color: #1a1a1a !important;
-  }
-
-  th {
-    background-color: #e6f0fa !important;
-    color: #1a1a1a !important;
-    border: 1px solid #b0c4de !important;
-  }
-
-  td {
-    border: 1px solid #e6f0fa !important;
-    background-color: #ffffff !important;
-    color: #1a1a1a !important;
-  }
-
-  tr:nth-child(even) td {
-    background-color: #f4f8fc !important;
-  }
-
-  /* Force ALL image containers/figures/plots to render horizontally to minimize vertical scrolling */
-  .columns, .columns.is-vcentered, .image-gallery, .grid-container, .figures-container, .columns.is-centered, .hero-body .container .columns {
+  /* Force horizontal image/plots alignment across all screen sizes */
+  .columns, .columns.is-vcentered, .columns.is-centered, .grid-container, .figures-container, .tile.is-ancestor {
     display: flex !important;
     flex-direction: row !important;
-    flex-wrap: nowrap !important; /* No stacking, strictly horizontal */
-    justify-content: space-between !important;
-    align-items: stretch !important;
-    gap: 15px !important;
+    flex-wrap: nowrap !important; /* Forces side-by-side */
+    justify-content: space-evenly !important;
+    align-items: center !important;
     width: 100% !important;
-    overflow-x: auto !important; /* Enable smooth horizontal scrollbar if needed */
+    gap: 15px !important;
   }
 
-  .column, .figure-item, .card-image, .publication-video, .column.is-6, .column.is-4 {
+  .column, .tile.is-child, .card, .figure-item {
     flex: 1 !important;
-    width: auto !important;
     max-width: 48% !important;
+    width: auto !important;
   }
 
   img, video {
