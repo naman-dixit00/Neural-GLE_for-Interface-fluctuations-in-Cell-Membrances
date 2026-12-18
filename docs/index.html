@@ -1,4 +1,4 @@
-<!-- Cache Buster Timestamp: 1797565912.158792 -->
+<!-- Cache Buster Timestamp: 1797566051.3810055 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -61,30 +61,33 @@
 
 
 
+
+
+
 <style id="custom-theme-styles">
-  /* Base resets to eliminate any traces of green and use strictly White/Black/Blue */
+  /* Zero-tolerance for green and strict color rules */
   body, html, .hero, .section, .footer, .box, .card, .content {
     background-color: #ffffff !important;
     color: #1a1a1a !important;
   }
 
-  /* Ensure all textual elements are dark black for contrast */
-  p, span, li, td, th, div, em, strong, .title, .subtitle, label, dd, dt {
+  /* Override all text content to dark black */
+  p, span, li, td, th, div, em, strong, .title, .subtitle, label {
     color: #1a1a1a !important;
   }
 
-  /* Disable old Bulma navigation completely */
+  /* Hide old default navigation bars */
   .navbar, .nav, #navbarMenu, .nav-toggle, .nav-menu, .green-bar, .hero.is-primary {
     display: none !important;
   }
 
-  /* Floating Navigation with Glass Effect, No Emojis, No blue border */
+  /* Elegant Floating Navigation Bar (No border, No emojis, No green) */
   .floating-nav {
     position: fixed !important;
     top: 25px !important;
     left: 50% !important;
     transform: translateX(-50%) !important;
-    background: rgba(255, 255, 255, 0.5) !important;
+    background: rgba(255, 255, 255, 0.75) !important;
     backdrop-filter: blur(15px) saturate(180%) !important;
     -webkit-backdrop-filter: blur(15px) saturate(180%) !important;
     padding: 12px 35px !important;
@@ -94,7 +97,7 @@
     display: flex !important;
     gap: 25px !important;
     align-items: center !important;
-    border: none !important; /* No borders */
+    border: none !important;
   }
 
   .floating-nav a {
@@ -110,7 +113,7 @@
     text-shadow: 0 0 10px rgba(0, 68, 255, 0.3) !important;
   }
 
-  /* Royal Blue headings & Links */
+  /* Headings & Links in Royal Blue */
   h1, h2, .title, .content a, .section a {
     color: #0044ff !important;
   }
@@ -119,15 +122,15 @@
     color: #0022aa !important;
   }
 
-  /* Tables Customization - Baby Blue style, absolutely no green */
+  /* Soft Baby Blue Theme for Tables (No Green) */
   table, .table {
     background-color: #ffffff !important;
-    border: 1px solid #b0c4de !important; 
+    border: 1px solid #b0c4de !important;
     color: #1a1a1a !important;
   }
 
   th {
-    background-color: #e6f0fa !important; 
+    background-color: #e6f0fa !important;
     color: #1a1a1a !important;
     border: 1px solid #b0c4de !important;
   }
@@ -142,7 +145,7 @@
     background-color: #f4f8fc !important;
   }
 
-  /* Badges and button tags strictly dark/white */
+  /* Buttons & Tags in Deep Navy/Black and White */
   .tag, .is-success, .is-warning, .button.is-link, .button.is-primary, .external-link, .button {
     background-color: #1a1a1a !important;
     color: #ffffff !important;
@@ -157,20 +160,27 @@
     color: #ffffff !important;
   }
 
-  /* Force Columns with plots/figures to render Horizontally side-by-side */
-  .columns.is-vcentered, .columns, .image-gallery, .grid-container, .figures-container {
+  /* Force Columns/Figures/Plots to render Horizontally with side-by-side alignment */
+  .columns, .columns.is-vcentered, .image-gallery, .grid-container, .figures-container, .columns.is-centered {
     display: flex !important;
     flex-direction: row !important;
     flex-wrap: nowrap !important;
     justify-content: space-around !important;
-    align-items: center !important;
-    gap: 20px !important;
+    align-items: stretch !important;
+    gap: 15px !important;
+    width: 100% !important;
   }
 
-  .column, .figure-item {
+  .column, .figure-item, .card-image, .publication-video {
     flex: 1 !important;
     width: auto !important;
-    max-width: 50% !important;
+    max-width: 48% !important;
+  }
+
+  /* Force all inline green properties to inherit the blue theme */
+  *[style*="green"], .has-text-success, .has-background-success-light {
+    color: #0044ff !important;
+    background-color: #e6f0fa !important;
   }
 </style>
 
