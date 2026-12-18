@@ -7,7 +7,7 @@
   <meta name="description" content="Neural Generalized Langevin Equation research proposal, numerical benchmarks, microscopy preprocessing, and non-Markovian membrane-interface modeling by Naman Dixit.">
   <meta name="keywords" content="Neural GLE, Generalized Langevin Equation, Stochastic Langevin Regression, Prony memory, Milstein, Drosophila, non-Markovian stochastic dynamics">
   <meta name="author" content="Naman Dixit">
-  <meta name="theme-color" content="#142a3b">
+  <meta name="theme-color" content="#ffd84d">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Neural Generalized Langevin Equation (Neural GLE)">
   <meta property="og:description" content="A structured extension of Stochastic Langevin Regression for non-Markovian stochastic dynamics.">
@@ -76,61 +76,17 @@
 
 
 
-<style id="custom-theme-styles">
-  /* Absolutely zero green across the entire document */
-  body, html, .hero, .section, .footer, .box, .card, .content {
-    background-color: #ffffff !important;
-    color: #1a1a1a !important;
-  }
 
-  /* Target any color styled green and force to royal blue or black */
-  *[style*="green"], .has-text-success, .has-background-success, .has-background-success-light, .is-success, .green-text, .green-bar, .has-text-success-dark, .has-background-success-dark {
-    color: #0044ff !important;
-    background-color: #ffffff !important;
-    border-color: #0044ff !important;
-  }
-
-  p, span, li, td, th, div, em, strong, label, dd, dt, h3, h4, .subtitle {
-    color: #1a1a1a !important;
-  }
-
-  h1, h2, .title, .content a, .section a {
-    color: #0044ff !important;
-  }
-
-  /* Force horizontal image/plots alignment across all screen sizes */
-  .columns, .columns.is-vcentered, .columns.is-centered, .grid-container, .figures-container, .tile.is-ancestor {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important; /* Forces side-by-side */
-    justify-content: space-evenly !important;
-    align-items: center !important;
-    width: 100% !important;
-    gap: 15px !important;
-  }
-
-  .column, .tile.is-child, .card, .figure-item {
-    flex: 1 !important;
-    max-width: 48% !important;
-    width: auto !important;
-  }
-
-  img, video {
-    max-width: 100% !important;
-    height: auto !important;
-    display: block !important;
-  }
-</style>
 
 </head>
 <body>
 
 <div class="floating-nav">
-  <a href="#">Home</a>
-  <a href="#abstract">Abstract</a>
-  <a href="#methodology">Method</a>
-  <a href="#results">Results</a>
-  <a href="#contact">Contact</a>
+  <a href="#top">Home</a>
+  <a href="#section-1-project-overview">Abstract</a>
+  <a href="#section-4-initial-implementation-plan-and-implemented-research-progression">Method</a>
+  <a href="#section-12-combined-results-at-a-glance">Results</a>
+  <a href="#section-16-authorship-intellectual-property-and-usage">Contact</a>
 </div>
 
   <div class="reading-progress" id="reading-progress"></div>
@@ -2432,5 +2388,135 @@ python test/prony_neural_gle_test.py
       <p class="footer-template-credit">Website layout adapted from the Nerfies academic project-page template. See <a href="./TEMPLATE_ATTRIBUTION.md">template attribution and license notes</a>.</p>
     </div>
   </footer>
+
+
+
+
+
+
+
+
+
+
+<script id="neural-gle-particle-script">
+(() => {
+    function startParticles() {
+        if (document.getElementById("neural-gle-particles")) return;
+
+        const canvas = document.createElement("canvas");
+        canvas.id = "neural-gle-particles";
+        Object.assign(canvas.style, {
+            position: "fixed",
+            inset: "0",
+            width: "100%",
+            height: "100%",
+            pointerEvents: "none",
+            zIndex: "0",
+            opacity: "1"
+        });
+
+        document.body.appendChild(canvas);
+
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        let width = 0;
+        let height = 0;
+        let particles = [];
+
+        function resize() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const count = Math.min(
+                95,
+                Math.max(45, Math.floor(width * height / 15000))
+            );
+
+            particles = Array.from({ length: count }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: 0.7 + Math.random() * 1.5,
+                vx: (Math.random() - 0.5) * 0.28,
+                vy: (Math.random() - 0.5) * 0.28,
+                alpha: 0.20 + Math.random() * 0.38
+            }));
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+
+            for (const p of particles) {
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if (p.x < -5) p.x = width + 5;
+                if (p.x > width + 5) p.x = -5;
+                if (p.y < -5) p.y = height + 5;
+                if (p.y > height + 5) p.y = -5;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(75, 165, 215, ${p.alpha})`;
+                ctx.fill();
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        resize();
+        window.addEventListener("resize", resize);
+        animate();
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", startParticles, { once: true });
+    } else {
+        startParticles();
+    }
+})();
+</script>
+
+
+<script id="deepwiki-floating-widget">
+(() => {
+    function addDeepWikiButton() {
+        if (document.querySelector(".deepwiki-float")) return;
+
+        const link = document.createElement("a");
+        link.className = "deepwiki-float";
+        link.href = "https://deepwiki.com/naman-dixit00/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances";
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.setAttribute("aria-label", "Explore this repository with DeepWiki");
+
+        link.innerHTML = `
+            <span class="deepwiki-float-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke-width="1.8" stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                    <path d="m16 16 4.2 4.2"></path>
+                    <path d="M10.8 7.5v6.6M7.5 10.8h6.6"></path>
+                </svg>
+            </span>
+            <span class="deepwiki-float-label">Explore with DeepWiki</span>
+        `;
+
+        document.body.appendChild(link);
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", addDeepWikiButton, {once:true});
+    } else {
+        addDeepWikiButton();
+    }
+})();
+</script>
+
 </body>
 </html>

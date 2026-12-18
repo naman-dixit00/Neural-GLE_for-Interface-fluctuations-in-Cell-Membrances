@@ -1,4 +1,41 @@
 document.addEventListener('DOMContentLoaded', () => {
+  // Build a labelled grid for the notebook archive without changing its text or figure order.
+  const archiveHeading = document.getElementById('subsection-additional-microscopy-and-notebook-cell-outputs');
+  const archiveEnd = document.getElementById('subsection-main-plot-index');
+  if (archiveHeading && archiveEnd) {
+    const article = archiveHeading.closest('.markdown-content');
+    const archiveGrid = document.createElement('div');
+    archiveGrid.className = 'archive-gallery';
+    let cursor = archiveHeading.nextElementSibling;
+    let gridInserted = false;
+
+    while (cursor && cursor !== archiveEnd) {
+      const next = cursor.nextElementSibling;
+      const isCellLabel = cursor.matches('p') && /^Archive cell\s+\d+$/i.test(cursor.textContent.trim());
+      if (isCellLabel) {
+        const figureRow = cursor.nextElementSibling;
+        if (figureRow && figureRow.matches('p.figure-row')) {
+          if (!gridInserted) {
+            article.insertBefore(archiveGrid, cursor);
+            gridInserted = true;
+          }
+          const card = document.createElement('div');
+          const imageCount = figureRow.querySelectorAll('img').length;
+          card.className = `archive-figure-card${imageCount >= 3 ? ' archive-figure-card--wide' : ''}`;
+          cursor.classList.add('archive-figure-caption');
+          card.appendChild(cursor);
+          card.appendChild(figureRow);
+          archiveGrid.appendChild(card);
+          cursor = archiveGrid.nextElementSibling;
+          continue;
+        }
+      }
+      cursor = next;
+    }
+    if (!gridInserted) archiveGrid.remove();
+  }
+
+  // The mobile menu remains usable if the site later adds a Bulma navbar.
   const burger = document.querySelector('.navbar-burger');
   const menu = document.getElementById('research-navbar-menu');
   if (burger && menu) {
@@ -64,6 +101,31 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     pre.appendChild(button);
   });
+
+  // Keep the current navigation item in sync with the section in view.
+  const navLinks = Array.from(document.querySelectorAll('.floating-nav a[href^="#"]'));
+  const navTargets = navLinks
+    .map(link => ({ link, target: document.getElementById(decodeURIComponent(link.hash.slice(1))) }))
+    .filter(item => item.target);
+  const setCurrent = target => {
+    navTargets.forEach(({ link, target: itemTarget }) => {
+      const active = itemTarget === target;
+      link.classList.toggle('is-current', active);
+      if (active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  if (navTargets.length) {
+    setCurrent(navTargets[0].target);
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        const visible = entries.filter(entry => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]) setCurrent(visible[0].target);
+      }, { rootMargin: '-18% 0px -68% 0px', threshold: [0, .15, .35, .6] });
+      navTargets.forEach(({ target }) => observer.observe(target));
+    }
+  }
 
   const progress = document.getElementById('reading-progress');
   const updateProgress = () => {
