@@ -137,3 +137,195 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', updateProgress, { passive: true });
   updateProgress();
 });
+
+
+/* === UNIFIED NEURAL GLE FLUID SCROLL POP: START === */
+(function () {
+    "use strict";
+
+    if (window.__neuralGleUnifiedPop) return;
+    window.__neuralGleUnifiedPop = true;
+
+    const SELECTOR = [
+        ".MathJax_Display",
+        ".MathJax",
+        "mjx-container",
+        ".katex-display",
+        ".katex",
+        ".equation-block",
+        ".equation",
+        ".table-container",
+        ".table-wrapper",
+        ".table-responsive",
+        ".dataframe",
+        "table",
+        ".js-plotly-plot",
+        ".plotly-graph-div",
+        ".plot-container",
+        "figure",
+        ".publication-figure",
+        ".research-box",
+        ".research-footer",
+        ".hero-stat",
+        "pre",
+        "img",
+        "picture",
+        "video",
+        "iframe",
+        "canvas"
+    ].join(",");
+
+    let observer = null;
+    let mutationObserver = null;
+    let scrollQueued = false;
+
+    function hasAnimatedAncestor(el) {
+        let parent = el.parentElement;
+
+        while (parent && parent !== document.body) {
+            if (parent.classList.contains("ng-pop-item")) {
+                return true;
+            }
+            parent = parent.parentElement;
+        }
+        return false;
+    }
+
+    function register(el) {
+        if (!(el instanceof Element)) return;
+        if (el.classList.contains("ng-pop-item")) return;
+        if (hasAnimatedAncestor(el)) return;
+
+        el.classList.add("ng-pop-item");
+
+        if (observer) {
+            observer.observe(el);
+        } else {
+            reveal(el);
+        }
+    }
+
+    function reveal(el) {
+        if (!el || !el.isConnected) return;
+
+        el.classList.add("ng-pop-visible");
+
+        if (observer) {
+            observer.unobserve(el);
+        }
+    }
+
+    function checkVisible() {
+        document.querySelectorAll(
+            ".ng-pop-item:not(.ng-pop-visible)"
+        ).forEach(function (el) {
+            const rect = el.getBoundingClientRect();
+
+            if (
+                rect.bottom > 0 &&
+                rect.top < window.innerHeight
+            ) {
+                reveal(el);
+            }
+        });
+    }
+
+    function scheduleCheck() {
+        if (scrollQueued) return;
+        scrollQueued = true;
+
+        requestAnimationFrame(function () {
+            checkVisible();
+            scrollQueued = false;
+        });
+    }
+
+    function scan(root) {
+        if (!root) return;
+
+        if (root instanceof Element && root.matches(SELECTOR)) {
+            register(root);
+        }
+
+        if (root.querySelectorAll) {
+            root.querySelectorAll(SELECTOR).forEach(register);
+        }
+    }
+
+    function init() {
+        if (!document.body) return;
+
+        if ("IntersectionObserver" in window) {
+            observer = new IntersectionObserver(
+                function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            reveal(entry.target);
+                        }
+                    });
+                },
+                {
+                    root: null,
+                    threshold: 0,
+                    rootMargin: "0px 0px -4% 0px"
+                }
+            );
+        }
+
+        // Initial page scan.
+        scan(document.body);
+
+        // Catch delayed MathJax and chart rendering.
+        [500, 1200, 2500, 4500].forEach(function (delay) {
+            setTimeout(function () {
+                scan(document.body);
+                checkVisible();
+            }, delay);
+        });
+
+        // Catch content added anywhere on the page.
+        if ("MutationObserver" in window) {
+            mutationObserver = new MutationObserver(function (records) {
+                records.forEach(function (record) {
+                    record.addedNodes.forEach(function (node) {
+                        if (node instanceof Element) {
+                            scan(node);
+                        }
+                    });
+                });
+            });
+
+            mutationObserver.observe(document.body, {
+                childList: true,
+                subtree: true
+            });
+        }
+
+        // Fallback for normal and nested scrolling.
+        window.addEventListener("scroll", scheduleCheck, {
+            passive: true
+        });
+
+        document.addEventListener("scroll", scheduleCheck, {
+            passive: true,
+            capture: true
+        });
+
+        window.addEventListener("resize", scheduleCheck, {
+            passive: true
+        });
+
+        checkVisible();
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init, {
+            once: true
+        });
+    } else {
+        init();
+    }
+})();
+/* === UNIFIED NEURAL GLE FLUID SCROLL POP: END === */
+
+

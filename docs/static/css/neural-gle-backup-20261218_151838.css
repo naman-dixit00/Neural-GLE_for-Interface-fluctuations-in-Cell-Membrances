@@ -1,0 +1,2302 @@
+/* Neural GLE — clean research UI. Palette: white, yellow, baby blue, and black. */
+:root {
+  color-scheme: light;
+  --ink: #151719;
+  --ink-soft: #30363b;
+  --muted: #68737c;
+  --yellow: #ffd84d;
+  --yellow-soft: #fff8dc;
+  --baby-blue: #bfe7fb;
+  --baby-blue-soft: #edf8fe;
+  --baby-blue-strong: #78c5e8;
+  --line: #e7edf1;
+  --surface: #f8fbfd;
+  --paper: #ffffff;
+  --shadow-sm: 0 5px 18px rgba(16, 30, 40, .045);
+  --shadow-md: 0 14px 38px rgba(16, 30, 40, .075);
+  --radius: 16px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  background: var(--paper);
+}
+
+body {
+  color: var(--ink);
+  background: #fff;
+  font-family: 'Noto Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body, .section, .document-section, .toc-section, .research-footer {
+  background-color: #fff;
+}
+
+.container.is-max-desktop {
+  width: min(94vw, 1200px);
+  max-width: 1200px !important;
+}
+
+#top, .markdown-content h2, .markdown-content h3, .markdown-content h4 {
+  scroll-margin-top: 6rem;
+}
+
+a {
+  color: #20272c;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--yellow);
+  transition: color .18s ease, text-decoration-color .18s ease;
+}
+
+a:hover {
+  color: #000;
+  text-decoration-color: var(--baby-blue-strong);
+}
+
+.reading-progress {
+  position: fixed;
+  z-index: 1200;
+  inset: 0 auto auto 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--yellow) 0%, var(--baby-blue-strong) 100%);
+}
+
+/* Floating navigation: a compact, frosted, high-contrast pill. */
+.floating-nav {
+  position: sticky;
+  top: .7rem;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+  width: max-content;
+  max-width: calc(100vw - 1.5rem);
+  margin: .7rem auto .5rem;
+  padding: .42rem;
+  overflow-x: auto;
+  border: 1px solid rgba(20, 28, 34, .10);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .84);
+  box-shadow: 0 8px 28px rgba(15, 26, 34, .09), inset 0 1px 0 rgba(255, 255, 255, .9);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+  backdrop-filter: blur(18px) saturate(155%);
+  scrollbar-width: none;
+}
+
+.floating-nav::-webkit-scrollbar { display: none; }
+
+.floating-nav a {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.35rem;
+  padding: .52rem .92rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: #30373c;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .005em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+.floating-nav a:hover {
+  color: #101214;
+  background: var(--baby-blue-soft);
+  border-color: rgba(120, 197, 232, .5);
+  transform: translateY(-1px);
+}
+
+.floating-nav a.is-current {
+  color: #111;
+  background: var(--yellow);
+  border-color: rgba(20, 20, 20, .07);
+  box-shadow: 0 2px 8px rgba(185, 145, 0, .13);
+}
+
+/* Hero — a bright editorial cover with quiet yellow/blue accents. */
+.research-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 92% 18%, rgba(191, 231, 251, .54), transparent 27%),
+    radial-gradient(ellipse at 5% 92%, rgba(255, 216, 77, .18), transparent 30%),
+    #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.research-hero::before {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 7px;
+  background: linear-gradient(90deg, var(--yellow) 0 34%, var(--baby-blue) 34% 68%, #17191b 68% 100%);
+  content: '';
+}
+
+.research-hero::after {
+  position: absolute;
+  z-index: -1;
+  top: 3.7rem;
+  right: max(-7rem, calc((100vw - 1300px) / 2));
+  width: 23rem;
+  height: 23rem;
+  border: 1px solid rgba(120, 197, 232, .35);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2.5rem rgba(191, 231, 251, .12), 0 0 0 5.8rem rgba(255, 216, 77, .10);
+  content: '';
+  pointer-events: none;
+}
+
+.research-hero .hero-body {
+  position: relative;
+  padding: 5.3rem 1.5rem 4rem;
+}
+
+.eyebrow {
+  margin: 0 0 1.15rem;
+  color: #343b40;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+
+.publication-title {
+  max-width: 1050px;
+  margin: 0 auto 1.05rem !important;
+  color: #111 !important;
+  font-family: 'Google Sans', 'Noto Sans', sans-serif;
+  font-size: clamp(2.35rem, 5.3vw, 4.35rem) !important;
+  font-weight: 800;
+  letter-spacing: -.055em;
+  line-height: 1.06;
+}
+
+.hero-acronym {
+  display: inline-block;
+  padding: .04em .2em .09em;
+  border-radius: .2em;
+  color: #111;
+  background: var(--yellow);
+  white-space: nowrap;
+}
+
+.hero-subtitle {
+  max-width: 900px;
+  margin: 0 auto .85rem !important;
+  color: #30383d !important;
+  font-family: 'Google Sans', 'Noto Sans', sans-serif;
+  font-size: clamp(1.05rem, 2vw, 1.32rem) !important;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.hero-description {
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+  font-size: .86rem;
+  line-height: 1.65;
+}
+
+.hero-author-block {
+  display: inline-block;
+  padding: .12rem 0 .12rem 1rem;
+  border-left: 4px solid var(--yellow);
+  color: #3c454b;
+  font-size: .88rem;
+  line-height: 1.8;
+  text-align: left;
+}
+
+.hero-author-block strong { color: #111; font-weight: 800; }
+.hero-author-block span { color: #475159; }
+
+.status-line {
+  margin-top: .9rem;
+  color: #68737c;
+  font-size: .73rem;
+}
+
+.status-line code {
+  padding: .18rem .42rem;
+  border-radius: 5px;
+  color: #141719;
+  background: var(--baby-blue-soft);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .65rem;
+  margin: 1.75rem 0 2rem;
+}
+
+.hero-actions .button {
+  min-height: 2.85rem;
+  padding-right: 1.05rem;
+  padding-left: 1.05rem;
+  border: 1px solid rgba(18, 22, 25, .10);
+  border-radius: 999px;
+  font-size: .82rem;
+  font-weight: 750;
+  box-shadow: 0 4px 12px rgba(16, 30, 40, .045);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.hero-actions .button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 20px rgba(16, 30, 40, .10);
+}
+
+.hero-actions .button.is-dark {
+  color: #fff;
+  background: #151719;
+  border-color: #151719;
+}
+
+.hero-actions .button.is-light {
+  color: #16191b;
+  background: var(--baby-blue-soft);
+}
+
+.hero-actions .button:nth-child(3) { background: var(--yellow-soft); }
+.hero-actions .button:nth-child(4) { background: #fff; border-color: var(--baby-blue-strong); }
+
+.hero-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .85rem;
+  max-width: 1040px;
+  margin: 2.1rem auto 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+.hero-stat {
+  display: flex;
+  min-height: 6.2rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: .32rem;
+  padding: .8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, .88);
+  box-shadow: var(--shadow-sm);
+  text-align: left;
+}
+
+.hero-stat:nth-child(odd) { border-top: 3px solid var(--yellow); }
+.hero-stat:nth-child(even) { border-top: 3px solid var(--baby-blue-strong); }
+.hero-stat strong {
+  color: #111;
+  font-family: 'Google Sans', sans-serif;
+  font-size: 1.52rem;
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1.15;
+}
+.hero-stat span { color: #5b666e; font-size: .7rem; line-height: 1.45; }
+
+/* Table of contents. */
+.toc-section { padding-top: 2.2rem; padding-bottom: 1.3rem; }
+.toc-card {
+  padding: 1.4rem 1.65rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow-md);
+}
+.toc-heading {
+  display: flex;
+  align-items: baseline;
+  gap: .8rem;
+  margin-bottom: 1rem;
+  padding-bottom: .8rem;
+  border-bottom: 1px solid var(--line);
+}
+.toc-heading h2 {
+  margin: 0;
+  color: #111;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+.toc-kicker {
+  color: #3d5969;
+  font-size: .62rem;
+  font-weight: 850;
+  letter-spacing: .15em;
+}
+.toc-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2.2rem;
+  row-gap: .32rem;
+  margin: 0 !important;
+  padding-left: 1.35rem !important;
+}
+.toc-list li {
+  padding: .2rem 0;
+  color: #9aa5ac;
+  font-size: .8rem;
+  break-inside: avoid;
+}
+.toc-list li::marker { color: #b78d00; font-weight: 800; }
+.toc-list a { color: #303a40; text-decoration: none; }
+.toc-list a:hover { color: #000; text-decoration: underline; text-decoration-color: var(--yellow); }
+
+/* Long-form research document. */
+.document-section { padding-top: 1.5rem; padding-bottom: 1rem; }
+.markdown-content {
+  color: #252b30;
+  font-size: .94rem;
+  line-height: 1.82;
+  overflow-wrap: anywhere;
+}
+
+.markdown-content > h2, .markdown-content h2 {
+  position: relative;
+  margin-top: 3.55rem;
+  padding: 1.2rem 0 0 1rem;
+  border-top: 1px solid var(--line);
+  color: #111 !important;
+  font-family: 'Google Sans', 'Noto Sans', sans-serif;
+  font-size: 1.58rem;
+  font-weight: 800;
+  letter-spacing: -.025em;
+  line-height: 1.32;
+}
+
+.markdown-content > h2::before, .markdown-content h2::before {
+  position: absolute;
+  top: 1.24rem;
+  left: 0;
+  width: 4px;
+  height: 1.25em;
+  border-radius: 4px;
+  background: var(--yellow);
+  content: '';
+}
+
+.markdown-content > h2:first-child { margin-top: .6rem; padding-top: .25rem; border-top: 0; }
+.markdown-content > h2:first-child::before { top: .3rem; }
+
+.markdown-content h3 {
+  margin-top: 2.15rem;
+  color: #263943;
+  font-family: 'Google Sans', 'Noto Sans', sans-serif;
+  font-size: 1.16rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.markdown-content h4 {
+  margin-top: 1.45rem;
+  color: #222a2f;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.heading-anchor {
+  display: inline-block;
+  margin-left: .5rem;
+  color: #9ca8af;
+  font-family: 'Noto Sans', sans-serif;
+  font-size: .68rem;
+  font-weight: 400;
+  opacity: 0;
+  text-decoration: none;
+  transition: opacity .18s;
+  vertical-align: middle;
+}
+.markdown-content h2:hover .heading-anchor,
+.markdown-content h3:hover .heading-anchor,
+.markdown-content h4:hover .heading-anchor { opacity: 1; }
+
+.markdown-content p { margin-bottom: 1rem; }
+.markdown-content ul, .markdown-content ol { margin-top: .35rem; margin-bottom: 1.1rem; }
+.markdown-content li { margin-bottom: .28rem; }
+.markdown-content strong { color: #15191c; font-weight: 800; }
+.markdown-content code {
+  padding: .12em .34em;
+  border: 1px solid rgba(255, 216, 77, .45);
+  border-radius: 5px;
+  color: #202326;
+  background: var(--yellow-soft);
+  font-size: .88em;
+}
+
+.markdown-content pre {
+  position: relative;
+  margin: 1.15rem 0 1.55rem;
+  padding: 1.15rem 1.2rem;
+  overflow-x: auto;
+  border: 1px solid #252a2d;
+  border-radius: 13px;
+  color: #f6f8f9;
+  background: #151719;
+  box-shadow: var(--shadow-sm);
+}
+.markdown-content pre code {
+  padding: 0;
+  border: 0;
+  color: #f2f5f7;
+  background: transparent;
+  font-size: .83rem;
+  line-height: 1.65;
+  white-space: pre;
+}
+.copy-code-button {
+  position: absolute;
+  top: .55rem;
+  right: .6rem;
+  padding: .28rem .7rem;
+  border: 1px solid rgba(255,255,255,.24);
+  border-radius: 7px;
+  color: #151719;
+  background: var(--yellow);
+  font-size: .68rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.copy-code-button:hover { background: var(--baby-blue); }
+
+.table-scroll {
+  width: 100%;
+  margin: 1.2rem 0 1.6rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+.markdown-content table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: .83rem;
+  line-height: 1.55;
+}
+.markdown-content table th {
+  color: #111;
+  background: var(--baby-blue-soft);
+  font-weight: 800;
+  white-space: nowrap;
+}
+.markdown-content table td, .markdown-content table th {
+  padding: .72rem .78rem;
+  border-bottom: 1px solid #eaf0f3;
+  vertical-align: top;
+}
+.markdown-content table tr:last-child td { border-bottom: 0; }
+.markdown-content table tbody tr:nth-child(even) { background: #fbfdfe; }
+
+.markdown-content blockquote {
+  margin: 1.25rem 0 1.55rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgba(120, 197, 232, .38);
+  border-left: 4px solid var(--baby-blue-strong);
+  border-radius: 0 12px 12px 0;
+  color: #303d44;
+  background: var(--baby-blue-soft);
+}
+.markdown-content blockquote p:last-child { margin-bottom: 0; }
+.markdown-content blockquote.callout { position: relative; padding-top: 2.25rem; }
+.callout-label {
+  position: absolute;
+  top: .7rem;
+  left: 1.25rem;
+  color: #3b667c;
+  font-size: .63rem;
+  font-weight: 900;
+  letter-spacing: .13em;
+}
+.callout-warning {
+  border-color: rgba(221, 177, 25, .4) !important;
+  border-left-color: #d8ae22 !important;
+  background: var(--yellow-soft) !important;
+}
+.callout-warning .callout-label { color: #856700; }
+.callout-important {
+  border-color: rgba(120, 197, 232, .46) !important;
+  border-left-color: #65b6df !important;
+  background: var(--baby-blue-soft) !important;
+}
+.callout-important .callout-label { color: #326b88; }
+
+.math-display {
+  margin: 1.3rem 0 1.5rem;
+  padding: .95rem 1rem;
+  overflow-x: auto;
+  border: 1px solid #e6f1f7;
+  border-radius: 12px;
+  background: #fcfeff;
+  box-shadow: 0 4px 14px rgba(30, 80, 105, .035);
+  text-align: center;
+}
+.math-inline { white-space: normal; }
+.math-display mjx-container[display="true"] { margin: .25rem 0 !important; }
+
+/* Figure rows keep their exact source order while placing related plots side-by-side. */
+.figure-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: .85rem;
+  width: 100%;
+  margin: 1.05rem auto 1.45rem !important;
+  padding: .8rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+.figure-open {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.figure-row > .figure-open:only-child {
+  width: min(88%, 1000px);
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+.research-figure {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  max-height: 650px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 7px;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.figure-open:hover .research-figure {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(14, 28, 37, .13);
+}
+.image-fallback {
+  margin: .75rem auto;
+  padding: 1.2rem;
+  border: 1px dashed #b9cbd5;
+  border-radius: 11px;
+  color: #596771;
+  background: var(--surface);
+  text-align: center;
+  font-size: .8rem;
+}
+
+/* The notebook archive is laid out as labelled, responsive figure cards. */
+.archive-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.1rem 0 1.8rem;
+  align-items: stretch;
+}
+.archive-figure-card {
+  min-width: 0;
+  padding: .85rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.archive-figure-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(120, 197, 232, .8);
+  box-shadow: var(--shadow-md);
+}
+.archive-figure-card--wide { grid-column: span 2; }
+.archive-figure-caption {
+  display: flex;
+  align-items: center;
+  min-height: 2rem;
+  margin: 0 0 .55rem !important;
+  padding: .2rem .55rem .48rem;
+  border-bottom: 1px solid var(--line);
+  color: #20272c;
+  font-size: .76rem;
+  font-weight: 850;
+  letter-spacing: .015em;
+}
+.archive-figure-caption::before {
+  width: .48rem;
+  height: .48rem;
+  flex: 0 0 auto;
+  margin-right: .48rem;
+  border-radius: 2px;
+  background: var(--yellow);
+  content: '';
+}
+.archive-figure-card .figure-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: .55rem;
+  margin: 0 !important;
+  padding: .25rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.archive-figure-card .figure-open {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  align-self: stretch;
+}
+.archive-figure-card .research-figure,
+.archive-figure-card .figure-row .research-figure[width="31%"] {
+  width: 100% !important;
+  max-width: 100% !important;
+  max-height: 240px;
+  object-fit: contain;
+}
+
+.markdown-content hr {
+  height: 1px;
+  margin: 2.5rem 0;
+  border: 0;
+  background: linear-gradient(90deg, transparent, #dfe8ed, transparent);
+}
+.markdown-content a { text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.markdown-content img { vertical-align: middle; }
+
+/* Footer remains white and restrained. */
+.research-footer {
+  margin-top: 2rem;
+  padding: 2rem 1.5rem 2.8rem;
+  border-top: 1px solid var(--line);
+  color: #68737c;
+  background: #fff;
+}
+.footer-rule { height: 3px; margin-bottom: 1.5rem; background: linear-gradient(90deg, var(--yellow) 0 33%, var(--baby-blue) 33% 66%, #17191b 66% 100%); }
+.footer-inner { display: flex; justify-content: space-between; gap: 1.5rem; align-items: flex-start; }
+.footer-inner strong { color: #151719; font-size: .76rem; letter-spacing: .08em; }
+.footer-inner p, .footer-small, .footer-template-credit { color: #6f7b83; font-size: .75rem; line-height: 1.6; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .76rem; }
+.footer-small { margin-top: 1rem; }
+.footer-template-credit { margin-top: .45rem; }
+
+@media (max-width: 1100px) {
+  .archive-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 850px) {
+  .research-hero .hero-body { padding: 4.2rem 1.2rem 3rem; }
+  .hero-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .archive-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .archive-figure-card--wide { grid-column: span 2; }
+  .markdown-content { font-size: .91rem; }
+}
+
+@media (max-width: 620px) {
+  .container.is-max-desktop { width: min(94vw, 1200px); }
+  .floating-nav {
+    top: .45rem;
+    justify-content: flex-start;
+    max-width: calc(100vw - 1rem);
+    margin: .45rem auto .3rem;
+    padding: .32rem;
+  }
+  .floating-nav a { min-height: 2.1rem; padding: .48rem .7rem; font-size: .72rem; }
+  .research-hero .hero-body { padding: 3.5rem 1rem 2.6rem; }
+  .publication-title { font-size: 2.35rem !important; }
+  .hero-subtitle { font-size: 1rem !important; }
+  .hero-description { font-size: .78rem; }
+  .hero-stat-grid { gap: .55rem; padding-top: .9rem; }
+  .hero-stat { min-height: 5.7rem; padding: .7rem; }
+  .hero-stat strong { font-size: 1.28rem; }
+  .hero-stat span { font-size: .66rem; }
+  .toc-card { padding: 1.1rem; }
+  .toc-list { grid-template-columns: 1fr; }
+  .toc-heading { display: block; }
+  .toc-heading h2 { margin-top: .28rem; }
+  .markdown-content { font-size: .88rem; }
+  .markdown-content > h2, .markdown-content h2 { font-size: 1.3rem; }
+  .markdown-content h3 { font-size: 1.06rem; }
+  .figure-row {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: .5rem;
+    padding: .5rem;
+  }
+  .figure-row > .figure-open:only-child { width: 100%; }
+  .archive-gallery { grid-template-columns: 1fr; gap: .7rem; }
+  .archive-figure-card--wide { grid-column: auto; }
+  .archive-figure-card .figure-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-inner { display: block; }
+  .footer-links { margin-top: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+
+
+/* FINAL MINIMAL WHITE HERO OVERRIDE */
+
+/* Remove the fixed multicolour reading-progress strip. */
+.reading-progress {
+  display: none !important;
+}
+
+/* Minimal floating glass navigation. */
+.floating-nav {
+  position: sticky;
+  top: .8rem;
+  z-index: 1100;
+  margin: .8rem auto 1rem;
+  padding: .38rem;
+  gap: .25rem;
+  border: 1px solid rgba(20, 25, 30, .09);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .76);
+  box-shadow: 0 5px 24px rgba(15, 23, 32, .075);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+}
+
+.floating-nav a {
+  color: #333;
+  font-weight: 600;
+}
+
+.floating-nav a:hover {
+  color: #111;
+  background: rgba(20, 25, 30, .045);
+  border-color: transparent;
+  transform: none;
+}
+
+.floating-nav a.is-current {
+  color: #111;
+  background: #f0f0f0;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* Completely plain white hero. */
+.research-hero {
+  position: relative;
+  isolation: auto;
+  overflow: hidden;
+  color: #111;
+  background: #fff !important;
+  border-bottom: 1px solid #ededed;
+}
+
+.research-hero::before,
+.research-hero::after {
+  display: none !important;
+  content: none !important;
+}
+
+.research-hero .hero-body {
+  padding: 3.5rem 1.5rem 3rem;
+  text-align: center;
+}
+
+/* Centered title and restrained typography. */
+.eyebrow {
+  margin: 0 auto 1.2rem;
+  color: #777;
+  text-align: center;
+  letter-spacing: .13em;
+}
+
+.publication-title {
+  max-width: 1120px;
+  margin: 0 auto 1.2rem !important;
+  color: #111 !important;
+  font-size: clamp(2.25rem, 5vw, 4rem) !important;
+  font-weight: 750;
+  letter-spacing: -.055em;
+  line-height: 1.08;
+}
+
+.hero-acronym {
+  padding: 0;
+  color: #111;
+  background: transparent;
+  white-space: nowrap;
+}
+
+.hero-subtitle {
+  max-width: 760px;
+  margin: 0 auto 1rem !important;
+  color: #444 !important;
+  font-size: clamp(1rem, 1.7vw, 1.2rem) !important;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.hero-description {
+  max-width: 900px;
+  margin: 0 auto 1.6rem;
+  color: #777;
+  font-size: .82rem;
+  line-height: 1.7;
+}
+
+/* Center the author block without the coloured side bar. */
+.hero-author-block {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: .2rem 0;
+  border: 0;
+  color: #555;
+  font-size: .85rem;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.hero-author-block strong {
+  color: #111;
+  font-weight: 700;
+}
+
+.hero-author-block span {
+  color: #666;
+}
+
+.status-line {
+  margin: .8rem auto 0;
+  color: #777;
+  font-size: .72rem;
+}
+
+.status-line code {
+  color: #333;
+  background: #f4f4f4;
+}
+
+/* Centered, neutral research links. */
+.hero-actions {
+  justify-content: center;
+  align-items: center;
+  gap: .65rem;
+  margin: 1.7rem auto 1.8rem;
+}
+
+.hero-actions .button {
+  min-height: 2.7rem;
+  padding: .7rem 1.1rem;
+  border: 1px solid #e5e5e5;
+  border-radius: 999px;
+  color: #222;
+  background: #fff;
+  box-shadow: none;
+  font-size: .8rem;
+  font-weight: 650;
+}
+
+.hero-actions .button:hover {
+  transform: translateY(-1px);
+  border-color: #cfcfcf;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .055);
+}
+
+.hero-actions .button.is-dark {
+  color: #fff;
+  background: #171717;
+  border-color: #171717;
+}
+
+.hero-actions .button.is-light,
+.hero-actions .button:nth-child(3),
+.hero-actions .button:nth-child(4) {
+  color: #222;
+  background: #fff;
+  border-color: #e5e5e5;
+}
+
+/* Minimal, centered statistic cards. */
+.hero-stat-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .8rem;
+  max-width: 1040px;
+  margin: 1.8rem auto 0;
+  padding-top: 1.3rem;
+  border-top: 1px solid #ededed;
+}
+
+.hero-stat {
+  min-height: 6rem;
+  align-items: center;
+  padding: .9rem .8rem;
+  border: 1px solid #eaeaea;
+  border-top: 1px solid #eaeaea !important;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: none;
+  text-align: center;
+}
+
+.hero-stat strong {
+  color: #111;
+  font-size: 1.5rem;
+  font-weight: 750;
+}
+
+.hero-stat span {
+  color: #777;
+  font-size: .7rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Responsive adjustments. */
+@media (max-width: 850px) {
+  .research-hero .hero-body {
+    padding: 3rem 1.2rem 2.5rem;
+  }
+
+  .publication-title {
+    font-size: clamp(2rem, 6vw, 3.2rem) !important;
+  }
+
+  .hero-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .floating-nav {
+    top: .45rem;
+    max-width: calc(100vw - 1rem);
+    margin: .45rem auto .3rem;
+    padding: .3rem;
+  }
+
+  .floating-nav a {
+    min-height: 2.1rem;
+    padding: .48rem .7rem;
+    font-size: .72rem;
+  }
+
+  .research-hero .hero-body {
+    padding: 2.8rem 1rem 2.2rem;
+  }
+
+  .publication-title {
+    font-size: 2.25rem !important;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem !important;
+  }
+
+  .hero-actions {
+    gap: .5rem;
+  }
+
+  .hero-actions .button {
+    min-height: 2.5rem;
+    padding: .6rem .85rem;
+    font-size: .75rem;
+  }
+
+  .hero-stat-grid {
+    gap: .6rem;
+    padding-top: 1rem;
+  }
+
+  .hero-stat {
+    min-height: 5.5rem;
+    padding: .7rem .5rem;
+  }
+
+  .hero-stat strong {
+    font-size: 1.25rem;
+  }
+
+  .hero-stat span {
+    font-size: .65rem;
+  }
+}
+
+
+
+/* FINAL RED AND BLUE PALETTE */
+
+/* Replace remaining yellow accents with soft blue. */
+:root {
+  --yellow: #78c5e8;
+  --yellow-soft: #edf8fe;
+}
+
+/* Topic headings in red. */
+.markdown-content > h2,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4 {
+  color: #c62828 !important;
+}
+
+/* Red vertical heading markers, including Project Overview numbering area. */
+.markdown-content > h2::before,
+.markdown-content h2::before {
+  background: #c62828 !important;
+}
+
+/* Keep hero acronym neutral from the previous redesign. */
+.hero-acronym {
+  color: #111;
+  background: transparent;
+}
+
+/* Blue hover and link accents. */
+a {
+  text-decoration-color: #78c5e8;
+}
+
+a:hover {
+  text-decoration-color: #429bc8;
+}
+
+/* Blue table and code highlights wherever the old yellow variables were used. */
+
+
+/* Keep the first topic heading black. */
+.markdown-content > h2:first-child {
+  color: #111 !important;
+}
+
+
+/* =========================================================
+   FINAL PALETTE: BLACK + BLUE
+   Red accents -> Black
+   Yellow accents in Document Navigation -> Blue
+   ========================================================= */
+
+/* All research section headings */
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4,
+.markdown-content > h2:first-child {
+    color: #111111 !important;
+}
+
+/* Heading number markers and decorative accents */
+.markdown-content h2::before,
+.markdown-content h3::before,
+.markdown-content h4::before {
+    background-color: #111111 !important;
+    color: #ffffff !important;
+    border-color: #111111 !important;
+}
+
+/* Remove remaining red text and borders in research content */
+.markdown-content strong,
+.markdown-content b {
+    text-decoration-color: #111111;
+}
+
+/* Document Navigation: yellow accents -> blue */
+:root {
+    --yellow: #78c5e8;
+    --yellow-soft: #edf8fe;
+}
+
+/* Navigation links and numbered markers */
+.document-navigation a,
+.document-navigation a:visited {
+    color: #111111 !important;
+}
+
+.document-navigation ol > li::marker {
+    color: #429bc8 !important;
+}
+
+.document-navigation ol > li::before,
+.document-navigation .number,
+.document-navigation .nav-number,
+.document-navigation .toc-number {
+    background-color: #78c5e8 !important;
+    color: #111111 !important;
+    border-color: #78c5e8 !important;
+}
+
+
+
+/* =========================================================
+   FINAL BLUE ACCENT REFINEMENT
+   ========================================================= */
+
+:root {
+    --yellow: #78c5e8;
+    --yellow-soft: #edf8fe;
+    --blue-accent: #429bc8;
+}
+
+/* 1. Research section headlines: Project Overview onwards */
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4 {
+    color: #429bc8 !important;
+}
+
+/* Heading number markers */
+.markdown-content h2::before,
+.markdown-content h3::before,
+.markdown-content h4::before {
+    background: #429bc8 !important;
+    border-color: #429bc8 !important;
+    color: #ffffff !important;
+}
+
+/* 2. Warning, notice and callout box borders */
+.warning,
+.warning-box,
+.notice,
+.notice-box,
+.callout,
+.callout-box,
+.alert,
+.alert-warning,
+blockquote,
+.markdown-content blockquote {
+    border-color: #78c5e8 !important;
+}
+
+/* 3. Yellow borders inside blue/accent boxes */
+.markdown-content [style*="border"],
+.markdown-content .info-box,
+.markdown-content .highlight-box,
+.markdown-content .content-box,
+.markdown-content .research-box {
+    border-color: #78c5e8 !important;
+}
+
+/* 4. Research contents: numbered markers black */
+.document-navigation ol > li::marker,
+.document-navigation .number,
+.document-navigation .nav-number,
+.document-navigation .toc-number,
+.document-navigation .section-number,
+.document-navigation li::before {
+    color: #111111 !important;
+}
+
+/* 5. Replace remaining yellow border accents */
+[style*="#f"],
+[style*="yellow"] {
+    border-color: #78c5e8 !important;
+}
+
+
+
+/* Research Contents: keep only the black section numbers */
+.document-navigation ol > li::marker {
+    color: #111111 !important;
+}
+
+.document-navigation ol > li::before,
+.document-navigation .number,
+.document-navigation .nav-number,
+.document-navigation .toc-number,
+.document-navigation .section-number {
+    background: transparent !important;
+    color: #111111 !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+
+/* Uniform styling for ALL research section headlines */
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4 {
+    color: #111111 !important;
+}
+
+/* Blue decorative line / heading accent */
+.markdown-content h2::before,
+.markdown-content h3::before,
+.markdown-content h4::before {
+    background-color: #78c5e8 !important;
+    border-color: #78c5e8 !important;
+}
+
+/* Keep heading numbers/text black */
+.markdown-content h2::before,
+.markdown-content h3::before,
+.markdown-content h4::before {
+    color: #111111 !important;
+}
+
+
+/* DOCUMENT NAVIGATION: remove yellow number badges */
+.document-navigation ol > li::before,
+.document-navigation ol > li > span:first-child,
+.document-navigation ol > li > a::before {
+    background: transparent !important;
+    color: #111111 !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Retain plain black list numbers */
+.document-navigation ol > li::marker {
+    color: #111111 !important;
+}
+
+
+/* DOCUMENT NAVIGATION: remove yellow number badges */
+.document-navigation ol > li::before,
+.document-navigation ol > li > span:first-child,
+.document-navigation ol > li > a::before {
+    background: transparent !important;
+    color: #111111 !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Retain plain black list numbers */
+.document-navigation ol > li::marker {
+    color: #111111 !important;
+}
+
+
+/* ===== SUBTLE FLOATING BLUE PARTICLES ===== */
+#neural-gle-particles {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.48;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #neural-gle-particles {
+        display: none !important;
+    }
+}
+
+
+/* DOCUMENT NAVIGATION: use only manually written numbers */
+.toc-list {
+    list-style: none !important;
+    counter-reset: none !important;
+}
+
+.toc-list > li {
+    list-style: none !important;
+    counter-increment: none !important;
+}
+
+.toc-list > li::marker {
+    content: none !important;
+    color: #111111 !important;
+}
+
+.toc-list > li::before {
+    content: none !important;
+    display: none !important;
+}
+
+/* Keep the existing manually written numbers black */
+.toc-list a {
+    color: #111111 !important;
+}
+
+
+/* ===== CODE BLOCKS: BABY BLUE THEME ===== */
+
+.markdown-content pre,
+.document-section pre,
+pre {
+    background: #eaf6ff !important;
+    color: #172b3a !important;
+    border: 1px solid #b8def5 !important;
+    border-radius: 10px !important;
+}
+
+.markdown-content pre code,
+.document-section pre code,
+pre code {
+    background: transparent !important;
+    color: #172b3a !important;
+}
+
+/* Syntax highlighting */
+pre code span {
+    color: inherit;
+}
+
+/* ===== COPY BUTTON: BLUE ===== */
+
+.copy-code-button,
+.copy-button,
+button.copy-code-button,
+button.copy-button,
+pre button {
+    background: #78c5e8 !important;
+    color: #102a3a !important;
+    border: 1px solid #429bc8 !important;
+    border-radius: 7px !important;
+}
+
+.copy-code-button:hover,
+.copy-button:hover,
+pre button:hover {
+    background: #429bc8 !important;
+    color: #ffffff !important;
+}
+
+
+
+/* ===== PREMIUM LIQUID GLASS NAVIGATION ===== */
+
+.floating-nav {
+    background: rgba(255, 255, 255, 0.38) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+    backdrop-filter: blur(28px) saturate(190%) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.78) !important;
+    border-radius: 24px !important;
+
+    box-shadow:
+        0 8px 32px rgba(31, 70, 100, 0.09),
+        0 2px 8px rgba(31, 70, 100, 0.04),
+        inset 0 1px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 1px rgba(120, 197, 232, 0.10) !important;
+
+    overflow: hidden;
+    position: sticky;
+    isolation: isolate;
+}
+
+/* Soft glass reflection */
+.floating-nav::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.55) 0%,
+        rgba(255,255,255,0.08) 42%,
+        rgba(120,197,232,0.08) 100%
+    );
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Navigation links */
+.floating-nav a {
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.floating-nav a:hover {
+    background: rgba(120, 197, 232, 0.18) !important;
+    border-radius: 14px;
+}
+
+/* Mobile glass */
+@media (max-width: 768px) {
+    .floating-nav {
+        background: rgba(255,255,255,0.52) !important;
+        backdrop-filter: blur(22px) saturate(180%) !important;
+        -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+    }
+}
+
+
+
+/* ===== SOFTEST BABY BLUE CODE BLOCKS ===== */
+
+.markdown-content pre,
+.document-section pre,
+pre {
+    background: #f4faff !important;
+    border-color: #dceefa !important;
+    color: #263746 !important;
+}
+
+.markdown-content pre code,
+.document-section pre code,
+pre code {
+    background: transparent !important;
+    color: #263746 !important;
+}
+
+/* ===== DIMMED BLUE COPY BUTTON ===== */
+
+.copy-code-button,
+.copy-button,
+button.copy-code-button,
+button.copy-button,
+pre button {
+    background: #dceefa !important;
+    color: #31566e !important;
+    border: 1px solid #c9e1f1 !important;
+}
+
+.copy-code-button:hover,
+.copy-button:hover,
+pre button:hover {
+    background: #c9e1f1 !important;
+    color: #24465d !important;
+}
+
+
+
+/* ===== HERO TITLE: RED ===== */
+.publication-title {
+    color: #c62828 !important;
+}
+
+/* ===== HERO BUTTON / REPOSITORY ICONS: BLUE ===== */
+.research-hero .button .icon,
+.research-hero .button .icon i,
+.research-hero .button .icon svg,
+.research-hero .button i,
+.research-hero .button svg {
+    color: #429bc8 !important;
+    fill: #429bc8 !important;
+}
+
+/* ===== HERO STAT NUMBERS: BLUE ===== */
+.hero-stat strong {
+    color: #429bc8 !important;
+}
+
+/* ===== FLOATING PARTICLES: FULL WEBSITE ===== */
+#neural-gle-particles {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    display: block !important;
+    pointer-events: none !important;
+    z-index: 9999 !important;
+    opacity: 0.75;
+}
+
+
+/* ===== HERO TITLE: RED ===== */
+.publication-title {
+    color: #c62828 !important;
+}
+
+/* ===== HERO BUTTON / REPOSITORY ICONS: BLUE ===== */
+.research-hero .button .icon,
+.research-hero .button .icon i,
+.research-hero .button .icon svg,
+.research-hero .button i,
+.research-hero .button svg {
+    color: #429bc8 !important;
+    fill: #429bc8 !important;
+}
+
+/* ===== HERO STAT NUMBERS: BLUE ===== */
+.hero-stat strong {
+    color: #429bc8 !important;
+}
+
+/* ===== FLOATING PARTICLES: FULL WEBSITE ===== */
+#neural-gle-particles {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    display: block !important;
+    pointer-events: none !important;
+    z-index: 9999 !important;
+    opacity: 0.75;
+}
+
+
+
+/* ===== SOFT GLASS BOARDS: PLOTS AND TABLES ===== */
+
+.markdown-content figure,
+.markdown-content .plot-container,
+.markdown-content .chart-container,
+.markdown-content .table-container,
+.markdown-content table,
+.document-section figure,
+.document-section .plot-container,
+.document-section .chart-container,
+.document-section .table-container,
+.document-section table {
+    background: rgba(255, 255, 255, 0.58) !important;
+    backdrop-filter: blur(22px) saturate(155%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(155%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.78) !important;
+    border-radius: 16px !important;
+    box-shadow:
+        0 10px 30px rgba(35, 65, 90, 0.10),
+        0 3px 10px rgba(35, 65, 90, 0.055),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Keep table cells transparent so the glass board remains visible */
+.markdown-content table th,
+.markdown-content table td,
+.document-section table th,
+.document-section table td {
+    background: transparent !important;
+}
+
+/* Slightly enhanced soft shadow on plot images */
+.markdown-content figure img,
+.document-section figure img {
+    border-radius: 10px;
+    box-shadow: 0 5px 18px rgba(35, 65, 90, 0.08);
+}
+
+
+
+
+/* ==========================================
+   SOFT GLASS: PLOT AND TABLE OUTER BOARDS
+   More transparent than the floating navbar
+   ========================================== */
+
+.markdown-content .plot-container,
+.markdown-content .plotly,
+.markdown-content .js-plotly-plot,
+.markdown-content .table-container,
+.markdown-content .table-wrapper,
+.markdown-content .table-responsive,
+.markdown-content .dataframe,
+.document-section .plot-container,
+.document-section .plotly,
+.document-section .js-plotly-plot,
+.document-section .table-container,
+.document-section .table-wrapper,
+.document-section .table-responsive,
+.document-section .dataframe,
+figure,
+.markdown-content figure {
+    background: rgba(255, 255, 255, 0.38) !important;
+    backdrop-filter: blur(22px) saturate(135%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(135%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.72) !important;
+    border-radius: 16px !important;
+    box-shadow:
+        0 10px 28px rgba(35, 65, 90, 0.10),
+        0 3px 9px rgba(35, 65, 90, 0.045),
+        inset 0 1px 0 rgba(255, 255, 255, 0.72) !important;
+    overflow: hidden;
+}
+
+/* Keep plot backgrounds transparent */
+.js-plotly-plot,
+.js-plotly-plot .plot-container,
+.js-plotly-plot .svg-container,
+.js-plotly-plot .main-svg {
+    background: transparent !important;
+}
+
+/* Tables: transparent board, readable cells */
+.markdown-content table,
+.document-section table {
+    background: transparent !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+}
+
+/* Slightly stronger soft shadow on glass boards */
+.markdown-content .plot-container:hover,
+.markdown-content .table-container:hover,
+.markdown-content .table-wrapper:hover,
+.document-section .plot-container:hover,
+.document-section .table-container:hover,
+.document-section .table-wrapper:hover {
+    box-shadow:
+        0 13px 34px rgba(35, 65, 90, 0.13),
+        0 4px 12px rgba(35, 65, 90, 0.055),
+        inset 0 1px 0 rgba(255, 255, 255, 0.78) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #neural-gle-particles {
+        display: block !important;
+    }
+}
+
+
+
+/* Particle animation stays behind all content and glass boards */
+#neural-gle-particles {
+    z-index: 0 !important;
+}
+
+/* Keep website content above the particle layer */
+body > *:not(#neural-gle-particles) {
+    position: relative;
+    z-index: 1;
+}
+
+
+
+/* All website headings in blue */
+h1, h2, h3, h4, h5, h6,
+.publication-title,
+.research-h2,
+.toc-heading h2,
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4,
+.document-section h1,
+.document-section h2,
+.document-section h3,
+.document-section h4 {
+    color: #2586b8 !important;
+}
+
+
+
+/* Sticky floating navigation */
+.floating-nav {
+    position: sticky !important;
+    position: -webkit-sticky !important;
+    top: 12px !important;
+    z-index: 10000 !important;
+    width: fit-content;
+    max-width: calc(100% - 24px);
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* Prevent parent containers from clipping sticky navigation */
+body,
+html,
+main,
+.site-wrapper {
+    overflow: visible !important;
+}
+
+
+/* Correct only the Research Repository badge */
+a.button.is-dark.is-rounded {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: inherit !important;
+    border-color: rgba(120, 150, 170, 0.25) !important;
+}
+
+
+
+/* Heading text: charcoal grey */
+h1, h2, h3, h4, h5, h6,
+.publication-title,
+.research-h2,
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4,
+.document-section h1,
+.document-section h2,
+.document-section h3,
+.document-section h4 {
+    color: #36404a !important;
+}
+
+/* Blue vertical accent bars beside research headings */
+.research-h2 {
+    border-left-color: #2586b8 !important;
+}
+
+.research-h2::before {
+    background-color: #2586b8 !important;
+    border-color: #2586b8 !important;
+}
+
+/* Keep heading links and anchor symbols charcoal */
+.research-h2 a {
+    color: #36404a !important;
+}
+
+
+
+/* Main hero title: red */
+.publication-title {
+    color: #c62828 !important;
+}
+
+/* First research heading: charcoal grey */
+#section-1-project-overview {
+    color: #36404a !important;
+}
+
+/* Research contents label and heading: charcoal grey */
+.toc-heading,
+.toc-heading h2,
+.toc-kicker {
+    color: #36404a !important;
+}
+
+
+
+/* Main Neural GLE title — light cherry red */
+.publication-title {
+    color: #e56b7a !important;
+    -webkit-text-fill-color: #e56b7a !important;
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+}
+
+
+
+/* Floating DeepWiki search button */
+.deepwiki-float {
+    position: fixed !important;
+    left: 22px !important;
+    top: 48% !important;
+    transform: translateY(-50%);
+    z-index: 10001 !important;
+
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+
+    padding: 0 17px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-decoration: none !important;
+
+    color: #31566e !important;
+    background: rgba(255, 255, 255, 0.66);
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    border-radius: 30px;
+
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+
+    box-shadow:
+        0 8px 26px rgba(35, 65, 90, 0.14),
+        0 2px 8px rgba(35, 65, 90, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+    transition:
+        width 0.32s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+.deepwiki-float:hover,
+.deepwiki-float:focus-visible {
+    width: 208px;
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow:
+        0 12px 32px rgba(35, 65, 90, 0.18),
+        0 3px 10px rgba(35, 65, 90, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    outline: none;
+}
+
+.deepwiki-float-icon {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2586b8;
+}
+
+.deepwiki-float-icon svg {
+    width: 22px;
+    height: 22px;
+    stroke: currentColor;
+}
+
+.deepwiki-float-label {
+    opacity: 0;
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: 0.1px;
+    color: #36404a;
+    transition: opacity 0.2s ease;
+}
+
+.deepwiki-float:hover .deepwiki-float-label,
+.deepwiki-float:focus-visible .deepwiki-float-label {
+    opacity: 1;
+}
+
+@media (max-width: 600px) {
+    .deepwiki-float {
+        left: 12px !important;
+        width: 49px;
+        height: 49px;
+        padding: 0 13px;
+    }
+
+    .deepwiki-float:hover,
+    .deepwiki-float:focus-visible {
+        width: 190px;
+    }
+}
+
+
+
+/* Restore original cherry red hero title */
+.publication-title {
+    color: #c62828 !important;
+    -webkit-text-fill-color: #c62828 !important;
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+}
+
+/* DeepWiki: Siri-inspired floating orb at bottom-right */
+.deepwiki-float {
+    left: auto !important;
+    right: 24px !important;
+    top: auto !important;
+    bottom: 26px !important;
+    transform: none !important;
+
+    width: 62px !important;
+    height: 62px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    justify-content: center !important;
+    overflow: visible !important;
+
+    background:
+        radial-gradient(circle at 32% 25%,
+            rgba(255,255,255,0.98),
+            rgba(207,231,255,0.78) 32%,
+            rgba(174,199,255,0.62) 62%,
+            rgba(220,188,255,0.66)) !important;
+
+    border: 1px solid rgba(255,255,255,0.95) !important;
+
+    box-shadow:
+        0 0 12px rgba(111,165,255,0.35),
+        0 0 26px rgba(172,135,255,0.23),
+        0 7px 24px rgba(45,75,130,0.18),
+        inset 0 1px 5px rgba(255,255,255,0.95) !important;
+
+    animation: siri-orb-glow 4s ease-in-out infinite !important;
+}
+
+.deepwiki-float::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    background: conic-gradient(
+        from 0deg,
+        rgba(95,170,255,0.0),
+        rgba(95,170,255,0.65),
+        rgba(191,126,255,0.55),
+        rgba(255,151,204,0.5),
+        rgba(95,170,255,0.0)
+    );
+    filter: blur(7px);
+    opacity: 0.65;
+    z-index: -1;
+    animation: siri-orb-rotate 7s linear infinite;
+}
+
+.deepwiki-float-icon {
+    width: 29px !important;
+    height: 29px !important;
+    min-width: 29px !important;
+    color: #557fc7 !important;
+    position: relative;
+    z-index: 2;
+}
+
+.deepwiki-float-icon svg {
+    width: 27px !important;
+    height: 27px !important;
+    stroke: currentColor;
+}
+
+.deepwiki-float-label {
+    display: none !important;
+}
+
+.deepwiki-float:hover,
+.deepwiki-float:focus-visible {
+    width: 62px !important;
+    transform: scale(1.09) !important;
+    background:
+        radial-gradient(circle at 32% 25%,
+            #ffffff,
+            #dceaff 38%,
+            #d9ccff 75%) !important;
+}
+
+@keyframes siri-orb-glow {
+    0%, 100% {
+        box-shadow:
+            0 0 12px rgba(111,165,255,0.35),
+            0 0 26px rgba(172,135,255,0.23),
+            0 7px 24px rgba(45,75,130,0.18),
+            inset 0 1px 5px rgba(255,255,255,0.95);
+    }
+    50% {
+        box-shadow:
+            0 0 19px rgba(111,165,255,0.52),
+            0 0 37px rgba(172,135,255,0.36),
+            0 7px 27px rgba(45,75,130,0.20),
+            inset 0 1px 7px rgba(255,255,255,1);
+    }
+}
+
+@keyframes siri-orb-rotate {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .deepwiki-float,
+    .deepwiki-float::before {
+        animation: none !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .deepwiki-float {
+        right: 16px !important;
+        bottom: 18px !important;
+    }
+}
+
+
+/* Main Neural GLE title — soft dark baby blue */
+.publication-title {
+    color: #5B91B8 !important;
+    -webkit-text-fill-color: #5B91B8 !important;
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+}
+
+
+
+/* === MODERN CENTERED FOOTER + CHERRY RED TITLE: START === */
+
+/* Main Neural GLE title — cherry red */
+.publication-title,
+.publication-title .hero-acronym {
+    color: #C62828 !important;
+    -webkit-text-fill-color: #C62828 !important;
+    background: transparent !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+    text-shadow: none !important;
+}
+
+/* Modern footer background */
+.research-footer {
+    position: relative !important;
+    margin-top: 4rem !important;
+    padding: 3.5rem 1.2rem 3.8rem !important;
+    overflow: hidden;
+    border-top: 1px solid rgba(120, 177, 207, 0.20) !important;
+
+    background:
+        radial-gradient(
+            ellipse at 12% 20%,
+            rgba(174, 222, 246, 0.30),
+            transparent 36%
+        ),
+        radial-gradient(
+            ellipse at 88% 85%,
+            rgba(198, 40, 40, 0.045),
+            transparent 34%
+        ),
+        linear-gradient(
+            180deg,
+            #f8fcff 0%,
+            #f2f8fc 100%
+        ) !important;
+}
+
+/* Centered glass footer panel */
+.research-footer > .container.is-max-desktop {
+    position: relative;
+    width: min(92vw, 1020px) !important;
+    max-width: 1020px !important;
+    margin: 0 auto !important;
+    padding: 2.8rem 2rem 2.25rem !important;
+
+    border: 1px solid rgba(126, 178, 205, 0.28) !important;
+    border-radius: 26px !important;
+
+    background: rgba(255, 255, 255, 0.72) !important;
+
+    -webkit-backdrop-filter: blur(24px) saturate(155%);
+    backdrop-filter: blur(24px) saturate(155%);
+
+    box-shadow:
+        0 18px 48px rgba(49, 91, 116, 0.09),
+        0 5px 15px rgba(49, 91, 116, 0.045),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+
+/* Short, centered decorative accent */
+.research-footer .footer-rule {
+    width: 76px !important;
+    height: 4px !important;
+    margin: 0 auto 1.8rem !important;
+    border-radius: 999px !important;
+
+    background: linear-gradient(
+        90deg,
+        #C62828 0%,
+        #79BFE0 55%,
+        #BFE7FB 100%
+    ) !important;
+
+    box-shadow: 0 2px 10px rgba(91, 160, 195, 0.20);
+}
+
+/* Entire footer content centered */
+.research-footer .footer-inner {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 1.45rem !important;
+    text-align: center !important;
+}
+
+/* Footer identity */
+.research-footer .footer-inner > div:first-child {
+    width: 100%;
+    max-width: 780px;
+    text-align: center !important;
+}
+
+.research-footer .footer-inner strong {
+    display: block;
+    color: #263D4D !important;
+    font-family: 'Google Sans', 'Noto Sans', sans-serif;
+    font-size: clamp(0.95rem, 1.8vw, 1.12rem) !important;
+    font-weight: 850 !important;
+    letter-spacing: 0.13em !important;
+    line-height: 1.6;
+}
+
+.research-footer .footer-inner p {
+    max-width: 720px;
+    margin: 0.7rem auto 0 !important;
+    color: #687D8B !important;
+    font-size: 0.79rem !important;
+    font-weight: 500;
+    letter-spacing: 0.035em;
+    line-height: 1.9 !important;
+}
+
+/* Modern centered navigation pills */
+.research-footer .footer-links {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 0.7rem !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+}
+
+.research-footer .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 2.65rem;
+    padding: 0.65rem 1.15rem !important;
+
+    border: 1px solid rgba(112, 169, 197, 0.27) !important;
+    border-radius: 999px !important;
+
+    color: #345A70 !important;
+    background: rgba(255, 255, 255, 0.76) !important;
+
+    font-size: 0.76rem !important;
+    font-weight: 750 !important;
+    letter-spacing: 0.025em;
+    text-decoration: none !important;
+
+    box-shadow: 0 3px 12px rgba(54, 100, 126, 0.055);
+
+    transition:
+        transform 0.22s ease,
+        border-color 0.22s ease,
+        background 0.22s ease,
+        box-shadow 0.22s ease,
+        color 0.22s ease;
+}
+
+.research-footer .footer-links a:hover {
+    transform: translateY(-3px);
+    border-color: rgba(198, 40, 40, 0.32) !important;
+    color: #C62828 !important;
+    background: #ffffff !important;
+
+    box-shadow:
+        0 8px 20px rgba(53, 100, 127, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Attribution text */
+.research-footer .footer-small {
+    max-width: 790px;
+    margin: 1.8rem auto 0 !important;
+    padding-top: 1.4rem;
+
+    border-top: 1px solid rgba(116, 163, 188, 0.19);
+
+    color: #71818B !important;
+    font-size: 0.72rem !important;
+    line-height: 1.85 !important;
+    text-align: center !important;
+}
+
+/* Template credit */
+.research-footer .footer-template-credit {
+    max-width: 790px;
+    margin: 0.85rem auto 0 !important;
+
+    color: #87949D !important;
+    font-size: 0.69rem !important;
+    line-height: 1.85 !important;
+    text-align: center !important;
+}
+
+.research-footer .footer-template-credit a {
+    color: #527F99 !important;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: rgba(82, 127, 153, 0.35);
+    text-underline-offset: 3px;
+}
+
+.research-footer .footer-template-credit a:hover {
+    color: #C62828 !important;
+    text-decoration-color: #C62828;
+}
+
+/* Tablet and mobile */
+@media (max-width: 620px) {
+    .research-footer {
+        margin-top: 2.5rem !important;
+        padding: 2.3rem 0.65rem 2.6rem !important;
+    }
+
+    .research-footer > .container.is-max-desktop {
+        width: 96% !important;
+        padding: 2rem 1.05rem 1.7rem !important;
+        border-radius: 20px !important;
+    }
+
+    .research-footer .footer-inner {
+        gap: 1.15rem !important;
+    }
+
+    .research-footer .footer-inner strong {
+        font-size: 0.88rem !important;
+        letter-spacing: 0.09em !important;
+    }
+
+    .research-footer .footer-inner p {
+        font-size: 0.73rem !important;
+        line-height: 1.8 !important;
+    }
+
+    .research-footer .footer-links {
+        gap: 0.55rem !important;
+    }
+
+    .research-footer .footer-links a {
+        min-height: 2.5rem;
+        padding: 0.6rem 0.9rem !important;
+        font-size: 0.72rem !important;
+    }
+
+    .research-footer .footer-small {
+        margin-top: 1.4rem !important;
+        padding-top: 1.1rem;
+        font-size: 0.68rem !important;
+    }
+
+    .research-footer .footer-template-credit {
+        font-size: 0.66rem !important;
+    }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .research-footer .footer-links a {
+        transition: none !important;
+    }
+}
+
+/* === MODERN CENTERED FOOTER + CHERRY RED TITLE: END === */
+
+/* === NEURAL GLE SCROLL POP EFFECT: START === */
+
+.scroll-pop-board {
+    opacity: 0 !important;
+    transform: translate3d(0, 18px, 0) scale(0.82) !important;
+    transform-origin: center center !important;
+    transition:
+        opacity 440ms ease-out,
+        transform 620ms cubic-bezier(0.2, 0.85, 0.25, 1) !important;
+    will-change: opacity, transform;
+}
+
+.scroll-pop-board.is-visible {
+    opacity: 1 !important;
+    transform: translate3d(0, 0, 0) scale(1) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-pop-board,
+    .scroll-pop-board.is-visible {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        will-change: auto !important;
+    }
+}
+
+/* === NEURAL GLE SCROLL POP EFFECT: END === */
+

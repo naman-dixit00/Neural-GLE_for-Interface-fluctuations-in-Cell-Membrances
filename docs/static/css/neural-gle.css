@@ -2007,3 +2007,751 @@ h1, h2, h3, h4, h5, h6,
     -webkit-background-clip: initial !important;
     background-clip: initial !important;
 }
+
+
+
+/* === MODERN CENTERED FOOTER + CHERRY RED TITLE: START === */
+
+/* Main Neural GLE title — cherry red */
+.publication-title,
+.publication-title .hero-acronym {
+    color: #C62828 !important;
+    -webkit-text-fill-color: #C62828 !important;
+    background: transparent !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+    text-shadow: none !important;
+}
+
+/* Modern footer background */
+.research-footer {
+    position: relative !important;
+    margin-top: 4rem !important;
+    padding: 3.5rem 1.2rem 3.8rem !important;
+    overflow: hidden;
+    border-top: 1px solid rgba(120, 177, 207, 0.20) !important;
+
+    background:
+        radial-gradient(
+            ellipse at 12% 20%,
+            rgba(174, 222, 246, 0.30),
+            transparent 36%
+        ),
+        radial-gradient(
+            ellipse at 88% 85%,
+            rgba(198, 40, 40, 0.045),
+            transparent 34%
+        ),
+        linear-gradient(
+            180deg,
+            #f8fcff 0%,
+            #f2f8fc 100%
+        ) !important;
+}
+
+/* Centered glass footer panel */
+.research-footer > .container.is-max-desktop {
+    position: relative;
+    width: min(92vw, 1020px) !important;
+    max-width: 1020px !important;
+    margin: 0 auto !important;
+    padding: 2.8rem 2rem 2.25rem !important;
+
+    border: 1px solid rgba(126, 178, 205, 0.28) !important;
+    border-radius: 26px !important;
+
+    background: rgba(255, 255, 255, 0.72) !important;
+
+    -webkit-backdrop-filter: blur(24px) saturate(155%);
+    backdrop-filter: blur(24px) saturate(155%);
+
+    box-shadow:
+        0 18px 48px rgba(49, 91, 116, 0.09),
+        0 5px 15px rgba(49, 91, 116, 0.045),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+
+/* Short, centered decorative accent */
+.research-footer .footer-rule {
+    width: 76px !important;
+    height: 4px !important;
+    margin: 0 auto 1.8rem !important;
+    border-radius: 999px !important;
+
+    background: linear-gradient(
+        90deg,
+        #C62828 0%,
+        #79BFE0 55%,
+        #BFE7FB 100%
+    ) !important;
+
+    box-shadow: 0 2px 10px rgba(91, 160, 195, 0.20);
+}
+
+/* Entire footer content centered */
+.research-footer .footer-inner {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 1.45rem !important;
+    text-align: center !important;
+}
+
+/* Footer identity */
+.research-footer .footer-inner > div:first-child {
+    width: 100%;
+    max-width: 780px;
+    text-align: center !important;
+}
+
+.research-footer .footer-inner strong {
+    display: block;
+    color: #263D4D !important;
+    font-family: 'Google Sans', 'Noto Sans', sans-serif;
+    font-size: clamp(0.95rem, 1.8vw, 1.12rem) !important;
+    font-weight: 850 !important;
+    letter-spacing: 0.13em !important;
+    line-height: 1.6;
+}
+
+.research-footer .footer-inner p {
+    max-width: 720px;
+    margin: 0.7rem auto 0 !important;
+    color: #687D8B !important;
+    font-size: 0.79rem !important;
+    font-weight: 500;
+    letter-spacing: 0.035em;
+    line-height: 1.9 !important;
+}
+
+/* Modern centered navigation pills */
+.research-footer .footer-links {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 0.7rem !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+}
+
+.research-footer .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 2.65rem;
+    padding: 0.65rem 1.15rem !important;
+
+    border: 1px solid rgba(112, 169, 197, 0.27) !important;
+    border-radius: 999px !important;
+
+    color: #345A70 !important;
+    background: rgba(255, 255, 255, 0.76) !important;
+
+    font-size: 0.76rem !important;
+    font-weight: 750 !important;
+    letter-spacing: 0.025em;
+    text-decoration: none !important;
+
+    box-shadow: 0 3px 12px rgba(54, 100, 126, 0.055);
+
+    transition:
+        transform 0.22s ease,
+        border-color 0.22s ease,
+        background 0.22s ease,
+        box-shadow 0.22s ease,
+        color 0.22s ease;
+}
+
+.research-footer .footer-links a:hover {
+    transform: translateY(-3px);
+    border-color: rgba(198, 40, 40, 0.32) !important;
+    color: #C62828 !important;
+    background: #ffffff !important;
+
+    box-shadow:
+        0 8px 20px rgba(53, 100, 127, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Attribution text */
+.research-footer .footer-small {
+    max-width: 790px;
+    margin: 1.8rem auto 0 !important;
+    padding-top: 1.4rem;
+
+    border-top: 1px solid rgba(116, 163, 188, 0.19);
+
+    color: #71818B !important;
+    font-size: 0.72rem !important;
+    line-height: 1.85 !important;
+    text-align: center !important;
+}
+
+/* Template credit */
+.research-footer .footer-template-credit {
+    max-width: 790px;
+    margin: 0.85rem auto 0 !important;
+
+    color: #87949D !important;
+    font-size: 0.69rem !important;
+    line-height: 1.85 !important;
+    text-align: center !important;
+}
+
+.research-footer .footer-template-credit a {
+    color: #527F99 !important;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: rgba(82, 127, 153, 0.35);
+    text-underline-offset: 3px;
+}
+
+.research-footer .footer-template-credit a:hover {
+    color: #C62828 !important;
+    text-decoration-color: #C62828;
+}
+
+/* Tablet and mobile */
+@media (max-width: 620px) {
+    .research-footer {
+        margin-top: 2.5rem !important;
+        padding: 2.3rem 0.65rem 2.6rem !important;
+    }
+
+    .research-footer > .container.is-max-desktop {
+        width: 96% !important;
+        padding: 2rem 1.05rem 1.7rem !important;
+        border-radius: 20px !important;
+    }
+
+    .research-footer .footer-inner {
+        gap: 1.15rem !important;
+    }
+
+    .research-footer .footer-inner strong {
+        font-size: 0.88rem !important;
+        letter-spacing: 0.09em !important;
+    }
+
+    .research-footer .footer-inner p {
+        font-size: 0.73rem !important;
+        line-height: 1.8 !important;
+    }
+
+    .research-footer .footer-links {
+        gap: 0.55rem !important;
+    }
+
+    .research-footer .footer-links a {
+        min-height: 2.5rem;
+        padding: 0.6rem 0.9rem !important;
+        font-size: 0.72rem !important;
+    }
+
+    .research-footer .footer-small {
+        margin-top: 1.4rem !important;
+        padding-top: 1.1rem;
+        font-size: 0.68rem !important;
+    }
+
+    .research-footer .footer-template-credit {
+        font-size: 0.66rem !important;
+    }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .research-footer .footer-links a {
+        transition: none !important;
+    }
+}
+
+/* === MODERN CENTERED FOOTER + CHERRY RED TITLE: END === */
+
+
+
+/* === UNIFIED NEURAL GLE FLUID SCROLL POP: START === */
+
+/* Elements remain softly concealed until they enter the viewport */
+.ng-pop-item:not(.ng-pop-visible) {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.965);
+    transform-origin: center center;
+    will-change: opacity, transform;
+    backface-visibility: hidden;
+}
+
+/* Animate ONLY after the JavaScript observer reveals the element */
+.ng-pop-item.ng-pop-visible:not(.deepwiki-float) {
+    animation: ngFluidScrollPop 900ms
+        cubic-bezier(0.16, 1, 0.3, 1) both !important;
+}
+
+@keyframes ngFluidScrollPop {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 12px, 0) scale(0.965);
+    }
+    72% {
+        opacity: 1;
+        transform: translate3d(0, -0.5px, 0) scale(1.006);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ng-pop-item,
+    .ng-pop-item.ng-pop-visible {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+        will-change: auto !important;
+    }
+}
+
+/* === UNIFIED NEURAL GLE FLUID SCROLL POP: END === */
+
+
+
+/* === DEEPWIKI ORB: INDEPENDENT FLOATING WIDGET === */
+.deepwiki-float {
+    position: fixed !important;
+    left: auto !important;
+    right: 24px !important;
+    top: auto !important;
+    bottom: 26px !important;
+    z-index: 100010 !important;
+
+    width: 62px !important;
+    height: 62px !important;
+    min-width: 62px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    transform: none !important;
+    animation: siri-orb-glow 4s ease-in-out infinite !important;
+}
+
+.deepwiki-float::before {
+    animation: siri-orb-rotate 7s linear infinite !important;
+}
+
+.deepwiki-float .deepwiki-float-label {
+    display: none !important;
+}
+
+.deepwiki-float:hover,
+.deepwiki-float:focus-visible {
+    opacity: 1 !important;
+    transform: scale(1.09) !important;
+}
+
+@media (max-width: 600px) {
+    .deepwiki-float {
+        right: 16px !important;
+        bottom: 18px !important;
+    }
+}
+/* === END DEEPWIKI ORB RESTORE === */
+
+
+
+/* =========================================================
+   BUTTERY SMOOTH SCROLL REVEAL — NO BOUNCE / NO OVERSHOOT
+   ========================================================= */
+
+.ng-pop-item:not(.deepwiki-float) {
+    animation-name: ngButterReveal !important;
+    animation-duration: 1050ms !important;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+    animation-iteration-count: 1 !important;
+    animation-fill-mode: both !important;
+    will-change: opacity, transform;
+}
+
+@keyframes ngButterReveal {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0) scale(0.99);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+/* Avoid accidental repeated animation */
+.ng-pop-item:not(.deepwiki-float) {
+    animation-play-state: running !important;
+}
+
+/* =========================================================
+   DEEPWIKI — FIXED LIQUID GLASS ORB, NEVER SCROLL-POPPED
+   ========================================================= */
+
+.deepwiki-float {
+    position: fixed !important;
+    right: 24px !important;
+    bottom: 26px !important;
+    left: auto !important;
+    top: auto !important;
+
+    width: 62px !important;
+    height: 62px !important;
+    min-width: 62px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+    z-index: 100010 !important;
+
+    background:
+        radial-gradient(circle at 30% 25%,
+            rgba(255,255,255,0.96),
+            rgba(211,235,255,0.62) 38%,
+            rgba(177,205,255,0.42) 72%,
+            rgba(255,255,255,0.52)) !important;
+
+    border: 1px solid rgba(255,255,255,0.82) !important;
+    backdrop-filter: blur(24px) saturate(175%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(175%) !important;
+
+    box-shadow:
+        0 8px 28px rgba(75,125,170,0.20),
+        0 2px 8px rgba(75,125,170,0.12),
+        inset 0 1px 2px rgba(255,255,255,0.95) !important;
+
+    transform: none !important;
+    animation: siri-orb-glow 4s ease-in-out infinite !important;
+    transition: box-shadow 450ms ease, filter 450ms ease !important;
+}
+
+.deepwiki-float::before {
+    animation: siri-orb-rotate 9s linear infinite !important;
+}
+
+.deepwiki-float .deepwiki-float-label {
+    display: none !important;
+}
+
+.deepwiki-float:hover {
+    transform: scale(1.06) !important;
+    filter: brightness(1.04) !important;
+    box-shadow:
+        0 12px 34px rgba(75,125,170,0.25),
+        0 3px 10px rgba(75,125,170,0.14),
+        inset 0 1px 2px rgba(255,255,255,0.98) !important;
+}
+
+@media (max-width: 600px) {
+    .deepwiki-float {
+        right: 16px !important;
+        bottom: 18px !important;
+    }
+}
+
+/* =========================================================
+   END
+   ========================================================= */
+
+
+
+/* === NEURAL GLE TITLE: BLACK LIQUID GLASS 3D === */
+
+.publication-title {
+    position: relative !important;
+    isolation: isolate !important;
+    display: table !important;
+    width: fit-content !important;
+    max-width: min(1050px, 94%) !important;
+
+    margin: 0 auto 1.4rem !important;
+    padding: clamp(22px, 3vw, 38px) clamp(24px, 4vw, 52px) !important;
+
+    color: #101820 !important;
+    -webkit-text-fill-color: #101820 !important;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,0.66),
+            rgba(239,248,255,0.29) 42%,
+            rgba(213,232,250,0.40) 100%
+        ) !important;
+
+    backdrop-filter: blur(34px) saturate(190%) brightness(1.08) !important;
+    -webkit-backdrop-filter: blur(34px) saturate(190%) brightness(1.08) !important;
+
+    border: 1px solid rgba(255,255,255,0.88) !important;
+    border-radius: 28px !important;
+
+    box-shadow:
+        0 28px 65px rgba(34,65,100,0.20),
+        0 12px 25px rgba(34,65,100,0.12),
+        0 3px 8px rgba(34,65,100,0.08),
+        inset 0 2px 3px rgba(255,255,255,0.98),
+        inset 0 -2px 8px rgba(95,145,190,0.12) !important;
+
+    text-shadow:
+        0 1px 0 rgba(255,255,255,0.95),
+        0 2px 2px rgba(20,35,50,0.12),
+        0 0 12px rgba(80,135,190,0.16) !important;
+
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+
+    overflow: visible !important;
+    transform: translateZ(0) !important;
+}
+
+/* Soft luminous glass halo behind the title */
+.publication-title::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: -12px !important;
+    z-index: -1 !important;
+    border-radius: 34px !important;
+
+    background: linear-gradient(
+        120deg,
+        rgba(150,205,255,0.30),
+        rgba(255,255,255,0.52),
+        rgba(177,185,255,0.24)
+    ) !important;
+
+    filter: blur(24px) !important;
+    opacity: 0.85 !important;
+    pointer-events: none !important;
+}
+
+/* Responsive glass title */
+@media (max-width: 768px) {
+    .publication-title {
+        max-width: 96% !important;
+        padding: 20px 18px !important;
+        border-radius: 22px !important;
+    }
+}
+
+/* === END BLACK LIQUID GLASS TITLE === */
+
+
+
+
+/* === NEURAL GLE: BLACK LIQUID GLASS TYPOGRAPHY === */
+
+.publication-title {
+    position: relative !important;
+    display: block !important;
+    width: auto !important;
+    max-width: 1100px !important;
+    margin: 0 auto 1.2rem !important;
+    padding: 0 !important;
+
+    background: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+
+    color: #101820 !important;
+    -webkit-text-fill-color: transparent !important;
+
+    background-image: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #a9c8e4 12%,
+        #172b40 25%,
+        #02070d 43%,
+        #253d55 56%,
+        #050a11 72%,
+        #9fc9ed 88%,
+        #ffffff 100%
+    ) !important;
+
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+
+    text-shadow:
+        0 1px 0 rgba(255,255,255,0.95),
+        0 2px 1px rgba(20,35,50,0.65),
+        0 4px 2px rgba(10,25,40,0.35),
+        0 7px 5px rgba(20,45,70,0.24),
+        0 12px 18px rgba(35,90,140,0.22),
+        0 0 10px rgba(125,195,255,0.38),
+        0 0 25px rgba(100,175,240,0.22) !important;
+
+    filter: drop-shadow(0 9px 9px rgba(20,45,70,0.22)) !important;
+
+    -webkit-box-decoration-break: clone !important;
+    box-decoration-break: clone !important;
+}
+
+/* Remove every decorative title-board layer */
+.publication-title::before,
+.publication-title::after {
+    content: none !important;
+    display: none !important;
+}
+
+@media (max-width: 768px) {
+    .publication-title {
+        max-width: 96% !important;
+    }
+}
+
+/* === END LIQUID GLASS TYPOGRAPHY === */
+
+
+
+
+/* === NEURAL GLE: PURE BLACK MAGICAL GLOW === */
+
+.publication-title {
+    position: relative !important;
+    display: block !important;
+    width: auto !important;
+    max-width: 1100px !important;
+    margin: 0 auto 1.2rem !important;
+    padding: 0 !important;
+
+    background: none !important;
+    background-image: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+
+    text-shadow:
+        0 0 2px rgba(0,0,0,0.95),
+        0 0 8px rgba(30,55,85,0.55),
+        0 0 16px rgba(65,125,190,0.55),
+        0 0 28px rgba(100,165,230,0.48),
+        0 0 45px rgba(135,190,255,0.36),
+        0 0 65px rgba(175,215,255,0.24) !important;
+
+    filter:
+        drop-shadow(0 5px 8px rgba(15,35,60,0.28))
+        drop-shadow(0 0 14px rgba(100,165,230,0.38)) !important;
+
+    animation: blackMagicalGlow 3.8s ease-in-out infinite alternate !important;
+}
+
+/* Magical luminous pulse — letters remain solid black */
+@keyframes blackMagicalGlow {
+    0% {
+        text-shadow:
+            0 0 2px rgba(0,0,0,0.95),
+            0 0 8px rgba(45,75,110,0.48),
+            0 0 18px rgba(90,150,215,0.42),
+            0 0 35px rgba(135,190,255,0.28),
+            0 0 52px rgba(175,215,255,0.18);
+        filter:
+            drop-shadow(0 5px 8px rgba(15,35,60,0.25))
+            drop-shadow(0 0 12px rgba(100,165,230,0.30));
+    }
+
+    100% {
+        text-shadow:
+            0 0 2px rgba(0,0,0,1),
+            0 0 10px rgba(55,90,130,0.65),
+            0 0 22px rgba(100,165,230,0.72),
+            0 0 38px rgba(145,195,255,0.60),
+            0 0 60px rgba(190,225,255,0.42),
+            0 0 85px rgba(210,235,255,0.25);
+        filter:
+            drop-shadow(0 6px 10px rgba(15,35,60,0.30))
+            drop-shadow(0 0 22px rgba(115,180,245,0.55));
+    }
+}
+
+/* No title box or decorative glass layers */
+.publication-title::before,
+.publication-title::after {
+    content: none !important;
+    display: none !important;
+}
+
+@media (max-width: 768px) {
+    .publication-title {
+        max-width: 96% !important;
+    }
+}
+
+/* === END PURE BLACK MAGICAL GLOW === */
+
+
+
+/* === NEURAL GLE TITLE: NORMAL BLACK === */
+.publication-title {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    background: none !important;
+    background-image: none !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+    text-shadow: none !important;
+    filter: none !important;
+    animation: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+}
+.publication-title::before,
+.publication-title::after {
+    content: none !important;
+    display: none !important;
+}
+/* === END NORMAL BLACK === */
+
+
+
+/* Only (Neural GLE) text in black */
+.publication-title {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+
+/* Only the (Neural GLE) acronym in solid black */
+.publication-title .hero-acronym {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    background: none !important;
+    background-image: none !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+    text-shadow: none !important;
+    filter: none !important;
+    animation: none !important;
+}
+
