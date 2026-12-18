@@ -54,6 +54,9 @@
 
 
 
+
+
+
 <style id="custom-theme-styles">
   /* Universal text and background reset to ensure black text on white backgrounds */
   body, html, .hero, .section, .footer, .box, .card, .content {
@@ -150,6 +153,32 @@
     background-color: #0044ff !important;
     border-color: #0044ff !important;
     color: #ffffff !important;
+  }
+
+  /* Force Columns with plots/figures/images to render Horizontally */
+  .columns.is-vcentered, .columns, .image-gallery, .grid-container, .figures-container {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-around !important;
+    align-items: center !important;
+    gap: 20px !important;
+  }
+
+  /* Adapt column items inside a row */
+  .column, .figure-item {
+    flex: 1 !important;
+    width: auto !important;
+    max-width: 50% !important;
+  }
+
+  /* Remove any hidden/residual green elements or text across the entire page */
+  .has-text-success, [style*="color: green"], [style*="color:green"] {
+    color: #0044ff !important;
+  }
+  
+  .has-background-success, [style*="background-color: green"], [style*="background-color:green"] {
+    background-color: #0044ff !important;
   }
 </style>
 
