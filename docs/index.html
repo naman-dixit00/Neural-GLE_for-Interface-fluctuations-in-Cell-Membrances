@@ -43,6 +43,7 @@
 
 
 
+
 <style>
   /* पूरे पेज का बैकग्राउंड शुद्ध सफेद और टेक्स्ट गहरा काला */
   body, html, .hero, .section, .footer, .box, .card, .content {
@@ -58,7 +59,7 @@
     left: 50%;
     transform: translateX(-50%);
     background: rgba(255, 255, 255, 0.2) !important; /* Highly transparent white */
-    backdrop-filter: blur(12px) saturate(160%) !important; /* Premium glass blur effect */
+    backdrop-filter: blur(12px) saturate(160%) !important; 
     -webkit-backdrop-filter: blur(12px) saturate(160%) !important;
     padding: 12px 35px;
     border-radius: 30px;
@@ -67,11 +68,11 @@
     display: flex;
     gap: 20px;
     align-items: center;
-    border: 1px solid rgba(255, 255, 255, 0.4) !important; /* Subtle glass border */
+    border: 1px solid rgba(0, 68, 255, 0.25) !important; /* Subtle blue glass border */
   }
 
   .floating-nav a {
-    color: #1a1a1a !important; 
+    color: #1a1a1a !important;
     font-weight: 600;
     text-decoration: none !important;
     font-size: 14px;
@@ -85,13 +86,13 @@
 
   /* बाकी के मुख्य टाइटल्स और डिजाइन */
   h1, h2, .title {
-    color: #0044ff !important; 
+    color: #0044ff !important; /* Royal Blue */
     font-weight: 700 !important;
   }
 
   h3, h4, .subtitle, .tag.is-success, .green-text {
-    color: #1a1a1a !important;
-    background-color: #ffd700 !important; 
+    color: #ffffff !important;
+    background-color: #1a1a1a !important; /* Solid black instead of yellow */
     font-weight: 600 !important;
   }
 
@@ -105,24 +106,27 @@
     text-decoration: underline !important;
   }
 
+  /* बटन्स को सिर्फ ब्लैक, व्हाइट और ब्लू थीम */
   .button.is-link, .button.is-primary, .external-link, .button {
-    background-color: #ffd700 !important; 
-    color: #1a1a1a !important;
+    background-color: #1a1a1a !important; /* Black background */
+    color: #ffffff !important; /* White text */
     border: 1.5px solid #1a1a1a !important;
     font-weight: bold !important;
     border-radius: 8px !important;
+    transition: all 0.3s ease !important;
   }
 
   .button.is-link:hover, .button.is-primary:hover, .external-link:hover, .button:hover {
-    background-color: #0044ff !important; 
+    background-color: #0044ff !important; /* Blue on hover */
     color: #ffffff !important;
     border-color: #0044ff !important;
   }
 
-  .hero.is-light, .section { 
+  .hero.is-light, .section {
     background: #ffffff !important;
   }
 </style>
+
 
 
 
@@ -139,20 +143,7 @@
 </div>
 
   <div class="reading-progress" id="reading-progress"></div>
-  <nav class="navbar research-navbar" role="navigation" aria-label="Main navigation">
-    <div class="navbar-brand">
-      <a class="navbar-item brand-mark" href="#top" aria-label="Neural GLE home"><span class="brand-symbol">Γ</span><span>NEURAL GLE</span></a>
-      <a role="button" class="navbar-burger" aria-label="Open navigation" aria-expanded="false" data-target="research-navbar-menu">
-        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
-      </a>
-    </div>
-    <div id="research-navbar-menu" class="navbar-menu">
-      <div class="navbar-start"><a class="navbar-item section-nav-link" href="#section-1-project-overview">1. Project overview</a><a class="navbar-item section-nav-link" href="#section-2-scientific-starting-point-the-slr-paper">2. Scientific starting point: the SLR paper</a><a class="navbar-item section-nav-link" href="#section-3-original-contribution-and-proposal-formulation">3. Original contribution and proposal formulation</a><a class="navbar-item section-nav-link" href="#section-4-initial-implementation-plan-and-implemented-research-progression">4. Initial implementation plan and implemented research progression</a><a class="navbar-item section-nav-link" href="#section-5-repository-map-and-computational-components">5. Repository map and computational components</a><a class="navbar-item section-nav-link" href="#section-6-experiment-1a-numerical-fidelity-benchmark-for-droplet-acceleration-at-l-70">6. Experiment 1A — numerical-fidelity benchmark for droplet acceleration at L = 70</a><a class="navbar-item section-nav-link" href="#section-7-experimental-data-live-drosophila-nsc-membrane-interface">7. Experimental data: live Drosophila NSC membrane interface</a><a class="navbar-item section-nav-link" href="#section-8-experiment-1b-direct-neural-gle-with-diagonal-milstein-on-the-real-nsc-modes">8. Experiment 1B — Direct Neural GLE with diagonal Milstein on the real NSC modes</a><a class="navbar-item section-nav-link" href="#section-9-experiment-1b-baseline-uncoupled-markovian-slr-with-euler-maruyama">9. Experiment 1B baseline — uncoupled Markovian SLR with Euler–Maruyama</a><a class="navbar-item section-nav-link" href="#section-10-experiment-2a-synthetic-two-mode-viscoelastic-benchmark">10. Experiment 2A — synthetic two-mode viscoelastic benchmark</a><a class="navbar-item section-nav-link" href="#section-11-experiment-2b-strict-q-only-l1-prony-neural-gle-on-real-drosophila-nsc-modes">11. Experiment 2B — strict q-only L1-Prony Neural GLE on real Drosophila NSC modes</a><a class="navbar-item section-nav-link" href="#section-12-combined-results-at-a-glance">12. Combined results at a glance</a><a class="navbar-item section-nav-link" href="#section-13-reproducibility-and-run-sequence">13. Reproducibility and run sequence</a><a class="navbar-item section-nav-link" href="#section-14-complete-visual-output-archive">14. Complete visual-output archive</a><a class="navbar-item section-nav-link" href="#section-15-references-and-data-attribution">15. References and data attribution</a><a class="navbar-item section-nav-link" href="#section-16-authorship-intellectual-property-and-usage">16. Authorship, intellectual property and usage</a></div>
-      <div class="navbar-end">
-        <a class="navbar-item navbar-github" href="https://github.com/naman-dixit00/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances" target="_blank" rel="noopener noreferrer"><span class="icon"><i class="fab fa-github"></i></span><span>GitHub</span></a>
-      </div>
-    </div>
-  </nav>
+  
   <main id="top">
     
 <section class="hero research-hero">
