@@ -41,6 +41,8 @@
   <script defer src="./static/js/neural-gle.js"></script>
 
 
+
+
 <style>
   /* पूरे पेज का बैकग्राउंड शुद्ध सफेद और टेक्स्ट गहरा काला */
   body, html, .hero, .section, .footer, .box, .card, .content {
@@ -49,79 +51,80 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   }
 
-  /* फ्लोटिंग नेविगेशन मेनू बार - अब पूरी तरह से ट्रांसपेरेंट */
+  /* फ्लोटिंग नेविगेशन मेनू बार - प्रीमियम ट्रांसपेरेंट ग्लास इफ़ेक्ट */
   .floating-nav {
     position: fixed;
     top: 20px;
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(255, 255, 255, 0.1) !important; /* Fully transparent/glassy background */
-    backdrop-filter: blur(10px); /* Modern frosted-glass effect */
-    padding: 10px 30px;
+    background: rgba(255, 255, 255, 0.2) !important; /* Highly transparent white */
+    backdrop-filter: blur(12px) saturate(160%) !important; /* Premium glass blur effect */
+    -webkit-backdrop-filter: blur(12px) saturate(160%) !important;
+    padding: 12px 35px;
     border-radius: 30px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 8px 32px 0 rgba(0, 68, 255, 0.08) !important; /* Soft blue shadow glow */
     z-index: 9999;
     display: flex;
     gap: 20px;
     align-items: center;
-    border: 1.5px solid #0044ff !important; /* Blue border instead of yellow/green */
+    border: 1px solid rgba(255, 255, 255, 0.4) !important; /* Subtle glass border */
   }
 
   .floating-nav a {
-    color: #1a1a1a !important; /* Dark text for visibility on white bg */
+    color: #1a1a1a !important; 
     font-weight: 600;
     text-decoration: none !important;
     font-size: 14px;
-    transition: color 0.3s ease;
+    transition: all 0.3s ease;
   }
 
   .floating-nav a:hover {
-    color: #0044ff !important; /* Blue on hover */
+    color: #0044ff !important; /* Royal Blue hover */
+    text-shadow: 0 0 10px rgba(0, 68, 255, 0.2);
   }
 
-  /* हरा रंग (Green) हटाने के लिए सुनिश्चित करें कि सभी टाइटल्स रॉयल ब्लू या ब्लैक हों */
+  /* बाकी के मुख्य टाइटल्स और डिजाइन */
   h1, h2, .title {
-    color: #0044ff !important; /* Blue */
+    color: #0044ff !important; 
     font-weight: 700 !important;
   }
 
   h3, h4, .subtitle, .tag.is-success, .green-text {
-    color: #1a1a1a !important; 
-    background-color: #ffd700 !important; /* Use Yellow/Gold instead of Green */
+    color: #1a1a1a !important;
+    background-color: #ffd700 !important; 
     font-weight: 600 !important;
   }
 
-  /* टेक्स्ट को पूरी तरह काला */
   p, span, li, td, th, div, em, strong {
     color: #1a1a1a !important;
   }
 
-  /* लिंक्स का कलर */
   .content a, .section a {
     color: #0044ff !important;
     font-weight: bold;
     text-decoration: underline !important;
   }
 
-  /* बटन्स को पीला, काला और नीला थीम देना - कोई हरा रंग नहीं */
   .button.is-link, .button.is-primary, .external-link, .button {
-    background-color: #ffd700 !important; /* Golden Yellow */
-    color: #1a1a1a !important; 
+    background-color: #ffd700 !important; 
+    color: #1a1a1a !important;
     border: 1.5px solid #1a1a1a !important;
     font-weight: bold !important;
     border-radius: 8px !important;
   }
 
   .button.is-link:hover, .button.is-primary:hover, .external-link:hover, .button:hover {
-    background-color: #0044ff !important; /* Blue on hover */
+    background-color: #0044ff !important; 
     color: #ffffff !important;
     border-color: #0044ff !important;
   }
 
-  .hero.is-light, .section {
+  .hero.is-light, .section { 
     background: #ffffff !important;
   }
 </style>
+
+
 
 
 </head>
