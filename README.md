@@ -1,8 +1,14 @@
 <p align="center">
-  <video src="https://raw.githubusercontent.com/naman-dixit00/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/main/Assets/Neural_GLE_Framework.mp4" width="100%" controls autoplay loop muted>
-    Your browser does not support the video tag.
-  </video>
+  <a href="https://github.com/naman-dixit00/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/blob/main/Assets/Neural_GLE_Framework.mp4?raw=true" target="_blank">
+    <img src="https://img.shields.io/badge/%E2%96%B6%20Play%20Neural%20GLE%20Framework%20Video-000000?style=for-the-badge&logo=playstation&logoColor=white" alt="Play Video" width="350">
+  </a>
 </p>
+
+<p align="center">
+  <em>Click the button above to view the high-definition interactive video of the Neural GLE Framework.</em>
+</p>
+
+---
 
 # Neural Generalized Langevin Equation (Neural GLE) for Non-Markovian Stochastic Dynamics
 
