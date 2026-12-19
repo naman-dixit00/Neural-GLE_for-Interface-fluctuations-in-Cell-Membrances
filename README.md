@@ -1,77 +1,86 @@
-<div align="center">
-
-# Neural Generalized Langevin Equation (Neural GLE)
-
-### A Structured Extension of Stochastic Langevin Regression for Complex Fluid–Structure Interactions in Cell Membranes
-
-**Naman Dixit**\
-*Independent Undergraduate Student Researcher · University of Rajasthan, Jaipur, India*
-
-[![Project Page](https://img.shields.io/badge/Project-Page-blue?style=for-the-badge&logo=githubpages)](https://naman-dixit00.github.io/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/) [![DOI](https://img.shields.io/badge/DOI-Pending-lightgrey?style=for-the-badge&logo=zenodo)](https://doi.org) [![SLR Reference](https://img.shields.io/badge/SLR-Reference-b31b1b?style=for-the-badge&logo=arxiv)](https://arxiv.org) [![Dataset](https://img.shields.io/badge/Dataset-Dryad-green?style=for-the-badge)](https://doi.org) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE.txt)
-
-</div>
-
----
-
-## 🎥 Framework Overview & Architecture
-
-> *Note: Replace the placeholder link below with your actual GitHub-hosted video or architecture image URL so it renders properly.*
-
-<p align="center"> <img src="https://github.com" alt="Neural GLE Framework Architecture and Final Benchmark Results" width="100%"> </p>
-
----
-
-## 📖 Overview & Problem Statement
-
-Stochastic Langevin Regression (SLR) introduced by Khiangte et al. (2026) provides an interpretable reduced-order model for turbulent binary-fluid droplet fluctuations by assuming memoryless Markovian dynamics, uncoupled spatial modes ($|\mathcal{C}_{ij}| < 0.005$), and delta-correlated white noise. However, extending this framework to biological cell membranes and nanoscale viscoelastic interfaces—as highlighted in Section IV of the original study—breaks these assumptions due to persistent viscoelastic memory, strong cross-modal coupling, and temporally correlated thermal fluctuations. Furthermore, at small droplet radii ($L = 70$), strong state-dependent multiplicative diffusion ($\sigma(a_x) = K_0 + K_1 a_x + K_2 a_x^2$) introduces severe tail intermittency that degrades first-order Euler–Maruyama integration.
-
-To address these limitations while preserving physical interpretability and linear computational scaling, this repository implements the **Neural Generalized Langevin Equation (Neural GLE)** framework:
-
-* **Non-Markovian Memory & Auxiliary States:** Replaces memoryless drift with a damped-oscillatory Prony series kernel $\mathbf{\Gamma}_\theta(t) = \sum_{k=1}^M \mathbf{C}_k e^{-\gamma_k t}\cos(\omega_k t)$ regularized via an $L_1$ sparsity penalty ($\lambda_1 \sum \|\mathbf{C}_k\|_1$). Paired cosine/sine auxiliary states $(\mathbf{z}_k^c, \mathbf{z}_k^s)$ convert the $\mathcal{O}(N^2)$ history integral into an $\mathcal{O}(MN)$—or $\mathcal{O}(N)$ for fixed $M$—Markovian system.
-* **Cross-Modal Coupling:** Captures instantaneous nonlinear interactions via a learned drift network $\mathbf{f}_\theta(\mathbf{q}(t))$ and memory-mediated linear coupling across modes via off-diagonal Prony matrices $\mathbf{C}_k$.
-* **Colored Noise & Milstein Integration:** Separates fast white noise from slow colored environmental fluctuations $\boldsymbol{\eta}(t)$ (motivated by Mercer covariance decomposition via a white-noise-driven state-space filter) and incorporates the second-order Itô correction term $\frac{1}{2}\sigma_i(q_i)\sigma_i'(q_i)[(\Delta W_i)^2 - \Delta t]$ where multiplicative diffusion conditions are satisfied.
-
----
-
-## 📊 Key Results & Benchmarks
-
-Evaluated on the published scalar droplet-acceleration SDE (Eqs. 35–41 at $L = 70.0$, $\Delta t_{\text{fine}} = 10^{-5}$, $\Delta t_{\text{coarse}} = 2 \times 10^{-4}$, 90,001 post-burn-in samples):
-
-* **Raw Solver Stability Audit:** Unmodified explicit Euler–Maruyama and Milstein both exhibit 100% numerical blow-up ($5/5$ failures exceeding $|a_x| > 10^{12}$) before $t = 0.01$ due to cubic drift and quadratic multiplicative noise stiffness.
-* **Coefficient-Tamed Comparison (10 Independent Realizations):** Using matched Brownian increments against a fine-step ($\Delta t = 10^{-5}$) tamed Milstein numerical reference, coarse **tamed Milstein** achieves lower KL divergence than coarse **tamed EM** in **10/10 realizations**:
-
-| Metric (at $\Delta t = 2.0 \times 10^{-4}$) | Coefficient-Tamed EM | Coefficient-Tamed Milstein | Improvement |
-| :--- | :---: | :---: | :---: |
-| **Mean $D_{\text{KL}}(\text{ref} \,\|\, \text{method})$** | `0.364299` nats | `0.186510` nats | **48.816% reduction** (`[48.129%, 49.504%]` 95% CI) |
-| **Pooled Pathwise RMSE** | `1.783977` | `1.672317` | **Lower pathwise error** across all 4 step sizes |
-
-### 2. Live *Drosophila* Neural Stem-Cell (NSC) Membrane Dynamics (Experiments 1B & 2B)
-
-Extracted open plasma-membrane interface fluctuations $H(s,t)$ from live *Drosophila* NSC fluorescence microscopy (`6D_Arp66b_NSC2_time_20_sec_per_frame.tif`, $317 \times 317$ px, $\Delta t = 20.0\text{ s}$) projected onto DCT-II spatial modes:
-
-* **Strong Cross-Modal Coupling:** Real NSC membrane modes exhibit a maximum absolute cross-modal correlation of **`0.8933744`** (far exceeding the $|\mathcal{C}_{ij}| < 0.005$ uncoupled regime of turbulent droplets).
-* **Prony-Free Direct Neural GLE + Diagonal Milstein (Experiment 1B):** Evaluates direct-history Neural GLE with diagonal Milstein integration against the uncoupled cubic SLR + Euler–Maruyama baseline on the real NSC modal transition split.
-* **Strict Observed-$\mathbf{q}$ $L_1$-Prony Neural GLE + Milstein (Experiment 2B / Cell 13):** Fits a two-mode damped-oscillatory $L_1$-Prony Neural GLE using strict $\mathbf{q}$-only sequential Kalman inference and Milstein integration against uncoupled SLR on the live *Drosophila* NSC modal trajectory, achieving a **validation RMSE of `0.241813`** (best validation epoch: **`47`**) and a **7-step rollout RMSE of `0.660552`**.
-
----
-
-## 📈 Core Experiment Plots
-
-<!-- Ensure the relative path below exactly matches your committed PNG filename on GitHub --> <p align="center"> <img src="./shared_data/01_milstein_and_direct_neural_gle/droplet_l70/experiment1_tamed_pdf_comparison.png" alt="Experiment 1: Coefficient-Tamed EM vs Milstein PDF and KL Comparison at L=70" width="85%"> </p>
-
-<!-- Ensure the relative path below exactly matches your committed PNG filename on GitHub --> <p align="center"> <img src="./shared_data/02_prony_neural_gle_viscoelastic/drosophila_nsc_qonly_prony/prony_neural_gle_vs_slr_comparison.png" alt="Experiment 2: Strict q-only L1-Prony Neural GLE vs Uncoupled SLR on Drosophila NSC Modes" width="85%"> </p>
-
-> *Note: Full interactive visualizations, uncertainty diagnostics, and exported JSON/NPZ artifacts are documented on the [Project Website](https://naman-dixit00.github.io/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/).*
-
----
-
-## ⚙️ Installation & Setup
-
-1. **Clone the repository:**
-
-   ```bash
-   git clone https://github.com/naman-dixit00/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances.git
+<div align="center">  
+  
+# Neural Generalized Langevin Equation (Neural GLE)  
+  
+### A Structured Extension of Stochastic Langevin Regression for Complex Fluid–Structure Interactions in Cell Membranes  
+  
+**Naman Dixit**\  
+*Independent Undergraduate Student Researcher · University of Rajasthan, Jaipur, India*  
+  
+[![Project Page](https://img.shields.io/badge/Project-Page-blue?style=for-the-badge&logo=githubpages)](https://naman-dixit00.github.io/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/) [![DOI](https://img.shields.io/badge/DOI-Pending-lightgrey?style=for-the-badge&logo=zenodo)](https://doi.org) [![SLR Reference](https://img.shields.io/badge/SLR-Reference-b31b1b?style=for-the-badge&logo=arxiv)](https://arxiv.org) [![Dataset](https://img.shields.io/badge/Dataset-Dryad-green?style=for-the-badge)](https://doi.org) [![Video](https://img.shields.io/badge/Video-Framework%20Overview-red?style=for-the-badge&logo=github)](https://github.com/naman-dixit00/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/raw/main/Assets/Neural_GLE_Framework.mp4) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE.txt)  
+  
+</div>  
+  
+---  
+  
+## 🎥 Framework Overview & Architecture  
+  
+<p align="center">  
+  <video src="https://github.com/naman-dixit00/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/raw/main/Assets/Neural_GLE_Framework.mp4" controls width="100%"></video>  
+</p>  
+  
+<p align="center">  
+  <img src="https://raw.githubusercontent.com/naman-dixit00/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/main/Assets/final_neural_gle_plot.png" alt="Neural GLE Framework Architecture and Final Benchmark Results" width="100%">  
+</p>  
+  
+---  
+  
+## 📖 Overview & Problem Statement  
+  
+Stochastic Langevin Regression (SLR) introduced by Khiangte et al. (2026) provides an interpretable reduced-order model for turbulent binary-fluid droplet fluctuations by assuming memoryless Markovian dynamics, uncoupled spatial modes ($|\mathcal{C}_{ij}| < 0.005$), and delta-correlated white noise. However, extending this framework to biological cell membranes and nanoscale viscoelastic interfaces—as highlighted in Section IV of the original study—breaks these assumptions due to persistent viscoelastic memory, strong cross-modal coupling, and temporally correlated thermal fluctuations. Furthermore, at small droplet radii ($L = 70$), strong state-dependent multiplicative diffusion ($\sigma(a_x) = K_0 + K_1 a_x + K_2 a_x^2$) introduces severe tail intermittency that degrades first-order Euler–Maruyama integration.  
+  
+To address these limitations while preserving physical interpretability and linear computational scaling, this repository implements the **Neural Generalized Langevin Equation (Neural GLE)** framework:  
+  
+* **Non-Markovian Memory & Auxiliary States:** Replaces memoryless drift with a damped-oscillatory Prony series kernel $\mathbf{\Gamma}_\theta(t) = \sum_{k=1}^M \mathbf{C}_k e^{-\gamma_k t}\cos(\omega_k t)$ regularized via an $L_1$ sparsity penalty ($\lambda_1 \sum \|\mathbf{C}_k\|_1$). Paired cosine/sine auxiliary states $(\mathbf{z}_k^c, \mathbf{z}_k^s)$ convert the $\mathcal{O}(N^2)$ history integral into an $\mathcal{O}(MN)$—or $\mathcal{O}(N)$ for fixed $M$—Markovian system.  
+* **Cross-Modal Coupling:** Captures instantaneous nonlinear interactions via a learned drift network $\mathbf{f}_\theta(\mathbf{q}(t))$ and memory-mediated linear coupling across modes via off-diagonal Prony matrices $\mathbf{C}_k$.  
+* **Colored Noise & Milstein Integration:** Separates fast white noise from slow colored environmental fluctuations $\boldsymbol{\eta}(t)$ (motivated by Mercer covariance decomposition via a white-noise-driven state-space filter) and incorporates the second-order Itô correction term $\frac{1}{2}\sigma_i(q_i)\sigma_i'(q_i)[(\Delta W_i)^2 - \Delta t]$ where multiplicative diffusion conditions are satisfied.  
+  
+---  
+  
+## 📊 Key Results & Benchmarks  
+  
+Evaluated on the published scalar droplet-acceleration SDE (Eqs. 35–41 at $L = 70.0$, $\Delta t_{\text{fine}} = 10^{-5}$, $\Delta t_{\text{coarse}} = 2 \times 10^{-4}$, 90,001 post-burn-in samples):  
+  
+* **Raw Solver Stability Audit:** Unmodified explicit Euler–Maruyama and Milstein both exhibit 100% numerical blow-up ($5/5$ failures exceeding $|a_x| > 10^{12}$) before $t = 0.01$ due to cubic drift and quadratic multiplicative noise stiffness.  
+* **Coefficient-Tamed Comparison (10 Independent Realizations):** Using matched Brownian increments against a fine-step ($\Delta t = 10^{-5}$) tamed Milstein numerical reference, coarse **tamed Milstein** achieves lower KL divergence than coarse **tamed EM** in **10/10 realizations**:  
+  
+| Metric (at $\Delta t = 2.0 \times 10^{-4}$) | Coefficient-Tamed EM | Coefficient-Tamed Milstein | Improvement |  
+| :--- | :---: | :---: | :---: |  
+| **Mean $D_{\text{KL}}(\text{ref} \,\|\, \text{method})$** | `0.364299` nats | `0.186510` nats | **48.816% reduction** (`[48.129%, 49.504%]` 95% CI) |  
+| **Pooled Pathwise RMSE** | `1.783977` | `1.672317` | **Lower pathwise error** across all 4 step sizes |  
+  
+### 2. Live *Drosophila* Neural Stem-Cell (NSC) Membrane Dynamics (Experiments 1B & 2B)  
+  
+Extracted open plasma-membrane interface fluctuations $H(s,t)$ from live *Drosophila* NSC fluorescence microscopy (`6D_Arp66b_NSC2_time_20_sec_per_frame.tif`, $317 \times 317$ px, $\Delta t = 20.0\text{ s}$) projected onto DCT-II spatial modes:  
+  
+* **Strong Cross-Modal Coupling:** Real NSC membrane modes exhibit a maximum absolute cross-modal correlation of **`0.8933744`** (far exceeding the $|\mathcal{C}_{ij}| < 0.005$ uncoupled regime of turbulent droplets).  
+* **Prony-Free Direct Neural GLE + Diagonal Milstein (Experiment 1B):** Evaluates direct-history Neural GLE with diagonal Milstein integration against the uncoupled cubic SLR + Euler–Maruyama baseline on the real NSC modal transition split.  
+* **Strict Observed-$\mathbf{q}$ $L_1$-Prony Neural GLE + Milstein (Experiment 2B / Cell 13):** Fits a two-mode damped-oscillatory $L_1$-Prony Neural GLE using strict $\mathbf{q}$-only sequential Kalman inference and Milstein integration against uncoupled SLR on the live *Drosophila* NSC modal trajectory, achieving a **validation RMSE of `0.241813`** (best validation epoch: **`47`**) and a **7-step rollout RMSE of `0.660552`**.  
+  
+---  
+  
+## 📈 Core Experiment Plots  
+  
+<p align="center">  
+  <img src="https://raw.githubusercontent.com/naman-dixit00/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/main/Assets/experiment1_tamed_pdf_comparison.png" alt="Experiment 1: Coefficient-Tamed EM vs Milstein PDF and KL Comparison at L=70" width="85%">  
+</p>  
+  
+<p align="center">  
+  <img src="https://raw.githubusercontent.com/naman-dixit00/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/main/Assets/prony_neural_gle_vs_slr_comparison.png" alt="Experiment 2: Strict q-only L1-Prony Neural GLE vs Uncoupled SLR on Drosophila NSC Modes" width="85%">  
+</p>  
+  
+> *Note: Full interactive visualizations, uncertainty diagnostics, and exported JSON/NPZ artifacts are documented on the [Project Website](https://naman-dixit00.github.io/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/).*  
+  
+---  
+  
+## ⚙️ Installation & Setup  
+  
+1. **Clone the repository:**  
+  
+   ```bash  
+   git clone https://github.com/naman-dixit00/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances.git  
    cd Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances
+
    ```
 
 2. **Create a Python environment and install dependencies:**
