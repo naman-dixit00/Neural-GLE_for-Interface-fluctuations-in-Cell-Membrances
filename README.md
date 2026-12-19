@@ -58,16 +58,79 @@ Extracted open plasma-membrane interface fluctuations $H(s,t)$ from live *Drosop
 * **Strict Observed-$\mathbf{q}$ $L_1$-Prony Neural GLE + Milstein (Experiment 2B / Cell 13):** Fits a two-mode damped-oscillatory $L_1$-Prony Neural GLE using strict $\mathbf{q}$-only sequential Kalman inference and Milstein integration against uncoupled SLR on the live *Drosophila* NSC modal trajectory, achieving a **validation RMSE of `0.241813`** (best validation epoch: **`47`**) and a **7-step rollout RMSE of `0.660552`**.  
   
 ---  
-  
+
+## 📊 Key Results & Benchmarks
+
+### 1. Experiment 1A: Small-Scale Droplet Acceleration Benchmark ($L = 70$, Cells 4–8)
+Evaluated on the published scalar droplet-acceleration SDE (Khiangte et al., 2026, Eqs. 35–41) at $L = 70.0$ ($K_0 = 202.8$, $K_1 = -356.6$, $K_2 = 176.7$, $c_0 = 209.85$, $c_1 = -208.91$, $c_3 = -15.47$) with fine numerical reference $\Delta t_{\text{fine}} = 10^{-5}$, coarse benchmark $\Delta t_{\text{coarse}} = 2 \times 10^{-4}$, $T = 20.0$, burn-in $2.0$ ($90{,}001$ post-burn-in samples):
+
+* **Raw Explicit Stability Audit:** Unmodified explicit Euler–Maruyama and scalar Milstein both fail in **$5/5$ realizations ($100.00\%$ failure rate)** at both $\Delta t = 2.0 \times 10^{-4}$ (median failure step: `9` for EM, `7` for Milstein) and $\Delta t = 1.0 \times 10^{-5}$ (median failure step: `174` for EM, `317` for Milstein).
+* **10-Seed Coefficient-Tamed Comparison ($\Delta t = 2.0 \times 10^{-4}$, 160 common histogram bins):** Tamed Milstein achieves lower KL divergence than tamed EM in **$10/10$ independent realizations**:
+
+| Metric (10 Independent Realizations at $\Delta t = 2.0 \times 10^{-4}$) | Coefficient-Tamed EM | Coefficient-Tamed Milstein | Improvement / Summary |
+| :--- | :---: | :---: | :---: |
+| **Mean $D_{\text{KL}}(\text{ref} \,\|\, \text{method})$** | `0.364299` nats (`95% CI: 0.358438, 0.370161`) | `0.186510` nats (`95% CI: 0.181405, 0.191615`) | **`48.816%` mean KL reduction** (`95% CI: 48.129%, 49.504%`) |
+| **Mean Pathwise RMSE** | `1.783977` (`95% CI: 1.765629, 1.802325`) | `1.672317` (`95% CI: 1.654477, 1.690156`) | **Lower RMSE across all 4 refinement steps** |
+| **Empirical Log-Log RMSE Slope** | `0.1739` | `0.3070` | **Higher refinement scaling slope** |
+
+---
+
+### 2. Experiment 1B: Prony-Free Direct Neural GLE + Diagonal Milstein vs. SLR on *Drosophila* NSC Data (Cells 11–12B)
+Extracted open plasma-membrane interface fluctuations $H(s,t)$ from live *Drosophila* neural stem-cell fluorescence microscopy (`6D_Arp66b_NSC2_time_20_sec_per_frame.tif`, C0 `PLCδ-PH-mCherry`, $Z \in \{6,7,8\}$, $\Delta t = 20.0\text{ s}$, 46 primary frames) projected onto DCT-II spatial modes. Real NSC modes exhibit a maximum off-diagonal cross-modal correlation of **`0.893374`** (far exceeding the $|\mathcal{C}_{ij}| < 0.005$ droplet regime). Evaluated on DCT modes `[4, 1, 2]` across `30 / 7 / 7` (train / validation / test) transitions:
+
+| Window | Metric | Markovian SLR + EM (Cell 12B) | Direct Neural GLE + Milstein (Cell 12) | Difference (`SLR - NGLE`) |
+| :--- | :---: | :---: | :---: | :---: |
+| **Train (one-step)** | **RMSE** | `0.271444` | `0.249385` | `+0.022059` |
+| **Train (one-step)** | **MAE** | `0.219872` | `0.197354` | `+0.022517` |
+| **Validation (one-step)** | **RMSE** | `0.352606` | `0.436361` | `-0.083754` |
+| **Validation (one-step)** | **MAE** | `0.282975` | `0.340472` | `-0.057496` |
+| **Test (one-step)** | **RMSE** | `0.266430` | `0.767549` | `-0.501119` |
+| **Test (one-step)** | **MAE** | `0.224123` | `0.587228` | `-0.363104` |
+| **Test (stochastic rollout)** | **RMSE** | `0.673052` | `1.879722` | `-1.206669` |
+| **Test (stochastic rollout)** | **MAE** | `0.605390` | `1.478438` | `-0.873049` |
+
+---
+
+### 3. Experiment 2: Strict $\mathbf{q}$-Only Coupled $L_1$-Prony Neural GLE + Milstein vs. Uncoupled SLR on *Drosophila* NSC Data (Cell 13)
+Fits the full two-mode coupled $L_1$-Prony Neural GLE ($M=2$ damped-oscillatory modes, coupled drift $\mathbf{f}_\theta(\mathbf{q})$, full $2 \times 2$ memory matrices $\mathbf{C}_k$, online Kalman-filtered colored noise $\boldsymbol{\eta}(t)$, and diagonal Milstein integration; best validation epoch: `47`) strictly from observed $\mathbf{q}$ trajectories (`DCT modes [4, 1]`, $\Delta t = 20.0\text{ s}$, `30 / 7 / 7` transitions, zero latent labels) against matching two-mode Markovian SLR + EM and the `[4, 1]` projection of Direct Neural GLE + Milstein:
+
+| Model | Window | RMSE | MAE |
+| :--- | :--- | :---: | :---: |
+| **Markovian SLR + EM** | `train` | `0.268451` | `0.216315` |
+| **Markovian SLR + EM** | `validation` | `0.362789` | `0.299398` |
+| **Markovian SLR + EM** | `test` | `0.297728` | `0.257754` |
+| **Markovian SLR + EM** | `test_rollout_7_steps` | `0.699648` | `0.645813` |
+| **Direct Neural GLE + Milstein (3-mode fit, `[4,1]` projection)** | `train` | `0.272673` | `0.219471` |
+| **Direct Neural GLE + Milstein (3-mode fit, `[4,1]` projection)** | `validation` | `0.452628` | `0.339394` |
+| **Direct Neural GLE + Milstein (3-mode fit, `[4,1]` projection)** | `test` | `0.332543` | `0.264457` |
+| **Direct Neural GLE + Milstein (3-mode fit, `[4,1]` projection)** | `test_rollout_7_steps` | `1.946935` | `1.449734` |
+| **Q-only $L_1$-Prony Neural GLE + Milstein (Ours)** | `train` | `0.345927` | `0.282619` |
+| **Q-only $L_1$-Prony Neural GLE + Milstein (Ours)** | `validation` | **`0.241813`** | **`0.183808`** |
+| **Q-only $L_1$-Prony Neural GLE + Milstein (Ours)** | `test` | `0.309970` | `0.262861` |
+| **Q-only $L_1$-Prony Neural GLE + Milstein (Ours)** | `test_rollout_7_steps` | **`0.660552`** | **`0.554376`** |
+
+#### Key Takeaways from Cell 13:
+* **Validation & 7-Step Rollout Gains:** Incorporating $L_1$-regularized damped-oscillatory Prony memory and Kalman-filtered colored noise reduces **validation RMSE from `0.362789` (SLR) and `0.452628` (Direct Neural GLE) down to `0.241813`**, and achieves the lowest **7-step stochastic rollout error (`RMSE = 0.660552`, `MAE = 0.554376`)** across all three models without overfitting the short 30-transition training window.
+* **Learned Prony Rates:** $\boldsymbol{\gamma} = [0.01013645,\; 0.02023786]\text{ s}^{-1}$, $\boldsymbol{\omega} = [0.00609754,\; 0.01212517]\text{ s}^{-1}$.
+* **Scientific Scope Note:** Because a single 46-frame biological recording (`30` training transitions) is short relative to the parameter space, fitted kernel and noise parameters are treated as exploratory diagnostics rather than validated biological ground truth.
+
+---
+
 ## 📈 Core Experiment Plots  
   
-<p align="center">  
-  <img src="https://raw.githubusercontent.com/naman-dixit00/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/main/Assets/experiment1_tamed_pdf_comparison.png" alt="Experiment 1: Coefficient-Tamed EM vs Milstein PDF and KL Comparison at L=70" width="85%">  
-</p>  
-  
-<p align="center">  
-  <img src="https://raw.githubusercontent.com/naman-dixit00/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/main/Assets/prony_neural_gle_vs_slr_comparison.png" alt="Experiment 2: Strict q-only L1-Prony Neural GLE vs Uncoupled SLR on Drosophila NSC Modes" width="85%">  
-</p>  
+- `01_milstein_and_direct_neural_gle/droplet_sde_l70/experiment1_tamed_pdf_comparison.png`
+  ![experiment1 tamed pdf comparison](https://raw.githubusercontent.com/naman-dixit00/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/main/01_milstein_and_direct_neural_gle/droplet_sde_l70/experiment1_tamed_pdf_comparison.png)
+
+- `02_prony_neural_gle_viscoelastic/synthetic_viscoelastic_2mode/experiment2_two_panel_summary.png`
+  ![experiment2 two panel summary](https://raw.githubusercontent.com/naman-dixit00/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/main/02_prony_neural_gle_viscoelastic/synthetic_viscoelastic_2mode/experiment2_two_panel_summary.png)
+
+- `01_milstein_and_direct_neural_gle/nsc_direct_neural_gle/cell12B_slr_vs_neural_gle_metrics.png`
+  ![cell12B slr vs neural gle metrics](https://raw.githubusercontent.com/naman-dixit00/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/main/01_milstein_and_direct_neural_gle/nsc_direct_neural_gle/cell12B_slr_vs_neural_gle_metrics.png)
+
+- `02_prony_neural_gle_viscoelastic/drosophila_nsc_qonly_prony/cell13_real_qonly_metrics.png`
+  ![cell13 real qonly metrics](https://raw.githubusercontent.com/naman-dixit00/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/main/02_prony_neural_gle_viscoelastic/drosophila_nsc_qonly_prony/cell13_real_qonly_metrics.png)
+
+
   
 > *Note: Full interactive visualizations, uncertainty diagnostics, and exported JSON/NPZ artifacts are documented on the [Project Website](https://naman-dixit00.github.io/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/).*  
   
