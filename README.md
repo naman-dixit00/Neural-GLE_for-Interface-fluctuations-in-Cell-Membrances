@@ -1,3 +1,9 @@
+<p align="center">
+  <video src="https://raw.githubusercontent.com/naman-dixit00/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/main/Assets/Neural_GLE_Framework.mp4" width="100%" controls autoplay loop muted>
+    Your browser does not support the video tag.
+  </video>
+</p>
+
 # Neural Generalized Langevin Equation (Neural GLE) for Non-Markovian Stochastic Dynamics
 
 **Author & Principal Investigator:** Naman Dixit  
