@@ -9,12 +9,14 @@
 
 <br>
 
-[![Project Page](https://img.shields.io/badge/Project-Page-0F172A?style=flat-square&logo=githubpages&logoColor=white)](https://naman-dixit00.github.io/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/)
-[![DOI](https://img.shields.io/badge/DOI-Pending-64748B?style=flat-square&logo=zenodo&logoColor=white)](https://doi.org)
-[![SLR Reference](https://img.shields.io/badge/SLR-Reference-991B1B?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org)
-[![Dataset](https://img.shields.io/badge/Dataset-Dryad-166534?style=flat-square)](https://doi.org)
-[![Video](https://img.shields.io/badge/Video-Framework%20Overview-DC2626?style=flat-square&logo=youtube&logoColor=white)](https://notebooklm.link.google/1iykKpecwHkK)
-[![License: MIT](https://img.shields.io/badge/License-MIT-334155?style=flat-square)](LICENSE.txt)
+<div align="center">
+
+[![Project Page](https://img.shields.io/badge/PROJECT-PAGE-2563EB?style=flat-square&logo=githubpages&logoColor=2563EB&labelColor=FFFFFF)](https://naman-dixit00.github.io/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/)
+[![DOI](https://img.shields.io/badge/DOI-PENDING-EC4899?style=flat-square&logo=zenodo&logoColor=EC4899&labelColor=FFFFFF)](https://doi.org)
+[![SLR Reference](https://img.shields.io/badge/SLR-REFERENCE-EF4444?style=flat-square&logo=arxiv&logoColor=EF4444&labelColor=FFFFFF)](https://arxiv.org)
+[![Dataset](https://img.shields.io/badge/DATASET-DRYAD-10B981?style=flat-square&logo=dataverse&logoColor=10B981&labelColor=FFFFFF)](https://doi.org)
+[![Video](https://img.shields.io/badge/VIDEO-OVERVIEW-F43F5E?style=flat-square&logo=youtube&logoColor=F43F5E&labelColor=FFFFFF)](https://notebooklm.link.google/1iykKpecwHkK)
+[![License: MIT](https://img.shields.io/badge/LICENSE-MIT-EAB308?style=flat-square&logoColor=EAB308&labelColor=FFFFFF)](LICENSE.txt)
 
 </div>
 
