@@ -7,7 +7,7 @@
 **Naman Dixit**\  
 *Independent Undergraduate Student Researcher · University of Rajasthan, Jaipur, India*  
   
-[![Project Page](https://img.shields.io/badge/Project-Page-blue?style=for-the-badge&logo=githubpages)](https://naman-dixit00.github.io/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/) [![DOI](https://img.shields.io/badge/DOI-Pending-lightgrey?style=for-the-badge&logo=zenodo)](https://doi.org) [![SLR Reference](https://img.shields.io/badge/SLR-Reference-b31b1b?style=for-the-badge&logo=arxiv)](https://arxiv.org) [![Dataset](https://img.shields.io/badge/Dataset-Dryad-green?style=for-the-badge)](https://doi.org) [![Video](https://img.shields.io/badge/Video-Framework%20Overview-red?style=for-the-badge&logo=github)](https://github.com/naman-dixit00/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/raw/main/Assets/Neural_GLE_Framework.mp4) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE.txt)  
+[![Project Page](https://img.shields.io/badge/Project-Page-blue?style=for-the-badge&logo=githubpages)](https://naman-dixit00.github.io/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/) [![DOI](https://img.shields.io/badge/DOI-Pending-lightgrey?style=for-the-badge&logo=zenodo)](https://doi.org) [![SLR Reference](https://img.shields.io/badge/SLR-Reference-b31b1b?style=for-the-badge&logo=arxiv)](https://arxiv.org) [![Dataset](https://img.shields.io/badge/Dataset-Dryad-green?style=for-the-badge)](https://doi.org) [![Video](https://img.shields.io/badge/Video-Framework%20Overview-red?style=for-the-badge&logo=github)](https://notebooklm.link.google/1iykKpecwHkK) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE.txt)  
   
 </div>  
   
