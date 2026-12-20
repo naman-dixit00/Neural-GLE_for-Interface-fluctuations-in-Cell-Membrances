@@ -218,7 +218,7 @@ python test/prony_neural_gle_test.py
 ---
 
 
-### `05` — REPOSITORY STRUCTURE
+### REPOSITORY STRUCTURE
 
 <div align="left">
 
