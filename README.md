@@ -11,14 +11,15 @@
 
 <div align="center">
 
-[![Project Page](https://img.shields.io/badge/PROJECT-PAGE-2563EB?style=flat-square&logo=githubpages&logoColor=2563EB&labelColor=FFFFFF)](https://naman-dixit00.github.io/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/)
-[![DOI](https://img.shields.io/badge/DOI-PENDING-EC4899?style=flat-square&logo=zenodo&logoColor=EC4899&labelColor=FFFFFF)](https://doi.org)
-[![SLR Reference](https://img.shields.io/badge/SLR-REFERENCE-EF4444?style=flat-square&logo=arxiv&logoColor=EF4444&labelColor=FFFFFF)](https://arxiv.org)
-[![Dataset](https://img.shields.io/badge/DATASET-DRYAD-10B981?style=flat-square&logo=dataverse&logoColor=10B981&labelColor=FFFFFF)](https://doi.org)
-[![Video](https://img.shields.io/badge/VIDEO-OVERVIEW-F43F5E?style=flat-square&logo=youtube&logoColor=F43F5E&labelColor=FFFFFF)](https://notebooklm.link.google/1iykKpecwHkK)
-[![License: MIT](https://img.shields.io/badge/LICENSE-MIT-EAB308?style=flat-square&logoColor=EAB308&labelColor=FFFFFF)](LICENSE.txt)
+[![Project Page](https://img.shields.io/badge/PROJECT-PAGE-2563EB?style=plastic&logo=githubpages&logoColor=2563EB&labelColor=FFFFFF)](https://naman-dixit00.github.io/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24472917-EC4899?style=plastic&logo=zenodo&logoColor=EC4899&labelColor=FFFFFF)](https://doi.org/10.5281/zenodo.24472917)
+[![SLR Reference](https://img.shields.io/badge/SLR-REFERENCE-EF4444?style=plastic&logo=arxiv&logoColor=EF4444&labelColor=FFFFFF)](https://arxiv.org)
+[![Dataset](https://img.shields.io/badge/DATASET-DRYAD-10B981?style=plastic&logo=dataverse&logoColor=10B981&labelColor=FFFFFF)](https://doi.org)
+[![Video](https://img.shields.io/badge/VIDEO-OVERVIEW-F43F5E?style=plastic&logo=youtube&logoColor=F43F5E&labelColor=FFFFFF)](https://notebooklm.link.google/1iykKpecwHkK)
+[![License: MIT](https://img.shields.io/badge/LICENSE-MIT-EAB308?style=plastic&logoColor=EAB308&labelColor=FFFFFF)](LICENSE.txt)
 
 </div>
+
 
 ---
 
@@ -177,7 +178,6 @@ Fits the full two-mode coupled $L_1$-Prony Neural GLE ($M=2$ damped-oscillatory 
 
 ---
 
-```markdown
 ## ⚙️ Installation & Setup
 
 1. **Create a Python environment and install dependencies:**
@@ -214,6 +214,46 @@ python test/prony_neural_gle_test.py
 ```
 
 <br>
+
+---
+
+
+### `05` — REPOSITORY STRUCTURE
+
+<div align="left">
+
+```text
+Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/
+├── Assets/
+│   ├── Naman_Dixit_Neural_GLE.pdf                  # Manuscript / preprint PDF
+│   ├── Neural_GLE_Framework.mp4                    # Architecture walkthrough video
+│   └── final_neural_gle_plot.png                   # Hero architecture & benchmark figure
+├── src/neural_gle_research/
+│   ├── models/                                     # markovian_slr, neural_gle, neural_gle_prony
+│   ├── solvers/                                    # euler_maruyama, milstein
+│   ├── preprocessing/                              # TIFF inspection, ROI, ridge/ray tracking, DCT-II modes
+│   └── benchmarks/droplet_sde/                     # L=70 SDE audit, replication, refinement, UQ
+├── train/                                          # slr_train.py, neural_gle_train.py, prony_neural_gle_train.py
+├── test/                                           # slr_test.py, neural_gle_test.py, prony_neural_gle_test.py
+├── notebooks/
+│   ├── exp_1_notebook/                             # droplet_sde_l70.ipynb, nsc_direct_neural_gle.ipynb
+│   └── exp_2_notebook/                             # drosophila_nsc_qonly_prony.ipynb
+├── 01_milstein_and_direct_neural_gle/
+│   ├── droplet_sde_l70/                            # Exp 1A plots, NPZ, PDF, JSON reports
+│   └── nsc_direct_neural_gle/                      # Exp 1B checkpoints (.pt), CSVs, rollouts, plots
+├── 02_prony_neural_gle_viscoelastic/
+│   ├── synthetic_viscoelastic_2mode/               # Exp 2 synthetic Prony checkpoints & scaling CSVs
+│   └── drosophila_nsc_qonly_prony/                 # Cell 13 checkpoints, Prony params, rollouts, plots
+├── docs/                                           # Project website (index.html, static assets, backups)
+├── shared_data/                                    # Shared inputs & reference assets
+├── notebook_archive/                               # Archived exploratory notebooks & manifest
+├── LICENSE.txt
+└── README.md
+```
+
+</div>
+
+---
 
 ### Run Research Notebooks
 
