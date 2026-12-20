@@ -331,8 +331,6 @@ Execute the notebooks in sequence to reproduce all numerical audits, microscopy 
 
 ## 📚 Citation
 
-</div>
-
 <div align="justify">
 
 If you use this code, benchmarks, or the Neural GLE formulation in your research, please cite:
@@ -346,7 +344,31 @@ If you use this code, benchmarks, or the Neural GLE formulation in your research
   author       = {Dixit, Naman},
   title        = {Neural Generalized Langevin Equation (Neural GLE): A Structured Extension of Stochastic Langevin Regression for Complex Fluid--Structure Interactions in Cell Membranes},
   year         = {2026},
-  publisher    = {Zenodo}
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.24472917}
+}
+```
+
+</div>
+
+---
+
+<div align="justify">
+
+Please also cite this foundational reference paper, as it was used as a reference in this work:
+
+</div>
+
+<div align="left">
+
+```bibtex
+@misc{khiangte2026interface,
+  author        = {Khiangte, S. Z. and Sanyal, T. and Sarkar, S. and Pal, N.},
+  title         = {Interface Fluctuations in a Turbulent Binary Fluid using Data-Driven Methods},
+  year          = {2026},
+  eprint        = {2603.02341},
+  archivePrefix = {arXiv},
+  primaryClass  = {physics.flu-dyn}
 }
 ```
 
