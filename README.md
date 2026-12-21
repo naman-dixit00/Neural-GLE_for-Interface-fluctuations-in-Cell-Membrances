@@ -12,6 +12,7 @@ A structured extension of stochastic Langevin regression for complex fluid–str
 
 <p align="center">
   <a href="https://naman-dixit00.github.io/Neural-GLE_for-Interface-fluctuations-in-Cell-Membrances/"><img src="https://img.shields.io/badge/PROJECT-PAGE-2563EB?style=plastic&logo=githubpages&logoColor=2563EB&labelColor=FFFFFF" alt="Project Page"></a>
+  <a href="https://colab.research.google.com/drive/1qKGS447GKlc5BLBJJDveQp4dnTPU8kUn?usp=sharing"><img src="https://img.shields.io/badge/OPEN_IN-COLAB-F9AB00?style=plastic&logo=googlecolab&logoColor=F9AB00&labelColor=FFFFFF" alt="Open In Colab"></a>
   <a href="https://doi.org/10.5281/zenodo.24472917"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24472917-EC4899?style=plastic&logo=zenodo&logoColor=EC4899&labelColor=FFFFFF" alt="DOI"></a>
   <a href="https://arxiv.org"><img src="https://img.shields.io/badge/SLR-REFERENCE-EF4444?style=plastic&logo=arxiv&logoColor=EF4444&labelColor=FFFFFF" alt="SLR Reference"></a>
   <a href="https://doi.org"><img src="https://img.shields.io/badge/DATASET-DRYAD-10B981?style=plastic&logo=dataverse&logoColor=10B981&labelColor=FFFFFF" alt="Dataset"></a>
