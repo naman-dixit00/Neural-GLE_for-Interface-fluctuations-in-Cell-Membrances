@@ -16,7 +16,6 @@ A structured extension of stochastic Langevin regression for complex fluid–str
   <a href="https://arxiv.org"><img src="https://img.shields.io/badge/SLR-REFERENCE-EF4444?style=plastic&logo=arxiv&logoColor=EF4444&labelColor=FFFFFF" alt="SLR Reference"></a>
   <a href="https://doi.org"><img src="https://img.shields.io/badge/DATASET-DRYAD-10B981?style=plastic&logo=dataverse&logoColor=10B981&labelColor=FFFFFF" alt="Dataset"></a>
   <a href="https://notebooklm.link.google/1iykKpecwHkK"><img src="https://img.shields.io/badge/VIDEO-OVERVIEW-F43F5E?style=plastic&logo=youtube&logoColor=F43F5E&labelColor=FFFFFF" alt="Video"></a>
-  <a href="LICENSE.txt"><img src="https://img.shields.io/badge/LICENSE-MIT-EAB308?style=plastic&logo=biolink&logoColor=EAB308&labelColor=FFFFFF" alt="License: MIT"></a>
 </p>
 
 <br>
